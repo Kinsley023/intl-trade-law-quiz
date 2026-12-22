@@ -1,0 +1,2003 @@
+/* =====================================================================
+   Intl Trade Law 期末衝刺站 — SPA Application Engine
+   Features:
+   - 6-Day Sprint Roadmap & 19 English Modules with 2-Min Plain Guides
+   - Practice Room with Toggleable Keyword Hints (H), Plain Question Guide (G),
+     and 3-Layer Beginner Explanations
+   - 55-Question Stratified Final Mock Exam + 19-Module Weakness Analysis
+   - Mistake Bank, Bookmarks, & Progress Persistence (localStorage)
+   - Searchable Glossary & Landmark Cases Slide-Over Drawer
+   ===================================================================== */
+
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "intl_trade_law_sprint_v2";
+  const LETTERS = ["A", "B", "C", "D"];
+
+  // Combine question banks
+  const ALL_QUESTIONS = [
+    ...(window.QUIZ_QUESTIONS_PART1 || []),
+    ...(window.QUIZ_QUESTIONS_PART2 || [])
+  ];
+  const MODULES = window.STUDY_MODULES || [];
+  const CONCEPT_CARDS = window.CONCEPT_CARDS || {};
+  const SPRINT_DAYS = window.SPRINT_DAYS || [];
+  const GLOSSARY = window.GLOSSARY_ITEMS || [];
+
+  const QUESTION_MAP = new Map(ALL_QUESTIONS.map(q => [q.id, q]));
+  const MODULE_MAP = new Map(MODULES.map(m => [m.id, m]));
+
+  // ---------------- Persistent State ----------------
+  function defaultProgress() {
+    return {
+      // qId -> { correct: number, wrong: number, lastSelected: number, lastCorrect: boolean }
+      records: {},
+      // qId -> mistakeCount
+      mistakes: {},
+      // array of qIds
+      bookmarks: [],
+      // array of manually checked module ids
+      manualDoneModules: [],
+      // array of past mock exam summaries
+      examHistory: [],
+      // preferences
+      showHints: true,
+      theme: "light"
+    };
+  }
+
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultProgress();
+      const parsed = JSON.parse(raw);
+      return Object.assign(defaultProgress(), parsed);
+    } catch (e) {
+      return defaultProgress();
+    }
+  }
+
+  let progress = loadProgress();
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch (e) {
+      // ignore storage quota issues
+    }
+  }
+
+  // ---------------- Runtime View State ----------------
+  let currentView = "dashboard";
+  let selectedDayFilter = "all"; // "all" or 1..6
+  let activeGuideModuleId = 1;
+  let activeCardsModuleId = 1;
+  let guideReturnView = "dashboard";
+  let cardsReturnView = "dashboard";
+  let flippedCardIndices = new Set();
+  let smartNextModuleId = 1;
+
+  // Practice session state
+  let practice = {
+    title: "",
+    moduleId: null, // if practicing a single module
+    returnView: "dashboard",
+    questions: [],
+    index: 0,
+    answers: {}, // index -> chosen option index
+    showPlainForCurrent: false,
+    isMistakeMode: false
+  };
+
+  // Mock exam state
+  let exam = {
+    active: false,
+    title: "",
+    scope: "all",
+    questions: [],
+    index: 0,
+    answers: {}, // index -> option index
+    flagged: new Set(),
+    disableHints: true,
+    timeLimitSec: 3600,
+    elapsedSec: 0,
+    timerId: null,
+    lastResult: null,
+    resultFilter: "wrong"
+  };
+
+  // Notebook & Glossary state
+  let notebookTab = "mistakes";
+  let glossaryFilter = "all";
+  let toastTimer = null;
+
+  // ---------------- Helpers ----------------
+  const $ = id => document.getElementById(id);
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const mins = Math.floor(s / 60);
+    const rem = s % 60;
+    return String(mins).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
+  }
+
+  function showToast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2300);
+  }
+
+  function getQuestionsByModule(modId) {
+    return ALL_QUESTIONS.filter(q => q.module === modId);
+  }
+
+  function getModuleStats(modId) {
+    const qs = getQuestionsByModule(modId);
+    let answered = 0;
+    let correctLast = 0;
+    qs.forEach(q => {
+      const rec = progress.records[q.id];
+      if (rec) {
+        answered++;
+        if (rec.lastCorrect) correctLast++;
+      }
+    });
+    const pct = qs.length ? Math.round((correctLast / qs.length) * 100) : 0;
+    const isManual = progress.manualDoneModules.includes(modId);
+    const isAutoMastered = qs.length > 0 && pct >= 80;
+    return {
+      total: qs.length,
+      answered,
+      correctLast,
+      pct,
+      isManual,
+      isMastered: isManual || isAutoMastered
+    };
+  }
+
+  // ---------------- Theme & Global Hint Toggle ----------------
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", progress.theme);
+    $("themeIcon").textContent = progress.theme === "dark" ? "☀️" : "🌙";
+  }
+
+  function syncHintControls() {
+    $("globalHintToggle").checked = progress.showHints;
+    if (currentView === "practice") {
+      renderPracticeHints();
+    } else if (currentView === "exam-run") {
+      renderExamHints();
+    }
+  }
+
+  // ---------------- Navigation ----------------
+  function switchView(viewId) {
+    currentView = viewId;
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    const target = $("view-" + viewId);
+    if (target) target.classList.add("active");
+
+    // Highlight top nav
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      const v = btn.getAttribute("data-view");
+      const active =
+        v === viewId ||
+        (v === "dashboard" && (viewId === "module-guide" || viewId === "practice")) ||
+        (v === "exam-setup" && (viewId === "exam-run" || viewId === "exam-result"));
+      btn.classList.toggle("active", active);
+    });
+
+    updateGlobalCounters();
+    if (viewId === "dashboard") renderDashboard();
+    if (viewId === "concept-cards") renderConceptCardsView(activeCardsModuleId);
+    if (viewId === "exam-setup") {
+      syncExamSetupUI();
+      renderExamHistory();
+    }
+    if (viewId === "notebook") renderNotebook();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function getReturnLabel(view) {
+    if (view === "practice" && practice.questions.length) {
+      if (practice.showingSummary) return "← 返回本輪刷題總結";
+      return `← 返回刷題（第 ${practice.index + 1}/${practice.questions.length} 題）`;
+    }
+    if (view === "exam-result") return "← 返回模考報告";
+    if (view === "notebook") return "← 返回錯題本與書籤";
+    return "← 返回模組總覽";
+  }
+
+  function updateGlobalCounters() {
+    const mistakeCount = Object.keys(progress.mistakes).length;
+    $("navMistakeCount").textContent = mistakeCount;
+  }
+
+  // ---------------- VIEW 1: DASHBOARD ----------------
+  function renderDashboard() {
+    const totalQ = ALL_QUESTIONS.length;
+    const highlightCount = ALL_QUESTIONS.filter(q => q.isHighlighted).length;
+    $("heroTotalQ").textContent = totalQ;
+    $("heroHighlightCount").textContent = highlightCount;
+
+    // Aggregate stats
+    let totalAnswered = 0;
+    let totalCorrectAttempts = 0;
+    let totalAttempts = 0;
+    ALL_QUESTIONS.forEach(q => {
+      const rec = progress.records[q.id];
+      if (rec) {
+        totalAnswered++;
+        totalCorrectAttempts += rec.correct || 0;
+        totalAttempts += (rec.correct || 0) + (rec.wrong || 0);
+      }
+    });
+
+    let masteredModules = 0;
+    MODULES.forEach(m => {
+      if (getModuleStats(m.id).isMastered) masteredModules++;
+    });
+
+    const sprintPct = MODULES.length ? Math.round((masteredModules / MODULES.length) * 100) : 0;
+    $("sprintProgressText").textContent = `${masteredModules} / ${MODULES.length} 模組完成 (${sprintPct}%)`;
+    $("sprintBarFill").style.width = `${sprintPct}%`;
+
+    $("statModulesDone").textContent = `${masteredModules} / ${MODULES.length}`;
+    $("statAnswered").textContent = `${totalAnswered} / ${totalQ}`;
+    $("statAccuracy").textContent = totalAttempts ? `${Math.round((totalCorrectAttempts / totalAttempts) * 100)}%` : "--%";
+    $("statMistakes").textContent = Object.keys(progress.mistakes).length;
+
+    // Dynamic beginner-friendly Smart Start CTA
+    const nextMod = MODULES.find(m => !getModuleStats(m.id).isMastered);
+    const smartBtn = $("btnSmartStart");
+    if (nextMod) {
+      smartNextModuleId = nextMod.id;
+      if (masteredModules === 0 && totalAnswered === 0) {
+        smartBtn.textContent = `🚀 新手第 1 步：${nextMod.code} 白話導讀`;
+      } else {
+        smartBtn.textContent = `🚀 繼續學習：${nextMod.code} ${nextMod.titleZh}`;
+      }
+    } else {
+      smartNextModuleId = null;
+      smartBtn.textContent = "🎯 19 模組全達標！開打 55 題期末模考";
+    }
+
+    renderDayTabs();
+    renderDayCallout();
+    renderModuleGrid();
+  }
+
+  function renderDayTabs() {
+    const container = $("dayTabs");
+    let html = `<button class="day-tab ${selectedDayFilter === "all" ? "active" : ""}" data-day="all">全部 19 模組</button>`;
+    SPRINT_DAYS.forEach(d => {
+      const doneCount = d.modules.filter(id => getModuleStats(id).isMastered).length;
+      const allDone = doneCount === d.modules.length;
+      const active = selectedDayFilter === d.day;
+      html += `<button class="day-tab ${active ? "active" : ""} ${allDone ? "day-done" : ""}" data-day="${d.day}">
+        <span>${escHtml(d.label)}</span>
+        <span style="opacity:.75;font-size:11.5px;">${allDone ? "✓" : `${doneCount}/${d.modules.length}`}</span>
+      </button>`;
+    });
+    container.innerHTML = html;
+
+    container.querySelectorAll(".day-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-day");
+        selectedDayFilter = val === "all" ? "all" : Number(val);
+        renderDayTabs();
+        renderDayCallout();
+        renderModuleGrid();
+      });
+    });
+  }
+
+  function renderDayCallout() {
+    const box = $("dayCallout");
+    if (selectedDayFilter === "all") {
+      box.innerHTML = `
+        <div><strong>6 天衝刺攻略：</strong>每天點選上方 Day 1～Day 6，對每個模組先花 <strong>2 分鐘看白話導讀</strong>，再刷完當日英文題目（正確率達 80% 自動達標）。</div>
+        <button class="btn btn-sm btn-secondary" id="btnCalloutDay1">從 Day 1 開始 →</button>
+      `;
+      const btn = $("btnCalloutDay1");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          selectedDayFilter = 1;
+          renderDayTabs();
+          renderDayCallout();
+          renderModuleGrid();
+        });
+      }
+      return;
+    }
+
+    const dayObj = SPRINT_DAYS.find(d => d.day === selectedDayFilter);
+    if (!dayObj) return;
+    const highlightOnly = $("optHighlightOnly").checked;
+    const allDayQuestions = ALL_QUESTIONS.filter(q => dayObj.modules.includes(q.module));
+    const hlDayQuestions = allDayQuestions.filter(q => q.isHighlighted);
+    const activeQuestions = highlightOnly && hlDayQuestions.length ? hlDayQuestions : allDayQuestions;
+    const btnLabel = highlightOnly && hlDayQuestions.length
+      ? `一次刷完本日 ⭐ 劃記 ${hlDayQuestions.length} 題 →`
+      : highlightOnly && !hlDayQuestions.length
+        ? `本日無劃記題（改刷全 ${allDayQuestions.length} 題 →）`
+        : `一次刷完本日 ${allDayQuestions.length} 題 →`;
+
+    box.innerHTML = `
+      <div>
+        <strong>${escHtml(dayObj.label)} · ${escHtml(dayObj.title)}：</strong>
+        ${escHtml(dayObj.goal)}
+      </div>
+      <button class="btn btn-sm btn-primary" id="btnPracticeDayAll">${escHtml(btnLabel)}</button>
+    `;
+    const btnDay = $("btnPracticeDayAll");
+    if (btnDay) {
+      btnDay.addEventListener("click", () => {
+        let qs = activeQuestions.slice();
+        if ($("optShuffle").checked) qs = shuffleArray(qs);
+        const sessionTitle = highlightOnly && hlDayQuestions.length
+          ? `${dayObj.label} ⭐ 劃記重點：${dayObj.title}`
+          : `${dayObj.label}：${dayObj.title}`;
+        startPracticeSession(sessionTitle, qs, null, "dashboard", false);
+      });
+    }
+  }
+
+  function renderModuleGrid() {
+    const grid = $("moduleGrid");
+    const highlightOnly = $("optHighlightOnly").checked;
+    let list = MODULES.filter(m => selectedDayFilter === "all" || m.day === selectedDayFilter);
+    if (highlightOnly) {
+      list = list.filter(m => m.isHighlighted || getQuestionsByModule(m.id).some(q => q.isHighlighted));
+    }
+
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+        <h3>這一天沒有標註 ⭐ 劃記考點的模組</h3>
+        <p>取消勾選右上角「只看 ⭐ 劃記考點」即可瀏覽本日所有模組。</p>
+      </div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(m => {
+      const st = getModuleStats(m.id);
+      return `
+        <div class="module-card ${st.isMastered ? "is-mastered" : ""}" data-mod-id="${m.id}">
+          <div class="mod-top">
+            <div class="mod-top-left">
+              <span class="badge badge-day">${escHtml(m.code)} · Day ${m.day}</span>
+              <span class="badge badge-page">${escHtml(m.pages)}</span>
+              ${m.isHighlighted ? `<span class="badge badge-hl">⭐ 劃記考點</span>` : ""}
+              ${st.isMastered ? `<span class="badge badge-done">✓ 已達標</span>` : ""}
+            </div>
+            <button class="mod-check-btn ${st.isManual ? "checked" : ""}" data-toggle-done="${m.id}" title="手動標記本模組已完成">
+              ✓
+            </button>
+          </div>
+          <h3 class="mod-title-en">${escHtml(m.titleEn)}</h3>
+          <div class="mod-title-zh">${escHtml(m.titleZh)}</div>
+          <p class="mod-tldr">💡 ${escHtml(m.analogy)}</p>
+          <div class="mod-progress">
+            <div class="mod-progress-meta">
+              <span>題庫 ${st.total} 題 · 已答 ${st.answered} 題</span>
+              <strong>掌握度 ${st.pct}%</strong>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-fill ${st.isMastered ? "done" : ""}" style="width:${st.pct}%"></div>
+            </div>
+          </div>
+          <div class="mod-actions">
+            <button class="btn btn-ghost btn-sm" data-open-guide="${m.id}">📖 白話導讀</button>
+            <button class="btn btn-secondary btn-sm" data-open-cards="${m.id}">🗂️ 知識圖卡</button>
+            <button class="btn btn-primary btn-sm" data-start-mod="${m.id}">✏️ 刷題 (${st.total})</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    grid.querySelectorAll("[data-open-guide]").forEach(btn => {
+      btn.addEventListener("click", () => openModuleGuide(Number(btn.getAttribute("data-open-guide")), "dashboard"));
+    });
+    grid.querySelectorAll("[data-open-cards]").forEach(btn => {
+      btn.addEventListener("click", () => openConceptCards(Number(btn.getAttribute("data-open-cards")), "dashboard"));
+    });
+    grid.querySelectorAll("[data-start-mod]").forEach(btn => {
+      btn.addEventListener("click", () => startModulePractice(Number(btn.getAttribute("data-start-mod")), "dashboard"));
+    });
+    grid.querySelectorAll("[data-toggle-done]").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const id = Number(btn.getAttribute("data-toggle-done"));
+        const idx = progress.manualDoneModules.indexOf(id);
+        if (idx >= 0) {
+          progress.manualDoneModules.splice(idx, 1);
+          showToast(`已取消手動完成：M${String(id).padStart(2, "0")}`);
+        } else {
+          progress.manualDoneModules.push(id);
+          showToast(`已標記完成：M${String(id).padStart(2, "0")} ✓`);
+        }
+        saveProgress();
+        renderDashboard();
+      });
+    });
+  }
+
+  // ---------------- VIEW 2: BEGINNER 2-MINUTE MODULE GUIDE ----------------
+  function openModuleGuide(modId, returnView) {
+    const m = MODULE_MAP.get(modId);
+    if (!m) return;
+    activeGuideModuleId = modId;
+    if (returnView !== undefined) {
+      guideReturnView = returnView;
+    }
+
+    const qs = getQuestionsByModule(modId);
+    $("btnGuideBack").textContent = getReturnLabel(guideReturnView);
+    $("guideDayBadge").textContent = `Day ${m.day}`;
+    $("guidePageBadge").textContent = `簡報 ${m.pages}`;
+    $("guideHlBadge").classList.toggle("hidden", !m.isHighlighted);
+    $("guideCode").textContent = `MODULE ${String(m.id).padStart(2, "0")} / 19`;
+    $("guideTitleEn").textContent = m.titleEn;
+    $("guideTitleZh").textContent = m.titleZh;
+    $("guideAnalogy").textContent = m.analogy;
+    $("guideTakeaways").innerHTML = m.takeaways.map(t => `<li>${escHtml(t)}</li>`).join("");
+    $("guideTerms").innerHTML = m.terms.map(([en, zh]) => `
+      <div class="term-row">
+        <strong>${escHtml(en)}</strong>
+        <span>${escHtml(zh)}</span>
+      </div>
+    `).join("");
+
+    if (m.cases && m.cases.length) {
+      $("guideCasesSection").classList.remove("hidden");
+      $("guideCases").innerHTML = m.cases.map(([name, story]) => `
+        <div class="case-mini-card">
+          <strong>${escHtml(name)}</strong>
+          <div>${escHtml(story)}</div>
+        </div>
+      `).join("");
+    } else {
+      $("guideCasesSection").classList.add("hidden");
+    }
+
+    $("guideTrap").textContent = m.trap;
+    $("guideQuizCount").textContent = qs.length;
+
+    $("btnGuidePrevMod").disabled = modId <= 1;
+    $("btnGuideNextMod").disabled = modId >= MODULES.length;
+
+    switchView("module-guide");
+  }
+
+  // ---------------- VIEW 2B: INTERACTIVE CONCEPT & RULE CARDS ----------------
+  function openConceptCards(modId, returnView) {
+    if (!MODULE_MAP.has(modId)) return;
+    activeCardsModuleId = modId;
+    if (returnView !== undefined) {
+      cardsReturnView = returnView;
+    }
+    flippedCardIndices = new Set();
+    switchView("concept-cards");
+  }
+
+  function renderConceptCardsView(modId) {
+    const m = MODULE_MAP.get(modId);
+    const data = CONCEPT_CARDS[modId];
+    if (!m || !data) return;
+    activeCardsModuleId = modId;
+
+    const qs = getQuestionsByModule(modId);
+
+    // Top badges & headers
+    $("btnCardsBack").textContent = getReturnLabel(cardsReturnView);
+    $("ccDayBadge").textContent = `Day ${m.day}`;
+    $("ccPageBadge").textContent = `簡報 ${m.pages}`;
+    $("ccHlBadge").classList.toggle("hidden", !m.isHighlighted);
+    $("ccCode").textContent = `CONCEPT & RULE CARDS · MODULE ${String(m.id).padStart(2, "0")} / ${MODULES.length}`;
+    $("ccTitleEn").textContent = m.titleEn;
+    $("ccTitleZh").textContent = m.titleZh;
+    $("ccQuizCount").textContent = qs.length;
+
+    $("btnCardsPrevMod").disabled = modId <= 1;
+    $("btnCardsNextMod").disabled = modId >= MODULES.length;
+
+    // Module switcher pill strip (shows mastered state too)
+    const strip = $("ccModuleStrip");
+    strip.innerHTML = MODULES.map(mod => {
+      const done = getModuleStats(mod.id).isMastered;
+      return `
+        <button class="cc-mod-pill ${mod.id === modId ? "active" : ""} ${mod.isHighlighted ? "is-hl" : ""} ${done ? "is-done" : ""}" data-cc-mod="${mod.id}" title="${escHtml(mod.titleZh)}${done ? "（已達標）" : ""}">
+          ${escHtml(mod.code)}${mod.isHighlighted ? "⭐" : ""}${done ? "✓" : ""}
+        </button>
+      `;
+    }).join("");
+    strip.querySelectorAll("[data-cc-mod]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nextId = Number(btn.getAttribute("data-cc-mod"));
+        activeCardsModuleId = nextId;
+        flippedCardIndices = new Set();
+        renderConceptCardsView(nextId);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // (a) Collapsible Rule Tree
+    const t = data.tree;
+    const treeEl = $("ccRuleTree");
+    treeEl.innerHTML = `
+      <div class="tree-node node-rule" data-tree-node="rule">
+        <span class="tree-node-dot" aria-hidden="true"></span>
+        <button class="tree-trigger" type="button" aria-expanded="true">
+          <span class="tree-trigger-left">
+            <span class="tree-step-pill">1 · RULE 原則</span>
+            <span class="tree-trigger-title">${escHtml(t.rule.title)}</span>
+          </span>
+          <span class="tree-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="tree-body">
+          <p class="tree-summary">${escHtml(t.rule.summary)}</p>
+        </div>
+      </div>
+
+      <div class="tree-node node-elements" data-tree-node="elements">
+        <span class="tree-node-dot" aria-hidden="true"></span>
+        <button class="tree-trigger" type="button" aria-expanded="true">
+          <span class="tree-trigger-left">
+            <span class="tree-step-pill">2 · ELEMENTS 構成要件</span>
+            <span class="tree-trigger-title">必須掌握的核心要件與步驟（共 ${t.elements.length} 項）</span>
+          </span>
+          <span class="tree-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="tree-body">
+          <ul class="tree-sublist">
+            ${t.elements.map((el, i) => `
+              <li>
+                <span class="tree-sub-num">${i + 1}</span>
+                <span>${escHtml(el)}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      </div>
+
+      <div class="tree-node node-exceptions" data-tree-node="exceptions">
+        <span class="tree-node-dot" aria-hidden="true"></span>
+        <button class="tree-trigger" type="button" aria-expanded="true">
+          <span class="tree-trigger-left">
+            <span class="tree-step-pill">3 · EXCEPTIONS 例外與抗辯</span>
+            <span class="tree-trigger-title">適用例外、特殊情形與彈性條款（共 ${t.exceptions.length} 項）</span>
+          </span>
+          <span class="tree-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="tree-body">
+          <ul class="tree-sublist">
+            ${t.exceptions.map((ex, i) => `
+              <li>
+                <span class="tree-sub-num">${i + 1}</span>
+                <span>${escHtml(ex)}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      </div>
+
+      <div class="tree-node node-trap" data-tree-node="trap">
+        <span class="tree-node-dot" aria-hidden="true"></span>
+        <button class="tree-trigger" type="button" aria-expanded="true">
+          <span class="tree-trigger-left">
+            <span class="tree-step-pill">4 · EXAM TRAP 常見陷阱</span>
+            <span class="tree-trigger-title">期末選擇題最常挖的坑（務必避雷！）</span>
+          </span>
+          <span class="tree-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="tree-body">
+          <p class="tree-summary" style="color:var(--text);font-weight:600;">⚠️ ${escHtml(t.trap)}</p>
+        </div>
+      </div>
+    `;
+
+    treeEl.querySelectorAll(".tree-trigger").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const node = btn.closest(".tree-node");
+        const isCollapsed = node.classList.toggle("collapsed");
+        btn.setAttribute("aria-expanded", String(!isCollapsed));
+      });
+    });
+
+    // (b) 3D Flip English Legal Term Flashcards
+    const fcGrid = $("ccFlashcardGrid");
+    fcGrid.innerHTML = data.flashcards.map((fc, idx) => `
+      <button type="button" class="flip-card ${flippedCardIndices.has(idx) ? "flipped" : ""}" data-fc-idx="${idx}" aria-label="翻轉字卡：${escHtml(fc.term)}">
+        <div class="flip-card-inner">
+          <div class="flip-face flip-front">
+            <div class="flip-front-top">
+              <span class="flip-micro">TERM ${idx + 1} / ${data.flashcards.length}</span>
+              <span class="badge badge-morandi">${escHtml(fc.tag)}</span>
+            </div>
+            <div class="flip-term">${escHtml(fc.term)}</div>
+            <div class="flip-prompt">↻ 點擊翻面看中文解釋與考點線索</div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="flip-back-term">${escHtml(fc.term)}</div>
+            <p class="flip-back-zh">${escHtml(fc.zh)}</p>
+            <div class="flip-back-cue"><strong>🎯 考點線索：</strong>${escHtml(fc.cue)}</div>
+          </div>
+        </div>
+      </button>
+    `).join("");
+
+    updateFlipCounter(data.flashcards.length);
+
+    fcGrid.querySelectorAll(".flip-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const idx = Number(card.getAttribute("data-fc-idx"));
+        if (flippedCardIndices.has(idx)) {
+          flippedCardIndices.delete(idx);
+          card.classList.remove("flipped");
+        } else {
+          flippedCardIndices.add(idx);
+          card.classList.add("flipped");
+        }
+        updateFlipCounter(data.flashcards.length);
+      });
+    });
+
+    // (c) Side-by-Side Comparison Table
+    const comp = data.comparison;
+    $("ccCompTitle").textContent = comp.title;
+    $("ccCompTableWrap").innerHTML = `
+      <table class="comp-table">
+        <thead>
+          <tr>${comp.headers.map(h => `<th>${escHtml(h)}</th>`).join("")}</tr>
+        </thead>
+        <tbody>
+          ${comp.rows.map(row => `
+            <tr>${row.map(cell => `<td>${escHtml(cell)}</td>`).join("")}</tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+    $("ccCompTip").textContent = `💡 考場一秒區分口訣：${comp.tip}`;
+  }
+
+  function updateFlipCounter(total) {
+    $("ccFlipCounter").textContent = `已翻開 ${flippedCardIndices.size} / ${total} 張`;
+  }
+
+  // ---------------- VIEW 3: PRACTICE ROOM ----------------
+  function startModulePractice(modId, returnView) {
+    const m = MODULE_MAP.get(modId);
+    if (!m) return;
+    let qs = getQuestionsByModule(modId);
+    if ($("optHighlightOnly").checked) {
+      const hl = qs.filter(q => q.isHighlighted);
+      if (hl.length) qs = hl;
+    }
+    if ($("optShuffle").checked) qs = shuffleArray(qs);
+    startPracticeSession(`${m.code} · ${m.titleZh}`, qs, modId, returnView || "dashboard", false);
+  }
+
+  function startPracticeSession(title, questions, moduleId, returnView, isMistakeMode) {
+    if (!questions || !questions.length) {
+      showToast("目前沒有符合條件的題目！");
+      return;
+    }
+    practice = {
+      title,
+      moduleId,
+      returnView: returnView || "dashboard",
+      questions,
+      index: 0,
+      answers: {},
+      showPlainForCurrent: false,
+      isMistakeMode: !!isMistakeMode,
+      showingSummary: false
+    };
+    $("practiceDrawer").classList.add("hidden");
+    $("practiceSummaryCard").classList.add("hidden");
+    $("practiceQuestionCard").classList.remove("hidden");
+    $("btnPracticeBack").textContent = getReturnLabel(practice.returnView);
+    switchView("practice");
+    renderPracticeQuestion();
+  }
+
+  function showPracticeSummary() {
+    practice.showingSummary = true;
+    $("practiceDrawer").classList.add("hidden");
+    $("practiceQuestionCard").classList.add("hidden");
+    $("practiceSummaryCard").classList.remove("hidden");
+
+    const total = practice.questions.length;
+    let correct = 0;
+    let wrong = 0;
+    let skipped = 0;
+    const wrongQuestions = [];
+
+    practice.questions.forEach((q, i) => {
+      const ans = practice.answers[i];
+      if (ans === undefined) {
+        skipped++;
+      } else if (ans === q.answer) {
+        correct++;
+      } else {
+        wrong++;
+        wrongQuestions.push(q);
+      }
+    });
+
+    const answered = correct + wrong;
+    const acc = answered ? Math.round((correct / answered) * 100) : 0;
+
+    $("sumCorrect").textContent = correct;
+    $("sumWrong").textContent = wrong;
+    $("sumSkipped").textContent = skipped;
+    $("sumAccuracy").textContent = answered ? `${acc}%` : "--%";
+
+    if (skipped === total) {
+      $("summaryHeadline").textContent = "本輪尚未作答任何題目";
+      $("summarySubtext").textContent = `${practice.title}（共 ${total} 題）—— 可以點下方按鈕回頭作答，或先看白話導讀與知識圖卡！`;
+    } else if (wrong === 0 && skipped === 0) {
+      $("summaryHeadline").textContent = "🎉 本輪全對！表現太棒了！";
+      $("summarySubtext").textContent = `${practice.title} · 共答對 ${correct} / ${total} 題（100%）。`;
+    } else if (acc >= 80) {
+      $("summaryHeadline").textContent = "👍 掌握度很穩，繼續前進！";
+      $("summarySubtext").textContent = `${practice.title} · 共答對 ${correct} 題、答錯 ${wrong} 題${skipped ? `、略過 ${skipped} 題` : ""}。`;
+    } else {
+      $("summaryHeadline").textContent = "本輪完成！把錯題清掉就會大進步";
+      $("summarySubtext").textContent = `${practice.title} · 所有答錯題目都已自動存進「錯題本」，建議立刻重練一次加深印象。`;
+    }
+
+    // Module mastery banner
+    const masteryBanner = $("summaryMasteryBanner");
+    if (practice.moduleId) {
+      const mod = MODULE_MAP.get(practice.moduleId);
+      const st = getModuleStats(practice.moduleId);
+      masteryBanner.classList.remove("hidden");
+      if (st.isMastered) {
+        masteryBanner.className = "summary-mastery-banner is-done";
+        masteryBanner.textContent = `✓ ${mod.code} ${mod.titleZh} 已達標（累計掌握度 ${st.pct}%）！可以放心往下一個模組前進。`;
+      } else {
+        masteryBanner.className = "summary-mastery-banner is-progress";
+        masteryBanner.textContent = `📌 ${mod.code} 目前累計掌握度 ${st.pct}%（達 80% 自動達標）—— 建議重練本輪錯題或複習知識圖卡！`;
+      }
+    } else {
+      masteryBanner.classList.add("hidden");
+    }
+
+    // Retry wrong button
+    const retryBtn = $("btnSummaryRetryWrong");
+    if (wrongQuestions.length) {
+      retryBtn.classList.remove("hidden");
+      retryBtn.textContent = `🔁 立刻重練本輪錯題 (${wrongQuestions.length} 題)`;
+    } else {
+      retryBtn.classList.add("hidden");
+    }
+
+    // Next module CTA
+    const nextModBtn = $("btnSummaryNextMod");
+    const openCardsBtn = $("btnSummaryOpenCards");
+    if (practice.moduleId) {
+      openCardsBtn.classList.remove("hidden");
+      const nextMod = MODULE_MAP.get(practice.moduleId + 1);
+      if (nextMod) {
+        nextModBtn.classList.remove("hidden");
+        nextModBtn.textContent = `➡️ 下一模組：${nextMod.code} 白話導讀`;
+      } else {
+        nextModBtn.classList.add("hidden");
+      }
+    } else {
+      openCardsBtn.classList.add("hidden");
+      nextModBtn.classList.add("hidden");
+    }
+
+    $("btnSummaryReviewRound").textContent = skipped > 0
+      ? `🔍 回頭檢視／補完未答題目 (${skipped} 題)`
+      : "🔍 回頭檢視本輪題目與解析";
+    $("btnSummaryDone").textContent = getReturnLabel(practice.returnView);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function hidePracticeSummary() {
+    practice.showingSummary = false;
+    $("practiceSummaryCard").classList.add("hidden");
+    $("practiceQuestionCard").classList.remove("hidden");
+    renderPracticeQuestion();
+  }
+
+  function renderPracticeQuestion() {
+    const q = practice.questions[practice.index];
+    const total = practice.questions.length;
+    const mod = MODULE_MAP.get(q.module);
+    const chosen = practice.answers[practice.index];
+    const hasAnswered = chosen !== undefined;
+
+    $("practiceTitle").textContent = practice.title;
+    $("practiceCounter").textContent = `${practice.index + 1} / ${total}`;
+    $("practiceProgressBar").style.width = `${Math.round(((practice.index + 1) / total) * 100)}%`;
+
+    // Show "back to module guide / concept cards" buttons
+    const guideBtn = $("btnPracticeOpenGuide");
+    const cardsBtn = $("btnPracticeOpenCards");
+    if (mod) {
+      guideBtn.classList.remove("hidden");
+      guideBtn.textContent = `📖 ${mod.code} 導讀`;
+      cardsBtn.classList.remove("hidden");
+      cardsBtn.textContent = `🗂️ ${mod.code} 圖卡`;
+    } else {
+      guideBtn.classList.add("hidden");
+      cardsBtn.classList.add("hidden");
+    }
+
+    // Badges
+    let badgesHtml = `<span class="badge badge-day">${escHtml(mod ? mod.code : "")} · ${escHtml(mod ? mod.titleZh : "")}</span>`;
+    badgesHtml += `<span class="badge badge-page">簡報 ${escHtml(q.pages)}</span>`;
+    if (q.isHighlighted) {
+      badgesHtml += `<span class="badge badge-hl">⭐ 劃記考點</span>`;
+    }
+    $("practiceBadges").innerHTML = badgesHtml;
+
+    // Bookmark button
+    const isBookmarked = progress.bookmarks.includes(q.id);
+    const bmBtn = $("btnBookmark");
+    bmBtn.textContent = isBookmarked ? "★ 已收書籤" : "☆ 書籤";
+    bmBtn.classList.toggle("active", isBookmarked);
+
+    // Plain question guide
+    const plainBtn = $("btnPlainToggle");
+    plainBtn.classList.toggle("active-blue", practice.showPlainForCurrent);
+    $("practicePlainText").textContent = q.plainQuestion;
+    $("practicePlainPanel").classList.toggle("hidden", !practice.showPlainForCurrent);
+
+    // Stem
+    $("practiceQuestion").textContent = q.question;
+
+    // Keywords hint
+    renderPracticeHints();
+
+    // Options
+    const optList = $("practiceOptions");
+    optList.innerHTML = q.options.map((opt, idx) => {
+      let cls = "option-btn";
+      if (hasAnswered) {
+        if (idx === q.answer) cls += " correct";
+        else if (idx === chosen && idx !== q.answer) cls += " wrong";
+      }
+      return `
+        <button class="${cls}" data-opt-idx="${idx}" ${hasAnswered ? "disabled" : ""}>
+          <span class="option-letter">${LETTERS[idx]}</span>
+          <span>${escHtml(opt)}</span>
+        </button>
+      `;
+    }).join("");
+
+    if (!hasAnswered) {
+      optList.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => selectPracticeOption(Number(btn.getAttribute("data-opt-idx"))));
+      });
+    }
+
+    // Explanation panel
+    const expPanel = $("practiceExplanation");
+    if (hasAnswered) {
+      const isRight = chosen === q.answer;
+      expPanel.classList.remove("hidden");
+      const banner = $("practiceExpBanner");
+      banner.className = "exp-banner " + (isRight ? "correct" : "wrong");
+      banner.textContent = isRight
+        ? `✓ 答對了！正確答案是 ${LETTERS[q.answer]}`
+        : `✕ 答錯囉！你選了 ${LETTERS[chosen]}，正確答案是 ${LETTERS[q.answer]}（已自動收進錯題本）`;
+
+      $("practiceExpPlain").textContent = q.expPlain;
+      $("practiceExpTrap").textContent = q.expTrap;
+      $("practiceExpEn").textContent = q.expEn;
+
+      const metaTags = [
+        `<span class="badge badge-page">簡報 ${escHtml(q.pages)}</span>`,
+        ...(q.tags || []).map(t => `<span class="badge badge-morandi">${escHtml(t)}</span>`)
+      ];
+      $("practiceExpMeta").innerHTML = metaTags.join("");
+
+      // Offer remove from mistake bank if currently in mistakes & answered right
+      const inMistakes = Boolean(progress.mistakes[q.id]);
+      $("practiceRemoveMistakeWrap").classList.toggle("hidden", !(isRight && inMistakes));
+    } else {
+      expPanel.classList.add("hidden");
+    }
+
+    // Nav buttons
+    $("btnPrevQ").disabled = practice.index === 0;
+    $("btnNextQ").textContent = practice.index === total - 1 ? "完成本輪 ✓" : "下一題 →";
+
+    renderPracticeDrawer();
+  }
+
+  function renderPracticeHints() {
+    const q = practice.questions[practice.index];
+    if (!q) return;
+    const panel = $("practiceHintPanel");
+    const cardBtn = $("btnCardHintToggle");
+    cardBtn.classList.toggle("active-blue", progress.showHints);
+    cardBtn.textContent = progress.showHints ? "💡 關鍵詞：開" : "💡 關鍵詞：關";
+
+    if (!progress.showHints || !q.keywords || !q.keywords.length) {
+      panel.classList.add("hidden");
+      return;
+    }
+    panel.classList.remove("hidden");
+    $("practiceHintChips").innerHTML = q.keywords
+      .map(([en, zh]) => `<span class="hint-chip"><strong>${escHtml(en)}</strong><span>${escHtml(zh)}</span></span>`)
+      .join("");
+  }
+
+  function selectPracticeOption(optIdx) {
+    if (practice.answers[practice.index] !== undefined) return;
+    const q = practice.questions[practice.index];
+    practice.answers[practice.index] = optIdx;
+    const isRight = optIdx === q.answer;
+
+    recordAnswer(q.id, optIdx, isRight);
+    renderPracticeQuestion();
+  }
+
+  function recordAnswer(qId, chosenIdx, isRight) {
+    if (!progress.records[qId]) {
+      progress.records[qId] = { correct: 0, wrong: 0, lastSelected: chosenIdx, lastCorrect: isRight };
+    }
+    const rec = progress.records[qId];
+    if (isRight) rec.correct++;
+    else rec.wrong++;
+    rec.lastSelected = chosenIdx;
+    rec.lastCorrect = isRight;
+
+    if (!isRight) {
+      progress.mistakes[qId] = (progress.mistakes[qId] || 0) + 1;
+    }
+    saveProgress();
+    updateGlobalCounters();
+  }
+
+  function renderPracticeDrawer() {
+    const grid = $("practiceDrawerGrid");
+    grid.innerHTML = practice.questions.map((q, i) => {
+      const ans = practice.answers[i];
+      let cls = "num-pill";
+      if (i === practice.index) cls += " current";
+      else if (ans !== undefined) cls += ans === q.answer ? " correct" : " wrong";
+      return `<button class="${cls}" data-jump="${i}">${i + 1}</button>`;
+    }).join("");
+
+    grid.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        practice.index = Number(btn.getAttribute("data-jump"));
+        practice.showPlainForCurrent = false;
+        hidePracticeSummary();
+      });
+    });
+  }
+
+  // ---------------- VIEW 4 & 5: 55-QUESTION STRATIFIED MOCK EXAM ----------------
+  function getExamScopePool(scope) {
+    if (scope === "highlighted") return ALL_QUESTIONS.filter(q => q.isHighlighted);
+    if (scope === "days1to3") return ALL_QUESTIONS.filter(q => q.module >= 1 && q.module <= 10);
+    if (scope === "days4to6") return ALL_QUESTIONS.filter(q => q.module >= 11 && q.module <= 19);
+    return ALL_QUESTIONS.slice();
+  }
+
+  let examAutoAdjustedCount = null;
+  let examAutoAdjustedTime = null;
+
+  function syncExamSetupUI(autoAdjustForScope) {
+    $("scopePoolAll").textContent = getExamScopePool("all").length;
+    $("scopePoolHl").textContent = getExamScopePool("highlighted").length;
+    $("scopePoolD13").textContent = getExamScopePool("days1to3").length;
+    $("scopePoolD46").textContent = getExamScopePool("days4to6").length;
+
+    const scopeRadio = document.querySelector('input[name="examScope"]:checked');
+    const scope = scopeRadio ? scopeRadio.value : "all";
+    const poolSize = getExamScopePool(scope).length;
+    const countSelect = $("examCountSelect");
+    const timeSelect = $("examTimeSelect");
+
+    if (autoAdjustForScope) {
+      if (Number(countSelect.value) > poolSize) {
+        examAutoAdjustedCount = countSelect.value;
+        countSelect.value = "20";
+        if (timeSelect.value === "60" || timeSelect.value === "75" || timeSelect.value === "90") {
+          examAutoAdjustedTime = timeSelect.value;
+          timeSelect.value = "30";
+        }
+      } else if (examAutoAdjustedCount && Number(examAutoAdjustedCount) <= poolSize) {
+        countSelect.value = examAutoAdjustedCount;
+        examAutoAdjustedCount = null;
+        if (examAutoAdjustedTime) {
+          timeSelect.value = examAutoAdjustedTime;
+          examAutoAdjustedTime = null;
+        }
+      }
+    } else {
+      examAutoAdjustedCount = null;
+      examAutoAdjustedTime = null;
+    }
+
+    const reqCount = Number(countSelect.value);
+    const actualCount = Math.min(reqCount, poolSize);
+    const hintEl = $("examSetupHint");
+    const startBtn = $("btnStartMockExam");
+
+    if (reqCount > poolSize) {
+      hintEl.className = "setup-live-hint is-warn";
+      hintEl.textContent = `提醒：此範圍題庫共有 ${poolSize} 題（少於所選 ${reqCount} 題），開考時將自動全數抽出 ${actualCount} 題。`;
+    } else {
+      hintEl.className = "setup-live-hint";
+      const minVal = Number(timeSelect.value);
+      const timeDesc = minVal > 0 ? `限時 ${minVal} 分鐘（平均每題約 ${(minVal / actualCount).toFixed(1)} 分鐘）` : "不限時（僅計時）";
+      hintEl.textContent = `本次模擬考將從 ${poolSize} 題題庫均衡抽出 ${actualCount} 題，${timeDesc}。`;
+    }
+    startBtn.textContent = `開始 ${actualCount} 題模擬考`;
+  }
+
+  function pickStratifiedQuestions(scope, requestedCount) {
+    const pool = getExamScopePool(scope);
+    const count = Math.min(requestedCount, pool.length);
+
+    // Group by module for balanced coverage
+    const byMod = new Map();
+    pool.forEach(q => {
+      if (!byMod.has(q.module)) byMod.set(q.module, []);
+      byMod.get(q.module).push(q);
+    });
+    const modIds = shuffleArray(Array.from(byMod.keys()));
+    byMod.forEach((arr, k) => byMod.set(k, shuffleArray(arr)));
+
+    const picked = [];
+    const pickedIds = new Set();
+
+    // Round-robin pick from every module in scope so all 19 modules appear evenly
+    let round = 0;
+    while (picked.length < count) {
+      let addedThisRound = false;
+      for (const mId of modIds) {
+        if (picked.length >= count) break;
+        const arr = byMod.get(mId);
+        if (arr && arr[round]) {
+          const candidate = arr[round];
+          if (!pickedIds.has(candidate.id)) {
+            picked.push(candidate);
+            pickedIds.add(candidate.id);
+            addedThisRound = true;
+          }
+        }
+      }
+      if (!addedThisRound) break;
+      round++;
+    }
+
+    return shuffleArray(picked);
+  }
+
+  function startMockExam(overrideScope, overrideCount, overrideMinutes, overrideDisableHints) {
+    const scopeRadio = document.querySelector('input[name="examScope"]:checked');
+    const scope = overrideScope || (scopeRadio ? scopeRadio.value : "all");
+    const reqCount = overrideCount || Number($("examCountSelect").value);
+    const minutes = overrideMinutes !== undefined ? overrideMinutes : Number($("examTimeSelect").value);
+    const disableHints = overrideDisableHints !== undefined ? overrideDisableHints : $("examDisableHints").checked;
+
+    const questions = pickStratifiedQuestions(scope, reqCount);
+    if (!questions.length) {
+      showToast("該範圍題數不足，請重新選擇。");
+      return;
+    }
+
+    const scopeLabels = {
+      all: "全冊 19 模組",
+      highlighted: "⭐ 高頻劃記考點",
+      days1to3: "Day 1–3（M01–M10）",
+      days4to6: "Day 4–6（M11–M19）"
+    };
+
+    clearInterval(exam.timerId);
+    exam = {
+      active: true,
+      title: `${questions.length} 題模擬考 · ${scopeLabels[scope] || "自訂"}`,
+      scope,
+      questions,
+      index: 0,
+      answers: {},
+      flagged: new Set(),
+      disableHints,
+      timeLimitSec: minutes * 60,
+      elapsedSec: 0,
+      timerId: null,
+      lastResult: null,
+      resultFilter: "wrong"
+    };
+
+    $("examRunTitle").textContent = exam.title;
+    switchView("exam-run");
+    renderExamQuestion();
+    startExamTimer();
+  }
+
+  function startExamTimer() {
+    updateExamTimerDisplay();
+    exam.timerId = setInterval(() => {
+      exam.elapsedSec++;
+      updateExamTimerDisplay();
+      if (exam.timeLimitSec > 0 && exam.elapsedSec >= exam.timeLimitSec) {
+        clearInterval(exam.timerId);
+        showToast("時間到！系統已自動交卷批改。");
+        finishMockExam();
+      }
+    }, 1000);
+  }
+
+  function updateExamTimerDisplay() {
+    const el = $("examTimerDisplay");
+    if (exam.timeLimitSec > 0) {
+      const remain = Math.max(0, exam.timeLimitSec - exam.elapsedSec);
+      el.textContent = formatTime(remain);
+      el.classList.toggle("urgent", remain <= 300);
+    } else {
+      el.textContent = "已用 " + formatTime(exam.elapsedSec);
+      el.classList.remove("urgent");
+    }
+  }
+
+  function renderExamQuestion() {
+    const q = exam.questions[exam.index];
+    const total = exam.questions.length;
+    const answeredCount = Object.keys(exam.answers).length;
+    const chosen = exam.answers[exam.index];
+
+    $("examAnsweredCount").textContent = `已作答 ${answeredCount} / ${total}`;
+    $("examBadges").innerHTML = `
+      <span class="badge badge-day">第 ${exam.index + 1} / ${total} 題</span>
+      ${q.isHighlighted ? `<span class="badge badge-hl">⭐ 劃記考點</span>` : ""}
+    `;
+
+    const isFlagged = exam.flagged.has(exam.index);
+    const flagBtn = $("btnExamFlag");
+    flagBtn.textContent = isFlagged ? "🚩 已標記" : "🚩 標記待檢查";
+    flagBtn.classList.toggle("active", isFlagged);
+
+    $("examQuestion").textContent = q.question;
+    renderExamHints();
+
+    const optList = $("examOptions");
+    optList.innerHTML = q.options.map((opt, idx) => `
+      <button class="option-btn ${chosen === idx ? "selected" : ""}" data-exam-opt="${idx}">
+        <span class="option-letter">${LETTERS[idx]}</span>
+        <span>${escHtml(opt)}</span>
+      </button>
+    `).join("");
+
+    optList.querySelectorAll("[data-exam-opt]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        exam.answers[exam.index] = Number(btn.getAttribute("data-exam-opt"));
+        renderExamQuestion();
+      });
+    });
+
+    $("btnExamPrev").disabled = exam.index === 0;
+    $("btnExamNext").textContent = exam.index === total - 1 ? "前往交卷批改 ✓" : "下一題 →";
+
+    renderExamNavGrid();
+  }
+
+  function renderExamHints() {
+    const q = exam.questions[exam.index];
+    const panel = $("examHintPanel");
+    if (!q || exam.disableHints || !progress.showHints || !q.keywords || !q.keywords.length) {
+      panel.classList.add("hidden");
+      return;
+    }
+    panel.classList.remove("hidden");
+    $("examHintChips").innerHTML = q.keywords
+      .map(([en, zh]) => `<span class="hint-chip"><strong>${escHtml(en)}</strong><span>${escHtml(zh)}</span></span>`)
+      .join("");
+  }
+
+  function renderExamNavGrid() {
+    const grid = $("examNavGrid");
+    grid.innerHTML = exam.questions.map((_, i) => {
+      let cls = "num-pill";
+      if (i === exam.index) cls += " current";
+      else if (exam.answers[i] !== undefined) cls += " answered";
+      if (exam.flagged.has(i)) cls += " flagged";
+      return `<button class="${cls}" data-ex-jump="${i}">${i + 1}</button>`;
+    }).join("");
+
+    grid.querySelectorAll("[data-ex-jump]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        exam.index = Number(btn.getAttribute("data-ex-jump"));
+        renderExamQuestion();
+      });
+    });
+  }
+
+  function confirmAndSubmitExam() {
+    const total = exam.questions.length;
+    const answered = Object.keys(exam.answers).length;
+    const unanswered = total - answered;
+    const msg = unanswered > 0
+      ? `還有 ${unanswered} 題尚未作答，確定要現在交卷批改嗎？`
+      : `全部 ${total} 題皆已作答，確定交卷批改嗎？`;
+    if (!window.confirm(msg)) return;
+    finishMockExam();
+  }
+
+  function finishMockExam() {
+    clearInterval(exam.timerId);
+    exam.active = false;
+
+    let correct = 0;
+    let wrong = 0;
+    let unanswered = 0;
+    const modBreakdown = new Map();
+    const wrongQuestionObjs = [];
+
+    exam.questions.forEach((q, idx) => {
+      const chosen = exam.answers[idx];
+      const isRight = chosen === q.answer;
+      if (!modBreakdown.has(q.module)) {
+        modBreakdown.set(q.module, { moduleId: q.module, total: 0, correct: 0 });
+      }
+      const stat = modBreakdown.get(q.module);
+      stat.total++;
+
+      if (chosen === undefined) {
+        unanswered++;
+        progress.mistakes[q.id] = (progress.mistakes[q.id] || 0) + 1;
+        wrongQuestionObjs.push(q);
+      } else if (isRight) {
+        correct++;
+        stat.correct++;
+        recordAnswer(q.id, chosen, true);
+      } else {
+        wrong++;
+        recordAnswer(q.id, chosen, false);
+        wrongQuestionObjs.push(q);
+      }
+    });
+
+    const total = exam.questions.length;
+    const score = total ? Math.round((correct / total) * 100) : 0;
+
+    // Save to history (keep latest 10)
+    progress.examHistory.unshift({
+      date: new Date().toLocaleString("zh-TW", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }),
+      title: exam.title,
+      score,
+      correct,
+      total,
+      time: formatTime(exam.elapsedSec)
+    });
+    if (progress.examHistory.length > 10) progress.examHistory.pop();
+    saveProgress();
+
+    exam.lastResult = {
+      score,
+      correct,
+      wrong,
+      unanswered,
+      total,
+      time: formatTime(exam.elapsedSec),
+      breakdown: Array.from(modBreakdown.values()).sort((a, b) => (a.correct / a.total) - (b.correct / b.total)),
+      wrongQuestions: wrongQuestionObjs
+    };
+
+    renderExamResult();
+    switchView("exam-result");
+  }
+
+  function renderExamResult() {
+    const r = exam.lastResult;
+    if (!r) return;
+
+    $("resultScoreNum").textContent = r.score;
+    const circle = $("resultScoreCircle");
+    circle.className = "score-circle " + (r.score >= 80 ? "high" : r.score >= 60 ? "mid" : "low");
+
+    let grade = "再衝一下！優先補紅區模組";
+    let headline = "發現弱點正是提分最快的時候";
+    if (r.score >= 90) {
+      grade = "A+ 實力超穩！";
+      headline = "表現非常出色，期末考勝券在握！";
+    } else if (r.score >= 80) {
+      grade = "A 穩健過關";
+      headline = "觀念很紮實，把剩餘錯題清零就能拿高分！";
+    } else if (r.score >= 65) {
+      grade = "B 基礎到位";
+      headline = "已達及格線以上，針對下方弱點模組補強即可衝上 85+！";
+    }
+
+    $("resultGradeLabel").textContent = grade;
+    $("resultHeadline").textContent = headline;
+    $("resultSubtext").textContent = `${exam.title} · 共答對 ${r.correct} / ${r.total} 題。`;
+    $("resCorrect").textContent = r.correct;
+    $("resWrong").textContent = r.wrong;
+    $("resUnanswered").textContent = r.unanswered;
+    $("resTime").textContent = r.time;
+
+    $("btnReviewExamMistakes").disabled = r.wrongQuestions.length === 0;
+
+    // Sync filter tabs & counts so 2nd+ exam always highlights active filter accurately
+    $("resWrongTabCount").textContent = r.wrongQuestions.length;
+    $("resAllTabCount").textContent = r.total;
+    document.querySelectorAll("[data-res-filter]").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-res-filter") === exam.resultFilter);
+    });
+
+    // 19-Module Weakness List
+    $("resultWeaknessList").innerHTML = r.breakdown.map(b => {
+      const mod = MODULE_MAP.get(b.moduleId);
+      const pct = Math.round((b.correct / b.total) * 100);
+      const level = pct < 60 ? "weak" : pct < 85 ? "medium" : "strong";
+      return `
+        <div class="weakness-row">
+          <div class="weakness-name">${escHtml(mod ? `${mod.code} ${mod.titleZh}` : `Module ${b.moduleId}`)}</div>
+          <div class="weakness-bar"><div class="weakness-bar-fill ${level}" style="width:${pct}%"></div></div>
+          <div class="weakness-stat">${b.correct}/${b.total} (${pct}%)</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" data-weak-guide="${b.moduleId}">導讀</button>
+            <button class="btn btn-ghost btn-sm" data-weak-cards="${b.moduleId}">知識圖卡</button>
+            <button class="btn btn-secondary btn-sm" data-weak-drill="${b.moduleId}">刷本模組</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    $("resultWeaknessList").querySelectorAll("[data-weak-guide]").forEach(btn => {
+      btn.addEventListener("click", () => openModuleGuide(Number(btn.getAttribute("data-weak-guide")), "exam-result"));
+    });
+    $("resultWeaknessList").querySelectorAll("[data-weak-cards]").forEach(btn => {
+      btn.addEventListener("click", () => openConceptCards(Number(btn.getAttribute("data-weak-cards")), "exam-result"));
+    });
+    $("resultWeaknessList").querySelectorAll("[data-weak-drill]").forEach(btn => {
+      btn.addEventListener("click", () => startModulePractice(Number(btn.getAttribute("data-weak-drill")), "exam-result"));
+    });
+
+    renderResultReviewList();
+  }
+
+  function renderResultReviewList() {
+    const filter = exam.resultFilter;
+    const items = exam.questions
+      .map((q, idx) => ({ q, idx, chosen: exam.answers[idx] }))
+      .filter(item => filter === "all" || item.chosen !== item.q.answer);
+
+    const listEl = $("resultReviewList");
+    if (!items.length) {
+      listEl.innerHTML = `<div class="empty-state"><h3>🎉 太強了！本次測驗完全沒有錯題！</h3></div>`;
+      return;
+    }
+
+    listEl.innerHTML = items.map(({ q, idx, chosen }) => {
+      const isRight = chosen === q.answer;
+      const mod = MODULE_MAP.get(q.module);
+      const chosenText = chosen === undefined ? "（未作答）" : `${LETTERS[chosen]}. ${q.options[chosen]}`;
+      return `
+        <div class="review-item ${isRight ? "is-correct" : "is-wrong"}">
+          <div class="q-badges">
+            <span class="badge ${isRight ? "badge-done" : "badge-hl"}">${isRight ? "✓ 答對" : "✕ 錯題"} · 第 ${idx + 1} 題</span>
+            <span class="badge badge-day">${escHtml(mod ? `${mod.code} ${mod.titleZh}` : "")}</span>
+            <span class="badge badge-page">簡報 ${escHtml(q.pages)}</span>
+          </div>
+          <div class="review-q-text">${escHtml(q.question)}</div>
+          <div class="review-answers">
+            <div><strong>你的選擇：</strong>${escHtml(chosenText)}</div>
+            <div style="color:var(--sage);"><strong>正確答案：</strong>${LETTERS[q.answer]}. ${escHtml(q.options[q.answer])}</div>
+          </div>
+          <div class="exp-block exp-plain" style="margin-bottom:8px;">
+            <div class="exp-block-label">💡 白話秒懂</div>
+            <p>${escHtml(q.expPlain)}</p>
+          </div>
+          <div class="exp-block exp-trap">
+            <div class="exp-block-label">⚠️ 易錯排雷</div>
+            <p>${escHtml(q.expTrap)}</p>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderExamHistory() {
+    const list = $("examHistoryList");
+    if (!progress.examHistory.length) {
+      list.innerHTML = `<div style="color:var(--text-soft);font-size:13px;">尚無模擬考紀錄，建議完成 Day 1–6 或想自我檢測時隨時開考！</div>`;
+      return;
+    }
+    list.innerHTML = progress.examHistory.map(h => `
+      <div class="history-item">
+        <div><strong>${escHtml(h.title)}</strong> <span style="color:var(--text-soft);margin-left:6px;">${escHtml(h.date)}</span></div>
+        <div>
+          <span class="badge ${h.score >= 80 ? "badge-done" : h.score >= 60 ? "badge-hl" : "badge-morandi"}">${h.score} 分（${h.correct}/${h.total}）</span>
+          <span style="color:var(--text-muted);margin-left:8px;">用時 ${escHtml(h.time)}</span>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // ---------------- VIEW 7: NOTEBOOK (MISTAKES & BOOKMARKS) ----------------
+  function renderNotebook() {
+    const mistakeIds = Object.keys(progress.mistakes).filter(id => QUESTION_MAP.has(id));
+    const bookmarkIds = progress.bookmarks.filter(id => QUESTION_MAP.has(id));
+
+    $("nbMistakeCount").textContent = mistakeIds.length;
+    $("nbBookmarkCount").textContent = bookmarkIds.length;
+
+    document.querySelectorAll(".nb-tab").forEach(tab => {
+      tab.classList.toggle("active", tab.getAttribute("data-nb-tab") === notebookTab);
+    });
+
+    const ids = notebookTab === "mistakes" ? mistakeIds : bookmarkIds;
+    const actionBar = $("nbActionBar");
+    const listEl = $("nbList");
+
+    if (!ids.length) {
+      actionBar.innerHTML = "";
+      listEl.innerHTML = notebookTab === "mistakes"
+        ? `<div class="empty-state"><h3>🎉 錯題本目前空空如也！</h3><p>練習或模擬考答錯的題目會自動記錄在這裡，方便考前集中清零。</p></div>`
+        : `<div class="empty-state"><h3>尚未收藏任何書籤</h3><p>刷題時按「☆ 書籤」或快捷鍵 <strong>S</strong>，即可把重點考題存進這裡。</p></div>`;
+      return;
+    }
+
+    actionBar.innerHTML = `
+      <div style="font-size:13.5px;color:var(--text-muted);">
+        共 <strong>${ids.length}</strong> 題待複習（點擊右方按鈕可立刻進入互動重練）
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" id="btnStartNotebookDrill">
+          🔁 開始重練全部 (${ids.length} 題)
+        </button>
+        ${notebookTab === "mistakes" ? `<button class="btn btn-ghost btn-sm danger-text" id="btnClearMistakes">清空錯題本</button>` : ""}
+      </div>
+    `;
+
+    $("btnStartNotebookDrill").addEventListener("click", () => {
+      const qs = ids.map(id => QUESTION_MAP.get(id)).filter(Boolean);
+      const label = notebookTab === "mistakes" ? "錯題本清零複習" : "書籤精選複習";
+      startPracticeSession(label, shuffleArray(qs), null, "notebook", notebookTab === "mistakes");
+    });
+
+    if (notebookTab === "mistakes" && $("btnClearMistakes")) {
+      $("btnClearMistakes").addEventListener("click", () => {
+        if (!window.confirm("確定要清空錯題本嗎？")) return;
+        progress.mistakes = {};
+        saveProgress();
+        updateGlobalCounters();
+        renderNotebook();
+        showToast("已清空錯題本");
+      });
+    }
+
+    listEl.innerHTML = ids.map(id => {
+      const q = QUESTION_MAP.get(id);
+      const mod = MODULE_MAP.get(q.module);
+      const errCount = progress.mistakes[id] || 0;
+      return `
+        <div class="nb-card">
+          <div class="nb-card-top">
+            <div class="q-badges">
+              <span class="badge badge-day">${escHtml(mod ? `${mod.code} ${mod.titleZh}` : "")}</span>
+              <span class="badge badge-page">簡報 ${escHtml(q.pages)}</span>
+              ${q.isHighlighted ? `<span class="badge badge-hl">⭐ 劃記考點</span>` : ""}
+              ${notebookTab === "mistakes" ? `<span class="badge badge-morandi">錯 ${errCount} 次</span>` : ""}
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-secondary btn-sm" data-nb-practice="${q.id}">單題重練</button>
+              <button class="btn btn-ghost btn-sm" data-nb-remove="${q.id}">移除</button>
+            </div>
+          </div>
+          <div class="review-q-text" style="margin:4px 0;">${escHtml(q.question)}</div>
+          <div style="font-size:13px;color:var(--sage);font-weight:600;">正解：${LETTERS[q.answer]}. ${escHtml(q.options[q.answer])}</div>
+          <div style="font-size:13px;color:var(--text-muted);">💡 ${escHtml(q.expPlain)}</div>
+        </div>
+      `;
+    }).join("");
+
+    listEl.querySelectorAll("[data-nb-practice]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const q = QUESTION_MAP.get(btn.getAttribute("data-nb-practice"));
+        if (q) startPracticeSession("單題重點複習", [q], q.module, "notebook", notebookTab === "mistakes");
+      });
+    });
+
+    listEl.querySelectorAll("[data-nb-remove]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-nb-remove");
+        if (notebookTab === "mistakes") {
+          delete progress.mistakes[id];
+          showToast("已從錯題本移除 ✓");
+        } else {
+          progress.bookmarks = progress.bookmarks.filter(x => x !== id);
+          showToast("已取消書籤");
+        }
+        saveProgress();
+        updateGlobalCounters();
+        renderNotebook();
+      });
+    });
+  }
+
+  // ---------------- GLOSSARY & CASES DRAWER ----------------
+  function openGlossary() {
+    $("glossaryBackdrop").classList.remove("hidden");
+    $("glossaryDrawer").classList.remove("hidden");
+    renderGlossaryList();
+    setTimeout(() => $("glossarySearch").focus(), 50);
+  }
+
+  function closeGlossary() {
+    $("glossaryBackdrop").classList.add("hidden");
+    $("glossaryDrawer").classList.add("hidden");
+  }
+
+  function renderGlossaryList() {
+    const q = ($("glossarySearch").value || "").trim().toLowerCase();
+    const items = GLOSSARY.filter(item => {
+      if (glossaryFilter !== "all" && item.type !== glossaryFilter) return false;
+      if (!q) return true;
+      return (
+        item.title.toLowerCase().includes(q) ||
+        item.tag.toLowerCase().includes(q) ||
+        item.desc.toLowerCase().includes(q)
+      );
+    });
+
+    const el = $("glossaryList");
+    if (!items.length) {
+      el.innerHTML = `<div class="empty-state"><h3>找不到相符的術語或判例</h3><p>試試搜尋 MFN、Asbestos、Shrimp、Bolar、DSU 等關鍵字。</p></div>`;
+      return;
+    }
+
+    el.innerHTML = items.map(item => `
+      <div class="gl-item">
+        <div class="gl-item-head">
+          <strong>${escHtml(item.title)}</strong>
+          <span class="badge ${item.type === "case" ? "badge-hl" : "badge-morandi"}">${escHtml(item.tag)}</span>
+        </div>
+        <p>${escHtml(item.desc)}</p>
+      </div>
+    `).join("");
+  }
+
+  // ---------------- Wire Up Event Listeners ----------------
+  function bindEvents() {
+    // Brand home (click + keyboard accessibility)
+    const goHome = () => {
+      if (exam.active && !window.confirm("模擬考仍在進行中，確定要離開並放棄本次測驗嗎？")) return;
+      if (exam.active) { clearInterval(exam.timerId); exam.active = false; }
+      switchView("dashboard");
+    };
+    $("brandHome").addEventListener("click", goHome);
+    $("brandHome").addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        goHome();
+      }
+    });
+
+    // Main nav
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const v = btn.getAttribute("data-view");
+        if (exam.active && !window.confirm("模擬考仍在進行中，確定要離開並放棄本次測驗嗎？")) return;
+        if (exam.active) { clearInterval(exam.timerId); exam.active = false; }
+        if (v === "concept-cards") cardsReturnView = "dashboard";
+        switchView(v);
+      });
+    });
+
+    // Global hint toggle
+    $("globalHintToggle").addEventListener("change", e => {
+      progress.showHints = e.target.checked;
+      saveProgress();
+      syncHintControls();
+      if (currentView === "exam-run" && exam.disableHints) {
+        showToast("目前為純英文實戰模擬考，考中已鎖定隱藏提示（練習模式仍生效）");
+      } else {
+        showToast(progress.showHints ? "已開啟中文關鍵詞提示" : "已關閉關鍵詞提示（純英文模式）");
+      }
+    });
+
+    // Dark mode toggle
+    $("themeToggle").addEventListener("click", () => {
+      progress.theme = progress.theme === "dark" ? "light" : "dark";
+      saveProgress();
+      applyTheme();
+    });
+
+    // Dashboard quick actions
+    $("btnSmartStart").addEventListener("click", () => {
+      if (smartNextModuleId) {
+        openModuleGuide(smartNextModuleId, "dashboard");
+      } else {
+        startMockExam("all", 55, 60, true);
+      }
+    });
+
+    $("btnQuickMock55").addEventListener("click", () => {
+      startMockExam("all", 55, 60, true);
+    });
+
+    $("btnStartHighlighted").addEventListener("click", () => {
+      let qs = ALL_QUESTIONS.filter(q => q.isHighlighted);
+      if ($("optShuffle").checked) qs = shuffleArray(qs);
+      startPracticeSession("⭐ 簡報劃記高頻考點專區", qs, null, "dashboard", false);
+    });
+
+    $("btnStartAllRandom").addEventListener("click", () => {
+      startPracticeSession("🎲 全冊 19 模組隨機刷題", shuffleArray(ALL_QUESTIONS), null, "dashboard", false);
+    });
+
+    $("btnStartUnanswered").addEventListener("click", () => {
+      const qs = ALL_QUESTIONS.filter(q => !progress.records[q.id]);
+      if (!qs.length) {
+        showToast("太厲害了！全冊 115 題你都已經練習過一輪囉！");
+        return;
+      }
+      startPracticeSession("🆕 尚未作答題目專區", $("optShuffle").checked ? shuffleArray(qs) : qs, null, "dashboard", false);
+    });
+
+    $("optHighlightOnly").addEventListener("change", () => {
+      renderDayCallout();
+      renderModuleGrid();
+    });
+
+    // Module Guide actions (preserves return context!)
+    $("btnGuideBack").addEventListener("click", () => {
+      const target = guideReturnView || "dashboard";
+      if (target === "practice" && practice.questions.length) {
+        switchView("practice");
+      } else {
+        switchView(target);
+      }
+    });
+    $("btnGuideToCards").addEventListener("click", () => openConceptCards(activeGuideModuleId, guideReturnView));
+    $("btnGuideNextCards").addEventListener("click", () => openConceptCards(activeGuideModuleId, guideReturnView));
+    $("btnGuideStartTop").addEventListener("click", () => startModulePractice(activeGuideModuleId, guideReturnView === "exam-result" ? "exam-result" : "dashboard"));
+    $("btnGuideStartQuiz").addEventListener("click", () => startModulePractice(activeGuideModuleId, guideReturnView === "exam-result" ? "exam-result" : "dashboard"));
+    $("guideStep2").addEventListener("click", () => openConceptCards(activeGuideModuleId, guideReturnView));
+    $("guideStep3").addEventListener("click", () => startModulePractice(activeGuideModuleId, guideReturnView === "exam-result" ? "exam-result" : "dashboard"));
+    $("btnGuidePrevMod").addEventListener("click", () => {
+      if (activeGuideModuleId > 1) openModuleGuide(activeGuideModuleId - 1);
+    });
+    $("btnGuideNextMod").addEventListener("click", () => {
+      if (activeGuideModuleId < MODULES.length) openModuleGuide(activeGuideModuleId + 1);
+    });
+
+    // Interactive Concept & Rule Cards actions (preserves return context!)
+    $("btnCardsBack").addEventListener("click", () => {
+      const target = cardsReturnView || "dashboard";
+      if (target === "practice" && practice.questions.length) {
+        switchView("practice");
+      } else {
+        switchView(target);
+      }
+    });
+    $("btnCardsToGuide").addEventListener("click", () => openModuleGuide(activeCardsModuleId, cardsReturnView));
+    $("ccStep1").addEventListener("click", () => openModuleGuide(activeCardsModuleId, cardsReturnView));
+    $("ccStep3").addEventListener("click", () => startModulePractice(activeCardsModuleId, cardsReturnView === "exam-result" ? "exam-result" : "dashboard"));
+    $("btnCardsStartQuiz").addEventListener("click", () => startModulePractice(activeCardsModuleId, cardsReturnView === "exam-result" ? "exam-result" : "dashboard"));
+    $("btnCardsBottomQuiz").addEventListener("click", () => startModulePractice(activeCardsModuleId, cardsReturnView === "exam-result" ? "exam-result" : "dashboard"));
+    $("btnCardsPrevMod").addEventListener("click", () => {
+      if (activeCardsModuleId > 1) openConceptCards(activeCardsModuleId - 1);
+    });
+    $("btnCardsNextMod").addEventListener("click", () => {
+      if (activeCardsModuleId < MODULES.length) openConceptCards(activeCardsModuleId + 1);
+    });
+    $("btnTreeExpandAll").addEventListener("click", () => {
+      $("ccRuleTree").querySelectorAll(".tree-node").forEach(node => {
+        node.classList.remove("collapsed");
+        const trig = node.querySelector(".tree-trigger");
+        if (trig) trig.setAttribute("aria-expanded", "true");
+      });
+    });
+    $("btnTreeCollapseAll").addEventListener("click", () => {
+      $("ccRuleTree").querySelectorAll(".tree-node").forEach(node => {
+        node.classList.add("collapsed");
+        const trig = node.querySelector(".tree-trigger");
+        if (trig) trig.setAttribute("aria-expanded", "false");
+      });
+    });
+    $("btnFlipAllBack").addEventListener("click", () => {
+      const cards = $("ccFlashcardGrid").querySelectorAll(".flip-card");
+      cards.forEach((c, idx) => {
+        c.classList.add("flipped");
+        flippedCardIndices.add(idx);
+      });
+      updateFlipCounter(cards.length);
+    });
+    $("btnFlipAllFront").addEventListener("click", () => {
+      const cards = $("ccFlashcardGrid").querySelectorAll(".flip-card");
+      cards.forEach(c => c.classList.remove("flipped"));
+      flippedCardIndices.clear();
+      updateFlipCounter(cards.length);
+    });
+
+    // Practice view controls
+    $("btnPracticeBack").addEventListener("click", () => switchView(practice.returnView || "dashboard"));
+    $("btnPracticeOpenCards").addEventListener("click", () => {
+      const q = practice.questions[practice.index];
+      if (q) openConceptCards(q.module, "practice");
+    });
+    $("btnPracticeOpenGuide").addEventListener("click", () => {
+      const q = practice.questions[practice.index];
+      if (q) openModuleGuide(q.module, "practice");
+    });
+    $("btnToggleDrawer").addEventListener("click", () => {
+      $("practiceDrawer").classList.toggle("hidden");
+    });
+
+    $("btnPlainToggle").addEventListener("click", () => {
+      practice.showPlainForCurrent = !practice.showPlainForCurrent;
+      renderPracticeQuestion();
+    });
+
+    $("btnCardHintToggle").addEventListener("click", () => {
+      progress.showHints = !progress.showHints;
+      saveProgress();
+      syncHintControls();
+    });
+
+    $("btnBookmark").addEventListener("click", () => {
+      const q = practice.questions[practice.index];
+      if (!q) return;
+      const idx = progress.bookmarks.indexOf(q.id);
+      if (idx >= 0) {
+        progress.bookmarks.splice(idx, 1);
+        showToast("已取消書籤");
+      } else {
+        progress.bookmarks.push(q.id);
+        showToast("已加入書籤收藏 ★");
+      }
+      saveProgress();
+      renderPracticeQuestion();
+    });
+
+    $("btnRemoveMistake").addEventListener("click", () => {
+      const q = practice.questions[practice.index];
+      if (!q) return;
+      delete progress.mistakes[q.id];
+      saveProgress();
+      updateGlobalCounters();
+      $("practiceRemoveMistakeWrap").classList.add("hidden");
+      showToast("已從錯題本移除，繼續保持！✓");
+    });
+
+    $("btnPrevQ").addEventListener("click", () => {
+      if (practice.index > 0) {
+        practice.index--;
+        practice.showPlainForCurrent = false;
+        renderPracticeQuestion();
+      }
+    });
+
+    $("btnNextQ").addEventListener("click", () => {
+      if (practice.index < practice.questions.length - 1) {
+        practice.index++;
+        practice.showPlainForCurrent = false;
+        renderPracticeQuestion();
+      } else {
+        showPracticeSummary();
+      }
+    });
+
+    // Practice summary actions
+    $("btnSummaryRetryWrong").addEventListener("click", () => {
+      const wrongQs = practice.questions.filter((q, i) => practice.answers[i] !== undefined && practice.answers[i] !== q.answer);
+      if (wrongQs.length) {
+        startPracticeSession(`🔁 錯題即時重練：${practice.title}`, wrongQs, practice.moduleId, practice.returnView, true);
+      }
+    });
+    $("btnSummaryNextMod").addEventListener("click", () => {
+      if (practice.moduleId && MODULE_MAP.has(practice.moduleId + 1)) {
+        openModuleGuide(practice.moduleId + 1, "dashboard");
+      }
+    });
+    $("btnSummaryOpenCards").addEventListener("click", () => {
+      if (practice.moduleId) {
+        openConceptCards(practice.moduleId, "practice");
+      }
+    });
+    $("btnSummaryReviewRound").addEventListener("click", () => {
+      const firstUnanswered = practice.questions.findIndex((_, i) => practice.answers[i] === undefined);
+      if (firstUnanswered >= 0) practice.index = firstUnanswered;
+      hidePracticeSummary();
+    });
+    $("btnSummaryDone").addEventListener("click", () => switchView(practice.returnView || "dashboard"));
+
+    // Exam setup radio card visual sync + live pool check
+    $("examScopeOptions").querySelectorAll(".radio-card").forEach(card => {
+      card.addEventListener("click", () => {
+        $("examScopeOptions").querySelectorAll(".radio-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+        const input = card.querySelector("input");
+        if (input) input.checked = true;
+        syncExamSetupUI(true);
+      });
+    });
+    $("examCountSelect").addEventListener("change", () => syncExamSetupUI(false));
+    $("examTimeSelect").addEventListener("change", () => syncExamSetupUI(false));
+
+    $("btnStartMockExam").addEventListener("click", () => startMockExam());
+
+    // Exam run controls
+    $("btnExamFlag").addEventListener("click", () => {
+      if (exam.flagged.has(exam.index)) exam.flagged.delete(exam.index);
+      else exam.flagged.add(exam.index);
+      renderExamQuestion();
+    });
+
+    $("btnExamPrev").addEventListener("click", () => {
+      if (exam.index > 0) {
+        exam.index--;
+        renderExamQuestion();
+      }
+    });
+
+    $("btnExamNext").addEventListener("click", () => {
+      if (exam.index < exam.questions.length - 1) {
+        exam.index++;
+        renderExamQuestion();
+      } else {
+        confirmAndSubmitExam();
+      }
+    });
+
+    $("btnExamSubmit").addEventListener("click", confirmAndSubmitExam);
+
+    $("btnExamAbort").addEventListener("click", () => {
+      if (!window.confirm("確定要放棄本次模擬考嗎？（本次進度將不會計入成績）")) return;
+      clearInterval(exam.timerId);
+      exam.active = false;
+      switchView("exam-setup");
+    });
+
+    // Exam result controls
+    $("btnReviewExamMistakes").addEventListener("click", () => {
+      if (exam.lastResult && exam.lastResult.wrongQuestions.length) {
+        startPracticeSession("🔁 本次模擬考錯題重練", exam.lastResult.wrongQuestions, null, "exam-result", true);
+      }
+    });
+    $("btnRetakeExam").addEventListener("click", () => switchView("exam-setup"));
+    $("btnResultToDash").addEventListener("click", () => switchView("dashboard"));
+
+    document.querySelectorAll("[data-res-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-res-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        exam.resultFilter = btn.getAttribute("data-res-filter");
+        renderResultReviewList();
+      });
+    });
+
+    // Notebook controls
+    document.querySelectorAll(".nb-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        notebookTab = tab.getAttribute("data-nb-tab");
+        renderNotebook();
+      });
+    });
+
+    $("btnResetProgress").addEventListener("click", () => {
+      if (!window.confirm("確定要清除所有作答紀錄、模組完成狀態、錯題本、書籤與模擬考紀錄嗎？此動作無法復原。")) return;
+      const keepTheme = progress.theme;
+      const keepHints = progress.showHints;
+      progress = defaultProgress();
+      progress.theme = keepTheme;
+      progress.showHints = keepHints;
+      saveProgress();
+      updateGlobalCounters();
+      renderNotebook();
+      showToast("已重設所有學習紀錄");
+    });
+
+    // Glossary drawer
+    $("btnOpenGlossary").addEventListener("click", openGlossary);
+    $("btnCloseGlossary").addEventListener("click", closeGlossary);
+    $("glossaryBackdrop").addEventListener("click", closeGlossary);
+    $("glossarySearch").addEventListener("input", renderGlossaryList);
+    document.querySelectorAll("[data-gl-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-gl-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        glossaryFilter = btn.getAttribute("data-gl-filter");
+        renderGlossaryList();
+      });
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", e => {
+      const glossaryOpen = !$("glossaryDrawer").classList.contains("hidden");
+      if (e.key === "Escape" && glossaryOpen) {
+        closeGlossary();
+        return;
+      }
+      if (glossaryOpen) return;
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
+
+      const key = e.key.toLowerCase();
+
+      if (currentView === "practice" && !practice.showingSummary) {
+        const map = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+        if (key === "h") {
+          progress.showHints = !progress.showHints;
+          saveProgress();
+          syncHintControls();
+          return;
+        }
+        if (key === "g") {
+          practice.showPlainForCurrent = !practice.showPlainForCurrent;
+          renderPracticeQuestion();
+          return;
+        }
+        if (key === "s") {
+          $("btnBookmark").click();
+          return;
+        }
+        if (practice.answers[practice.index] === undefined && key in map) {
+          selectPracticeOption(map[key]);
+          return;
+        }
+        if (e.key === "Enter") {
+          if (practice.answers[practice.index] === undefined) {
+            showToast("請先選一個答案（A–D / 1–4），或按 → 跳過本題");
+          } else {
+            $("btnNextQ").click();
+          }
+        } else if (e.key === "ArrowRight") {
+          $("btnNextQ").click();
+        } else if (e.key === "ArrowLeft") {
+          $("btnPrevQ").click();
+        }
+      } else if (currentView === "exam-run") {
+        const map = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+        if (key in map) {
+          exam.answers[exam.index] = map[key];
+          renderExamQuestion();
+        } else if (key === "f") {
+          $("btnExamFlag").click();
+        } else if (e.key === "ArrowRight") {
+          $("btnExamNext").click();
+        } else if (e.key === "ArrowLeft") {
+          $("btnExamPrev").click();
+        }
+      }
+    });
+  }
+
+  // ---------------- Boot ----------------
+  function init() {
+    applyTheme();
+    syncHintControls();
+    bindEvents();
+    syncExamSetupUI(false);
+    updateGlobalCounters();
+    renderDashboard();
+  }
+
+  init();
+})();

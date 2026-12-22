@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Intl Trade Law 期末衝刺站 · 6 天 × 19 模組 × 55 題模考</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="回到首頁">
+          <div class="brand-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"></path>
+              <path d="M5 7h14"></path>
+              <path d="M3 14l2-7 2 7a2.5 2.5 0 0 1-4 0Z"></path>
+              <path d="M17 14l2-7 2 7a2.5 2.5 0 0 1-4 0Z"></path>
+              <path d="M8 21h8"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Intl Trade Law 期末衝刺站</h1>
+            <p>6 天 19 模組白話自學 · 55 題英文選擇題衝刺</p>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="主要導覽">
+          <button class="nav-btn active" data-view="dashboard">
+            <span>6 天 × 19 模組</span>
+          </button>
+          <button class="nav-btn" data-view="concept-cards">
+            <span>知識圖卡</span>
+          </button>
+          <button class="nav-btn" data-view="exam-setup">
+            <span>55 題模擬考</span>
+          </button>
+          <button class="nav-btn" data-view="notebook">
+            <span>錯題本與書籤</span>
+            <span class="nav-count" id="navMistakeCount">0</span>
+          </button>
+        </nav>
+
+        <div class="topbar-controls">
+          <button class="btn btn-ghost btn-sm" id="btnOpenGlossary" title="隨時查詢英文縮寫、法律名詞與經典案例故事">
+            📖 辭典／判例
+          </button>
+          <label class="toggle-chip" title="快捷鍵 H：開關題目中的中文關鍵詞提示">
+            <input type="checkbox" id="globalHintToggle" checked />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span class="toggle-label">關鍵詞提示</span>
+          </label>
+          <button class="icon-btn" id="themeToggle" title="切換夜間護眼模式" aria-label="切換夜間護眼模式">
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- VIEW 1: 6-DAY SPRINT DASHBOARD & 19 MODULES -->
+      <section id="view-dashboard" class="view active">
+        <div class="hero-card">
+          <div class="hero-left">
+            <div class="eyebrow">6-DAY SPRINT PLAN · 國際貿易法小白友善衝刺</div>
+            <h2>6 天攻克 19 個英文模組，穩拿 55 題期末考</h2>
+            <p class="hero-desc">
+              先花 <strong>2 分鐘看懂白話導讀卡</strong>，再進題庫刷全英文選擇題（總計 <strong id="heroTotalQ">0</strong> 題，含
+              <span class="inline-hl">⭐ 簡報劃記高頻考點</span>）。答題時可隨時開關中文關鍵詞與白話題意提示，答完立即看三層超白話解析與防雷提醒。
+            </p>
+            <div class="sprint-progress-block">
+              <div class="sprint-progress-head">
+                <span>6 天衝刺總進度（19 模組達標數）</span>
+                <strong id="sprintProgressText">0 / 19 模組完成 (0%)</strong>
+              </div>
+              <div class="sprint-bar">
+                <div class="sprint-bar-fill" id="sprintBarFill"></div>
+              </div>
+            </div>
+            <div class="newbie-flow-hint">
+              新手推薦節奏：<span>① 2 分鐘白話導讀</span> → <span>② 互動知識圖卡</span> → <span>③ 英文選擇題刷題</span>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="btnSmartStart">
+                🚀 新手第 1 步：M01 白話導讀
+              </button>
+              <button class="btn btn-secondary" id="btnQuickMock55">
+                🎯 55 題期末模考
+              </button>
+              <button class="btn btn-morandi-gold" id="btnStartHighlighted">
+                ⭐ 專攻劃記高頻考點 (<span id="heroHighlightCount">0</span> 題)
+              </button>
+              <button class="btn btn-ghost" id="btnStartAllRandom">
+                🎲 全冊隨機刷題
+              </button>
+              <button class="btn btn-ghost" id="btnStartUnanswered">
+                🆕 僅練未答題
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-value" id="statModulesDone">0 / 19</div>
+              <div class="stat-label">已達標模組</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="statAnswered">0 / 0</div>
+              <div class="stat-label">已練習題數</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="statAccuracy">--%</div>
+              <div class="stat-label">累計正確率</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value stat-rose" id="statMistakes">0</div>
+              <div class="stat-label">待清零錯題</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6-Day Filter Tabs -->
+        <div class="day-bar-wrap">
+          <div class="day-tabs" id="dayTabs" role="tablist" aria-label="6 天衝刺排程"></div>
+          <div class="practice-options">
+            <label class="mini-check">
+              <input type="checkbox" id="optShuffle" />
+              <span>隨機打亂題序</span>
+            </label>
+            <label class="mini-check">
+              <input type="checkbox" id="optHighlightOnly" />
+              <span>只看 ⭐ 劃記考點</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Active Day Goal Callout -->
+        <div class="day-callout" id="dayCallout"></div>
+
+        <!-- 19 Module Cards Grid -->
+        <div class="module-grid" id="moduleGrid"></div>
+      </section>
+
+      <!-- VIEW 2: BEGINNER 2-MINUTE PLAIN-LANGUAGE MODULE GUIDE -->
+      <section id="view-module-guide" class="view">
+        <div class="session-toolbar">
+          <button class="btn btn-ghost btn-sm" id="btnGuideBack">← 返回模組總覽</button>
+          <div class="session-meta">
+            <span class="badge badge-day" id="guideDayBadge">Day 1</span>
+            <span class="badge badge-page" id="guidePageBadge">p. 3–13</span>
+            <span class="badge badge-hl hidden" id="guideHlBadge">⭐ 簡報劃記高頻區</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btnGuideToCards">🗂️ 下一步：知識圖卡</button>
+          <button class="btn btn-primary btn-sm" id="btnGuideStartTop">直接進入本模組刷題 →</button>
+        </div>
+
+        <div class="mod-stepper" aria-label="本模組三步驟學習流程">
+          <button type="button" class="step-pill active" id="guideStep1">① 白話導讀</button>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <button type="button" class="step-pill" id="guideStep2">② 互動知識圖卡</button>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <button type="button" class="step-pill" id="guideStep3">③ 英文選擇題刷題</button>
+        </div>
+
+        <article class="guide-card">
+          <div class="guide-header">
+            <div class="eyebrow" id="guideCode">MODULE 01</div>
+            <h2 id="guideTitleEn"></h2>
+            <p class="guide-title-zh" id="guideTitleZh"></p>
+          </div>
+
+          <div class="guide-analogy-box">
+            <div class="guide-box-label">💡 一句話生活比喻（小白秒懂這章在幹嘛）</div>
+            <p id="guideAnalogy"></p>
+          </div>
+
+          <div class="guide-grid">
+            <div class="guide-section">
+              <h3>📌 必考核心白話重點</h3>
+              <ul class="guide-bullets" id="guideTakeaways"></ul>
+            </div>
+
+            <div class="guide-section">
+              <h3>🔤 考題高頻英文關鍵字（看到就要認得）</h3>
+              <div class="guide-terms" id="guideTerms"></div>
+            </div>
+          </div>
+
+          <div class="guide-section" id="guideCasesSection">
+            <h3>⚖️ 經典判例 30 秒白話故事</h3>
+            <div class="guide-cases" id="guideCases"></div>
+          </div>
+
+          <div class="guide-trap-box">
+            <div class="guide-box-label">⚠️ 小白防雷提醒（選擇題最愛挖的坑）</div>
+            <p id="guideTrap"></p>
+          </div>
+
+          <div class="guide-footer">
+            <button class="btn btn-ghost" id="btnGuidePrevMod">← 上一個模組</button>
+            <div class="guide-footer-center">
+              <button class="btn btn-secondary" id="btnGuideNextCards">
+                下一步：看知識圖卡 🗂️
+              </button>
+              <button class="btn btn-primary" id="btnGuideStartQuiz">
+                直接刷本模組題目 (<span id="guideQuizCount">0</span> 題) →
+              </button>
+            </div>
+            <button class="btn btn-ghost" id="btnGuideNextMod">下一個模組 →</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 2B: INTERACTIVE CONCEPT & RULE CARDS -->
+      <section id="view-concept-cards" class="view">
+        <div class="session-toolbar">
+          <button class="btn btn-ghost btn-sm" id="btnCardsBack">← 返回模組總覽</button>
+          <div class="session-meta">
+            <span class="badge badge-day" id="ccDayBadge">Day 1</span>
+            <span class="badge badge-page" id="ccPageBadge">p. 3–13</span>
+            <span class="badge badge-hl hidden" id="ccHlBadge">⭐ 簡報劃記高頻區</span>
+          </div>
+          <div class="session-right-actions">
+            <button class="btn btn-ghost btn-sm" id="btnCardsToGuide">📖 2 分鐘白話導讀</button>
+            <button class="btn btn-primary btn-sm" id="btnCardsStartQuiz">✏️ 刷本模組題目 →</button>
+          </div>
+        </div>
+
+        <div class="mod-stepper" aria-label="本模組三步驟學習流程">
+          <button type="button" class="step-pill done" id="ccStep1">① 白話導讀</button>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <button type="button" class="step-pill active" id="ccStep2">② 互動知識圖卡</button>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <button type="button" class="step-pill" id="ccStep3">③ 英文選擇題刷題</button>
+        </div>
+
+        <!-- M01 - M19 Quick Switcher Strip -->
+        <div class="cc-switcher-bar" id="ccModuleStrip" aria-label="切換模組知識圖卡"></div>
+
+        <!-- Module Header -->
+        <div class="cc-hero">
+          <div class="eyebrow" id="ccCode">CONCEPT & RULE CARDS · MODULE 01 / 19</div>
+          <h2 id="ccTitleEn"></h2>
+          <p class="cc-title-zh" id="ccTitleZh"></p>
+        </div>
+
+        <!-- (a) Collapsible Concept Flowchart Tree -->
+        <div class="cc-panel">
+          <div class="cc-panel-head">
+            <div>
+              <div class="eyebrow">A · STRUCTURED RULE TREE</div>
+              <h3>結構化概念流程圖（原則 → 構成要件 → 例外 → 常見陷阱）</h3>
+              <p class="section-sub">點擊各層節點可自由折疊／展開，建議考前先按「全部收合」自己默背，再逐層點開核對！</p>
+            </div>
+            <div class="cc-panel-actions">
+              <button class="btn btn-ghost btn-sm" id="btnTreeExpandAll">全部展開</button>
+              <button class="btn btn-ghost btn-sm" id="btnTreeCollapseAll">全部收合（自我測驗）</button>
+            </div>
+          </div>
+          <div class="rule-tree" id="ccRuleTree"></div>
+        </div>
+
+        <!-- (b) 3D Flip English Legal Term Flashcards -->
+        <div class="cc-panel">
+          <div class="cc-panel-head">
+            <div>
+              <div class="eyebrow">B · FLIP FLASHCARDS</div>
+              <h3>翻轉式英文關鍵字字卡（正面英文術語 · 背面中文解釋＋考點線索）</h3>
+              <p class="section-sub">點擊任一卡片翻面記憶，練到看到英文法條術語就能 1 秒聯想考點！</p>
+            </div>
+            <div class="cc-panel-actions">
+              <span class="badge badge-morandi" id="ccFlipCounter">已翻開 0 / 4 張</span>
+              <button class="btn btn-ghost btn-sm" id="btnFlipAllBack">全部翻至背面</button>
+              <button class="btn btn-ghost btn-sm" id="btnFlipAllFront">全部翻回正面</button>
+            </div>
+          </div>
+          <div class="flashcard-grid" id="ccFlashcardGrid"></div>
+        </div>
+
+        <!-- (c) Easily Confused Concepts Side-by-Side Comparison Table -->
+        <div class="cc-panel">
+          <div class="cc-panel-head">
+            <div>
+              <div class="eyebrow">C · CONFUSABLE CONCEPTS COMPARISON</div>
+              <h3 id="ccCompTitle">易混概念比較表</h3>
+              <p class="section-sub">期末考最愛把相近條款並排挖坑，一張表直接看清差異。</p>
+            </div>
+          </div>
+          <div class="comp-scroll-hint">← 手機版可左右滑動查看完整對照表 →</div>
+          <div class="comp-table-wrap" id="ccCompTableWrap"></div>
+          <div class="comp-tip-box" id="ccCompTip"></div>
+        </div>
+
+        <div class="cc-bottom-nav">
+          <button class="btn btn-ghost" id="btnCardsPrevMod">← 上一個模組圖卡</button>
+          <button class="btn btn-primary btn-lg" id="btnCardsBottomQuiz">
+            圖卡記熟了！立刻刷本模組題目 (<span id="ccQuizCount">0</span> 題) →
+          </button>
+          <button class="btn btn-ghost" id="btnCardsNextMod">下一個模組圖卡 →</button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: MODULE PRACTICE ROOM -->
+      <section id="view-practice" class="view">
+        <div class="session-toolbar">
+          <button class="btn btn-ghost btn-sm" id="btnPracticeBack">← 返回</button>
+          <div class="session-meta">
+            <span class="session-title" id="practiceTitle">模組刷題</span>
+            <span class="session-progress-text" id="practiceCounter">1 / 6</span>
+          </div>
+          <div class="session-right-actions">
+            <button class="btn btn-ghost btn-sm hidden" id="btnPracticeOpenCards">🗂️ 知識圖卡</button>
+            <button class="btn btn-ghost btn-sm hidden" id="btnPracticeOpenGuide">📖 白話導讀</button>
+            <button class="btn btn-ghost btn-sm" id="btnToggleDrawer">題號總覽</button>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="practiceProgressBar"></div>
+        </div>
+
+        <div class="question-drawer hidden" id="practiceDrawer">
+          <div class="drawer-legend">
+            <span><i class="dot dot-current"></i>目前</span>
+            <span><i class="dot dot-correct"></i>答對</span>
+            <span><i class="dot dot-wrong"></i>答錯</span>
+            <span><i class="dot dot-unanswered"></i>未答</span>
+          </div>
+          <div class="drawer-grid" id="practiceDrawerGrid"></div>
+        </div>
+
+        <article class="question-card" id="practiceQuestionCard">
+          <div class="q-header">
+            <div class="q-badges" id="practiceBadges"></div>
+            <div class="q-actions">
+              <button class="chip-btn" id="btnPlainToggle" title="快捷鍵 G：展開白話題意導讀">
+                💬 白話題意
+              </button>
+              <button class="chip-btn" id="btnCardHintToggle" title="快捷鍵 H：開關英文關鍵詞提示">
+                💡 關鍵詞
+              </button>
+              <button class="chip-btn" id="btnBookmark" title="快捷鍵 S：收藏到書籤">
+                ☆ 書籤
+              </button>
+            </div>
+          </div>
+
+          <h2 class="q-stem" id="practiceQuestion"></h2>
+
+          <!-- Beginner Plain-Language Question Guide (on-demand toggle) -->
+          <div class="plain-guide-box hidden" id="practicePlainPanel">
+            <span class="plain-guide-tag">白話題意導讀</span>
+            <span id="practicePlainText"></span>
+          </div>
+
+          <!-- Bilingual Keyword Chips -->
+          <div class="hint-panel" id="practiceHintPanel">
+            <div class="hint-title">必考英文關鍵詞提示（快捷鍵 H 可隨時關閉，訓練純英文閱讀）</div>
+            <div class="hint-chips" id="practiceHintChips"></div>
+          </div>
+
+          <div class="options-list" id="practiceOptions" role="radiogroup" aria-label="選項"></div>
+
+          <!-- 3-Layer Beginner Explanation Panel -->
+          <div class="explanation-panel hidden" id="practiceExplanation">
+            <div class="exp-banner" id="practiceExpBanner"></div>
+            <div class="exp-body">
+              <div class="exp-block exp-plain">
+                <div class="exp-block-label">💡 白話秒懂（為什麼是這個答案？）</div>
+                <p id="practiceExpPlain"></p>
+              </div>
+              <div class="exp-block exp-trap">
+                <div class="exp-block-label">⚠️ 易錯選項排雷</div>
+                <p id="practiceExpTrap"></p>
+              </div>
+              <div class="exp-block exp-en-box">
+                <div class="exp-block-label">📘 英文核心考點（對齊考試用語）</div>
+                <p id="practiceExpEn"></p>
+              </div>
+              <div class="exp-meta" id="practiceExpMeta"></div>
+            </div>
+            <div class="exp-mistake-action hidden" id="practiceRemoveMistakeWrap">
+              <button class="btn btn-sm btn-secondary" id="btnRemoveMistake">
+                ✓ 這題已經懂了，從錯題本移除
+              </button>
+            </div>
+          </div>
+
+          <div class="q-footer">
+            <button class="btn btn-ghost" id="btnPrevQ">← 上一題</button>
+            <div class="shortcut-hint">快捷鍵：A–D / 1–4 作答 · Enter 下一題 · G 白話題意 · H 關鍵詞 · S 書籤</div>
+            <button class="btn btn-primary" id="btnNextQ">下一題 →</button>
+          </div>
+        </article>
+
+        <!-- Practice Round Completion Summary Card -->
+        <article class="practice-summary-card hidden" id="practiceSummaryCard">
+          <div class="eyebrow">SESSION COMPLETE · 本輪刷題總結</div>
+          <h2 id="summaryHeadline">本輪刷題完成！</h2>
+          <p class="hero-desc" id="summarySubtext"></p>
+          <div class="summary-metrics">
+            <div class="metric-pill">答對：<strong id="sumCorrect">0</strong></div>
+            <div class="metric-pill">答錯：<strong id="sumWrong">0</strong></div>
+            <div class="metric-pill">未答：<strong id="sumSkipped">0</strong></div>
+            <div class="metric-pill">本輪正確率：<strong id="sumAccuracy">0%</strong></div>
+          </div>
+          <div class="summary-mastery-banner hidden" id="summaryMasteryBanner"></div>
+          <div class="summary-actions">
+            <button class="btn btn-primary hidden" id="btnSummaryRetryWrong">🔁 立刻重練本輪錯題</button>
+            <button class="btn btn-primary hidden" id="btnSummaryNextMod">➡️ 前往下一模組白話導讀</button>
+            <button class="btn btn-secondary hidden" id="btnSummaryOpenCards">🗂️ 複習本模組知識圖卡</button>
+            <button class="btn btn-ghost" id="btnSummaryReviewRound">🔍 回頭檢視本輪題目與解析</button>
+            <button class="btn btn-ghost" id="btnSummaryDone">← 返回總覽</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 4: 55-QUESTION MOCK EXAM SETUP -->
+      <section id="view-exam-setup" class="view">
+        <div class="setup-card">
+          <div class="eyebrow">FINAL MOCK EXAM · 期末全真模擬</div>
+          <h2>55 題英文選擇題模擬考</h2>
+          <p class="hero-desc">
+            預設完全比照期末考規格：<strong>55 題跨 19 模組均衡隨機抽題</strong>。作答中不公布答案，交卷後自動產出「19 模組弱點熱度表」與「三層白話錯題解析」，錯題也會自動收進錯題本。
+          </p>
+
+          <div class="setup-grid">
+            <div class="setup-group">
+              <label class="setup-label">測驗範圍</label>
+              <div class="radio-cards" id="examScopeOptions">
+                <label class="radio-card selected">
+                  <input type="radio" name="examScope" value="all" checked />
+                  <strong>全冊 19 模組（推薦） · <span id="scopePoolAll">115</span> 題</strong>
+                  <span>跨 19 個模組依權重均衡抽題，最貼近期末考</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="examScope" value="highlighted" />
+                  <strong>⭐ 簡報劃記高頻區 · <span id="scopePoolHl">20</span> 題</strong>
+                  <span>集中檢驗 M05–M08、M11–M12 等劃記重點</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="examScope" value="days1to3" />
+                  <strong>Day 1–3 範圍（M01–M10） · <span id="scopePoolD13">60</span> 題</strong>
+                  <span>概論、WTO、關稅與數量限制、不歧視原則</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="examScope" value="days4to6" />
+                  <strong>Day 4–6 範圍（M11–M19） · <span id="scopePoolD46">55</span> 題</strong>
+                  <span>例外與 RTA、TBT/SPS、貿易救濟、GATS、TRIPS、DSU</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="setup-row">
+              <div class="setup-group">
+                <label class="setup-label" for="examCountSelect">考題數量</label>
+                <select id="examCountSelect" class="select-input">
+                  <option value="55" selected>55 題（期末考全真規格）</option>
+                  <option value="30">30 題（中場檢核）</option>
+                  <option value="20">20 題（每日 15 分鐘小測）</option>
+                </select>
+              </div>
+              <div class="setup-group">
+                <label class="setup-label" for="examTimeSelect">作答限時</label>
+                <select id="examTimeSelect" class="select-input">
+                  <option value="60" selected>60 分鐘（實戰節奏）</option>
+                  <option value="75">75 分鐘（標準考場）</option>
+                  <option value="90">90 分鐘（寬裕思考）</option>
+                  <option value="30">30 分鐘（小測適用）</option>
+                  <option value="0">不限時（僅記錄用時）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="setup-group">
+              <label class="mini-check">
+                <input type="checkbox" id="examDisableHints" checked />
+                <span>模擬考期間隱藏所有中文提示（純英文實戰模式，取消勾選可保留關鍵詞）</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setup-live-hint" id="examSetupHint"></div>
+
+          <div class="setup-actions">
+            <button class="btn btn-primary btn-lg" id="btnStartMockExam">開始模擬考</button>
+          </div>
+
+          <div class="history-section" id="examHistorySection">
+            <h3>近期模擬考紀錄</h3>
+            <div id="examHistoryList" class="history-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: MOCK EXAM IN PROGRESS -->
+      <section id="view-exam-run" class="view">
+        <div class="exam-topbar">
+          <div class="exam-info">
+            <strong id="examRunTitle">55 題期末模擬考</strong>
+            <span id="examAnsweredCount">已作答 0 / 55</span>
+          </div>
+          <div class="exam-timer" id="examTimerDisplay">60:00</div>
+          <div class="exam-top-actions">
+            <button class="btn btn-ghost btn-sm" id="btnExamAbort">放棄測驗</button>
+            <button class="btn btn-primary btn-sm" id="btnExamSubmit">交卷批改</button>
+          </div>
+        </div>
+
+        <div class="exam-layout">
+          <article class="question-card" id="practiceQuestionCard">
+            <div class="q-header">
+              <div class="q-badges" id="examBadges"></div>
+              <div class="q-actions">
+                <button class="chip-btn" id="btnExamFlag">🚩 標記待檢查</button>
+              </div>
+            </div>
+
+            <h2 class="q-stem" id="examQuestion"></h2>
+
+            <div class="hint-panel" id="examHintPanel">
+              <div class="hint-title">中文關鍵詞輔助</div>
+              <div class="hint-chips" id="examHintChips"></div>
+            </div>
+
+            <div class="options-list" id="examOptions" role="radiogroup"></div>
+
+            <div class="q-footer">
+              <button class="btn btn-ghost" id="btnExamPrev">← 上一題</button>
+              <div class="shortcut-hint">快捷鍵：A–D / 1–4 作答 · ← / → 切題 · F 標記待檢查</div>
+              <button class="btn btn-primary" id="btnExamNext">下一題 →</button>
+            </div>
+          </article>
+
+          <aside class="exam-sidebar">
+            <h4>題號導覽</h4>
+            <div class="drawer-legend compact">
+              <span><i class="dot dot-current"></i>目前</span>
+              <span><i class="dot dot-answered"></i>已答</span>
+              <span><i class="dot dot-flagged"></i>標記</span>
+            </div>
+            <div class="exam-nav-grid" id="examNavGrid"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 6: MOCK EXAM RESULT & 19-MODULE WEAKNESS REPORT -->
+      <section id="view-exam-result" class="view">
+        <div class="result-hero">
+          <div class="score-ring-wrap">
+            <div class="score-circle" id="resultScoreCircle">
+              <span class="score-number" id="resultScoreNum">0</span>
+              <span class="score-unit">分</span>
+            </div>
+            <div class="score-grade" id="resultGradeLabel">繼續加油</div>
+          </div>
+          <div class="result-summary">
+            <div class="eyebrow">FINAL EXAM REPORT · 考後診斷報告</div>
+            <h2 id="resultHeadline">模擬考完成</h2>
+            <p id="resultSubtext" class="hero-desc"></p>
+            <div class="result-metrics">
+              <div class="metric-pill">答對：<strong id="resCorrect">0</strong></div>
+              <div class="metric-pill">答錯：<strong id="resWrong">0</strong></div>
+              <div class="metric-pill">未答：<strong id="resUnanswered">0</strong></div>
+              <div class="metric-pill">用時：<strong id="resTime">00:00</strong></div>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="btnReviewExamMistakes">🔁 立刻重練本次錯題</button>
+              <button class="btn btn-secondary" id="btnRetakeExam">再考一次</button>
+              <button class="btn btn-ghost" id="btnResultToDash">回到 6 天總覽</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <h3>19 模組弱點分析（依正確率由低到高排序）</h3>
+          <p class="section-sub">先點最上方玫瑰紅模組的「白話導讀」，再把該模組刷到 80% 以上，提分最快！</p>
+          <div class="weakness-list" id="resultWeaknessList"></div>
+        </div>
+
+        <div class="result-panel">
+          <div class="section-header">
+            <div>
+              <h3>作答三層白話解析總覽</h3>
+              <p class="section-sub">所有答錯與未答題目皆已自動存入「錯題本」。</p>
+            </div>
+            <div class="tab-pills">
+              <button class="tab-pill active" data-res-filter="wrong">僅看錯題與未答 (<span id="resWrongTabCount">0</span>)</button>
+              <button class="tab-pill" data-res-filter="all">查看全部題目 (<span id="resAllTabCount">0</span>)</button>
+            </div>
+          </div>
+          <div class="review-list" id="resultReviewList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 7: NOTEBOOK (MISTAKES & BOOKMARKS) -->
+      <section id="view-notebook" class="view">
+        <div class="notebook-header">
+          <div>
+            <div class="eyebrow">PERSONAL REVIEW LOG · 本機自動存檔</div>
+            <h2>錯題本與書籤複習</h2>
+          </div>
+          <div class="notebook-header-actions">
+            <button class="btn btn-ghost btn-sm danger-text" id="btnResetProgress">重設所有學習紀錄</button>
+          </div>
+        </div>
+
+        <div class="notebook-tabs">
+          <button class="nb-tab active" data-nb-tab="mistakes">
+            錯題本 (<span id="nbMistakeCount">0</span>)
+          </button>
+          <button class="nb-tab" data-nb-tab="bookmarks">
+            書籤收藏 (<span id="nbBookmarkCount">0</span>)
+          </button>
+        </div>
+
+        <div class="nb-action-bar" id="nbActionBar"></div>
+        <div class="nb-list" id="nbList"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Intl Trade Law 期末衝刺站 · 依據《國際貿易法》364 頁課程簡報編寫 · 純離線運作，所有學習進度儲存在本機瀏覽器</p>
+    </footer>
+  </div>
+
+  <!-- Searchable Glossary & Landmark Cases Slide-Over Drawer -->
+  <div class="drawer-backdrop hidden" id="glossaryBackdrop"></div>
+  <aside class="glossary-drawer hidden" id="glossaryDrawer" aria-label="高頻名詞與經典判例速查">
+    <div class="glossary-head">
+      <div>
+        <h3>高頻英文術語＆經典判例速查</h3>
+        <p>小白專用白話小辭典，隨時搜尋不中斷作答</p>
+      </div>
+      <button class="icon-btn" id="btnCloseGlossary" aria-label="關閉辭典">✕</button>
+    </div>
+    <div class="glossary-controls">
+      <input type="search" id="glossarySearch" class="search-input" placeholder="搜尋英文縮寫、名詞、案例或中文（如 MFN, Shrimp, Bolar）..." />
+      <div class="tab-pills">
+        <button class="tab-pill active" data-gl-filter="all">全部</button>
+        <button class="tab-pill" data-gl-filter="term">必背術語</button>
+        <button class="tab-pill" data-gl-filter="case">經典判例故事</button>
+      </div>
+    </div>
+    <div class="glossary-list" id="glossaryList"></div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Standard non-module scripts for 100% offline file:// support -->
+  <script src="data/modules.js"></script>
+  <script src="data/concept-cards.js"></script>
+  <script src="data/questions-part1.js"></script>
+  <script src="data/questions-part2.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
