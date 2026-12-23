@@ -37,6 +37,10 @@
           <button class="nav-btn" data-view="concept-cards">
             <span>知識圖卡</span>
           </button>
+          <button class="nav-btn" data-view="past-quizzes">
+            <span>歷屆小考</span>
+            <span class="nav-count nav-count-blue">90</span>
+          </button>
           <button class="nav-btn" data-view="exam-setup">
             <span>55 題模擬考</span>
           </button>
@@ -306,6 +310,66 @@
         </div>
       </section>
 
+      <!-- VIEW 2C: AUTHENTIC PAST QUIZZES (QUIZ 1-9, 90 QUESTIONS) -->
+      <section id="view-past-quizzes" class="view">
+        <div class="hero-card">
+          <div class="hero-left">
+            <div class="eyebrow">AUTHENTIC PAST QUIZZES · 學期 9 次小考原題庫</div>
+            <h2>歷屆小考原題專區（小考一～九 · 共 90 題）</h2>
+            <p class="hero-desc">
+              完整收錄本學期 <strong>9 次英文小考真題（90 題）</strong>，依原卷順序整理並核對官方紅筆訂正答案（含 4 題多選題與 1 題 WTO 入會排序題）。每題皆附小白白話題意、英文關鍵詞與三層排雷解析，考前必刷兩輪！
+            </p>
+            <div class="sprint-progress-block">
+              <div class="sprint-progress-head">
+                <span>歷屆小考掌握進度（9 次小考達標數）</span>
+                <strong id="pqProgressText">0 / 9 次小考達標 (0%)</strong>
+              </div>
+              <div class="sprint-bar">
+                <div class="sprint-bar-fill" id="pqBarFill"></div>
+              </div>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="btnPqStartAll">
+                🔥 依序刷全部 90 題原題
+              </button>
+              <button class="btn btn-secondary" id="btnPqMock55">
+                🎯 55 題歷屆原題仿真模考
+              </button>
+              <button class="btn btn-morandi-gold" id="btnPqStartMulti">
+                ☑️ 專攻多選與排序魔王題 (5 題)
+              </button>
+              <button class="btn btn-ghost" id="btnPqStartRandom">
+                🎲 90 題隨機打亂
+              </button>
+              <button class="btn btn-ghost" id="btnPqStartUnanswered">
+                🆕 僅練未答原題
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-value" id="pqStatQuizzesDone">0 / 9</div>
+              <div class="stat-label">已達標小考</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="pqStatAnswered">0 / 90</div>
+              <div class="stat-label">已練原題數</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="pqStatAccuracy">--%</div>
+              <div class="stat-label">原題正確率</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value stat-rose" id="pqStatMistakes">0</div>
+              <div class="stat-label">原題待清錯題</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-grid" id="pastQuizGrid"></div>
+      </section>
+
       <!-- VIEW 3: MODULE PRACTICE ROOM -->
       <section id="view-practice" class="view">
         <div class="session-toolbar">
@@ -366,6 +430,11 @@
           </div>
 
           <div class="options-list" id="practiceOptions" role="radiogroup" aria-label="選項"></div>
+
+          <div class="multi-submit-bar hidden" id="practiceMultiSubmitWrap">
+            <span class="multi-hint-text" id="practiceMultiHint">☑️ 本題為多選題：可勾選多個選項，選完後按「確認多選答案」</span>
+            <button class="btn btn-primary" id="btnSubmitMulti">確認多選答案 ✓</button>
+          </div>
 
           <!-- 3-Layer Beginner Explanation Panel -->
           <div class="explanation-panel hidden" id="practiceExplanation">
@@ -454,6 +523,11 @@
                   <strong>Day 4–6 範圍（M11–M19） · <span id="scopePoolD46">55</span> 題</strong>
                   <span>例外與 RTA、TBT/SPS、貿易救濟、GATS、TRIPS、DSU</span>
                 </label>
+                <label class="radio-card radio-card-full">
+                  <input type="radio" name="examScope" value="past" />
+                  <strong>📝 歷屆小考原題專區（小考一～九） · <span id="scopePoolPast">90</span> 題</strong>
+                  <span>從本學期 9 次小考真題跨次均衡抽題，最貼近老師命題風格！</span>
+                </label>
               </div>
             </div>
 
@@ -530,6 +604,9 @@
             </div>
 
             <div class="options-list" id="examOptions" role="radiogroup"></div>
+            <div class="multi-exam-hint hidden" id="examMultiHint">
+              ☑️ 本題為多選題（Select all that apply）：可點選多個選項，再次點擊可取消。
+            </div>
 
             <div class="q-footer">
               <button class="btn btn-ghost" id="btnExamPrev">← 上一題</button>
@@ -659,6 +736,7 @@
   <script src="data/concept-cards.js"></script>
   <script src="data/questions-part1.js"></script>
   <script src="data/questions-part2.js"></script>
+  <script src="data/past-quizzes.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

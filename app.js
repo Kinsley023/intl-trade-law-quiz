@@ -13,20 +13,25 @@
   "use strict";
 
   const STORAGE_KEY = "intl_trade_law_sprint_v2";
-  const LETTERS = ["A", "B", "C", "D"];
+  const LETTERS = ["A", "B", "C", "D", "E"];
 
-  // Combine question banks
+  // Combine core question banks & authentic past quizzes
   const ALL_QUESTIONS = [
     ...(window.QUIZ_QUESTIONS_PART1 || []),
     ...(window.QUIZ_QUESTIONS_PART2 || [])
   ];
+  const PAST_QUIZZES = window.PAST_QUIZZES || [];
+  const PAST_QUIZ_QUESTIONS = window.PAST_QUIZ_QUESTIONS || [];
+  const ALL_BANK_QUESTIONS = [...ALL_QUESTIONS, ...PAST_QUIZ_QUESTIONS];
+
   const MODULES = window.STUDY_MODULES || [];
   const CONCEPT_CARDS = window.CONCEPT_CARDS || {};
   const SPRINT_DAYS = window.SPRINT_DAYS || [];
   const GLOSSARY = window.GLOSSARY_ITEMS || [];
 
-  const QUESTION_MAP = new Map(ALL_QUESTIONS.map(q => [q.id, q]));
+  const QUESTION_MAP = new Map(ALL_BANK_QUESTIONS.map(q => [q.id, q]));
   const MODULE_MAP = new Map(MODULES.map(m => [m.id, m]));
+  const PAST_QUIZ_MAP = new Map(PAST_QUIZZES.map(pq => [pq.id, pq]));
 
   // ---------------- Persistent State ----------------
   function defaultProgress() {
@@ -85,9 +90,11 @@
     returnView: "dashboard",
     questions: [],
     index: 0,
-    answers: {}, // index -> chosen option index
+    answers: {}, // index -> chosen option index (number) or sorted array for multi
+    pendingMulti: [], // temporary multi-select picks before clicking submit
     showPlainForCurrent: false,
-    isMistakeMode: false
+    isMistakeMode: false,
+    showingSummary: false
   };
 
   // Mock exam state
@@ -152,6 +159,63 @@
     return ALL_QUESTIONS.filter(q => q.module === modId);
   }
 
+  function getQuestionsByPastQuiz(quizId) {
+    return PAST_QUIZ_QUESTIONS.filter(q => q.quiz === quizId);
+  }
+
+  function isMultiQuestion(q) {
+    return Boolean(q && q.type === "multi" && Array.isArray(q.answers));
+  }
+
+  function isAnswerCorrect(q, chosen) {
+    if (chosen === undefined || chosen === null) return false;
+    if (isMultiQuestion(q)) {
+      if (!Array.isArray(chosen) || chosen.length !== q.answers.length) return false;
+      const a = chosen.slice().sort((x, y) => x - y);
+      const b = q.answers.slice().sort((x, y) => x - y);
+      return a.every((v, i) => v === b[i]);
+    }
+    return chosen === q.answer;
+  }
+
+  function formatChosenText(q, chosen) {
+    if (chosen === undefined || chosen === null || (Array.isArray(chosen) && !chosen.length)) {
+      return "（未作答）";
+    }
+    if (Array.isArray(chosen)) {
+      return chosen.slice().sort((a, b) => a - b).map(i => LETTERS[i]).join("、");
+    }
+    return `${LETTERS[chosen]}. ${q.options[chosen] || ""}`;
+  }
+
+  function formatCorrectText(q) {
+    if (isMultiQuestion(q)) {
+      return q.answers.slice().sort((a, b) => a - b).map(i => LETTERS[i]).join("、") + "（多選全對）";
+    }
+    return `${LETTERS[q.answer]}. ${q.options[q.answer] || ""}`;
+  }
+
+  function getPastQuizStats(quizId) {
+    const qs = getQuestionsByPastQuiz(quizId);
+    let answered = 0;
+    let correctLast = 0;
+    qs.forEach(q => {
+      const rec = progress.records[q.id];
+      if (rec) {
+        answered++;
+        if (rec.lastCorrect) correctLast++;
+      }
+    });
+    const pct = qs.length ? Math.round((correctLast / qs.length) * 100) : 0;
+    return {
+      total: qs.length,
+      answered,
+      correctLast,
+      pct,
+      isMastered: qs.length > 0 && pct >= 80
+    };
+  }
+
   function getModuleStats(modId) {
     const qs = getQuestionsByModule(modId);
     let answered = 0;
@@ -203,14 +267,17 @@
       const v = btn.getAttribute("data-view");
       const active =
         v === viewId ||
-        (v === "dashboard" && (viewId === "module-guide" || viewId === "practice")) ||
-        (v === "exam-setup" && (viewId === "exam-run" || viewId === "exam-result"));
+        (v === "past-quizzes" && viewId === "practice" && practice.returnView === "past-quizzes") ||
+        (v === "dashboard" && (viewId === "module-guide" || (viewId === "practice" && practice.returnView !== "past-quizzes" && practice.returnView !== "notebook" && practice.returnView !== "exam-result"))) ||
+        (v === "notebook" && viewId === "practice" && practice.returnView === "notebook") ||
+        (v === "exam-setup" && (viewId === "exam-run" || viewId === "exam-result" || (viewId === "practice" && practice.returnView === "exam-result")));
       btn.classList.toggle("active", active);
     });
 
     updateGlobalCounters();
     if (viewId === "dashboard") renderDashboard();
     if (viewId === "concept-cards") renderConceptCardsView(activeCardsModuleId);
+    if (viewId === "past-quizzes") renderPastQuizzes();
     if (viewId === "exam-setup") {
       syncExamSetupUI();
       renderExamHistory();
@@ -224,6 +291,7 @@
       if (practice.showingSummary) return "← 返回本輪刷題總結";
       return `← 返回刷題（第 ${practice.index + 1}/${practice.questions.length} 題）`;
     }
+    if (view === "past-quizzes") return "← 返回歷屆小考";
     if (view === "exam-result") return "← 返回模考報告";
     if (view === "notebook") return "← 返回錯題本與書籤";
     return "← 返回模組總覽";
@@ -685,6 +753,86 @@
     $("ccFlipCounter").textContent = `已翻開 ${flippedCardIndices.size} / ${total} 張`;
   }
 
+  // ---------------- VIEW 2C: AUTHENTIC PAST QUIZZES (9 QUIZZES, 90 QUESTIONS) ----------------
+  function renderPastQuizzes() {
+    const totalQ = PAST_QUIZ_QUESTIONS.length;
+    let answered = 0;
+    let correctAttempts = 0;
+    let totalAttempts = 0;
+    let mistakesCount = 0;
+
+    PAST_QUIZ_QUESTIONS.forEach(q => {
+      const rec = progress.records[q.id];
+      if (rec) {
+        answered++;
+        correctAttempts += rec.correct || 0;
+        totalAttempts += (rec.correct || 0) + (rec.wrong || 0);
+      }
+      if (progress.mistakes[q.id]) mistakesCount++;
+    });
+
+    let masteredQuizzes = 0;
+    PAST_QUIZZES.forEach(pq => {
+      if (getPastQuizStats(pq.id).isMastered) masteredQuizzes++;
+    });
+
+    const pct = PAST_QUIZZES.length ? Math.round((masteredQuizzes / PAST_QUIZZES.length) * 100) : 0;
+    $("pqProgressText").textContent = `${masteredQuizzes} / ${PAST_QUIZZES.length} 次小考達標 (${pct}%)`;
+    $("pqBarFill").style.width = `${pct}%`;
+
+    $("pqStatQuizzesDone").textContent = `${masteredQuizzes} / ${PAST_QUIZZES.length}`;
+    $("pqStatAnswered").textContent = `${answered} / ${totalQ}`;
+    $("pqStatAccuracy").textContent = totalAttempts ? `${Math.round((correctAttempts / totalAttempts) * 100)}%` : "--%";
+    $("pqStatMistakes").textContent = mistakesCount;
+
+    const grid = $("pastQuizGrid");
+    grid.innerHTML = PAST_QUIZZES.map(pq => {
+      const st = getPastQuizStats(pq.id);
+      const hasMulti = getQuestionsByPastQuiz(pq.id).some(q => isMultiQuestion(q));
+      return `
+        <div class="module-card ${st.isMastered ? "is-mastered" : ""}">
+          <div class="mod-top">
+            <div class="mod-top-left">
+              <span class="badge badge-day">${escHtml(pq.label)}</span>
+              <span class="badge badge-page">${escHtml(pq.date)}</span>
+              ${hasMulti ? `<span class="badge badge-hl">☑️ 含多選</span>` : `<span class="badge badge-morandi">${escHtml(pq.note)}</span>`}
+              ${st.isMastered ? `<span class="badge badge-done">✓ 已達標</span>` : ""}
+            </div>
+          </div>
+          <h3 class="mod-title-en">${escHtml(pq.titleEn)}</h3>
+          <div class="mod-title-zh">${escHtml(pq.title)}</div>
+          <p class="mod-tldr">📝 ${escHtml(pq.desc)}</p>
+          <div class="mod-progress">
+            <div class="mod-progress-meta">
+              <span>原題 ${st.total} 題 · 已答 ${st.answered} 題</span>
+              <strong>掌握度 ${st.pct}%</strong>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-fill ${st.isMastered ? "done" : ""}" style="width:${st.pct}%"></div>
+            </div>
+          </div>
+          <div class="pq-card-actions">
+            <button class="btn btn-ghost btn-sm" data-pq-guide="${pq.guideModule}">📖 對應導讀</button>
+            <button class="btn btn-primary btn-sm" data-pq-start="${pq.id}">✏️ 刷 ${escHtml(pq.label)} (${st.total})</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    grid.querySelectorAll("[data-pq-guide]").forEach(btn => {
+      btn.addEventListener("click", () => openModuleGuide(Number(btn.getAttribute("data-pq-guide")), "past-quizzes"));
+    });
+    grid.querySelectorAll("[data-pq-start]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qId = Number(btn.getAttribute("data-pq-start"));
+        const pq = PAST_QUIZ_MAP.get(qId);
+        if (!pq) return;
+        const qs = getQuestionsByPastQuiz(qId);
+        startPracticeSession(`📝 ${pq.label} · ${pq.title}`, qs, null, "past-quizzes", false);
+      });
+    });
+  }
+
   // ---------------- VIEW 3: PRACTICE ROOM ----------------
   function startModulePractice(modId, returnView) {
     const m = MODULE_MAP.get(modId);
@@ -710,6 +858,7 @@
       questions,
       index: 0,
       answers: {},
+      pendingMulti: [],
       showPlainForCurrent: false,
       isMistakeMode: !!isMistakeMode,
       showingSummary: false
@@ -738,7 +887,7 @@
       const ans = practice.answers[i];
       if (ans === undefined) {
         skipped++;
-      } else if (ans === q.answer) {
+      } else if (isAnswerCorrect(q, ans)) {
         correct++;
       } else {
         wrong++;
@@ -850,9 +999,17 @@
     }
 
     // Badges
-    let badgesHtml = `<span class="badge badge-day">${escHtml(mod ? mod.code : "")} · ${escHtml(mod ? mod.titleZh : "")}</span>`;
-    badgesHtml += `<span class="badge badge-page">簡報 ${escHtml(q.pages)}</span>`;
-    if (q.isHighlighted) {
+    let badgesHtml = "";
+    if (q.isPastQuiz) {
+      const pq = PAST_QUIZ_MAP.get(q.quiz);
+      badgesHtml += `<span class="badge badge-day">📝 ${escHtml(pq ? pq.label : `小考(${q.quiz})`)} Q${q.num}</span>`;
+    } else {
+      badgesHtml += `<span class="badge badge-day">${escHtml(mod ? mod.code : "")} · ${escHtml(mod ? mod.titleZh : "")}</span>`;
+    }
+    badgesHtml += `<span class="badge badge-page">${q.isPastQuiz ? escHtml(mod ? `${mod.code} ${mod.titleZh}` : q.pages) : `簡報 ${escHtml(q.pages)}`}</span>`;
+    if (isMultiQuestion(q)) {
+      badgesHtml += `<span class="badge badge-hl">☑️ 多選題</span>`;
+    } else if (q.isHighlighted) {
       badgesHtml += `<span class="badge badge-hl">⭐ 劃記考點</span>`;
     }
     $("practiceBadges").innerHTML = badgesHtml;
@@ -875,17 +1032,33 @@
     // Keywords hint
     renderPracticeHints();
 
-    // Options
+    // Options (supports single-choice 3–5 options AND multi-select!)
+    const multi = isMultiQuestion(q);
     const optList = $("practiceOptions");
+    const multiWrap = $("practiceMultiSubmitWrap");
+
     optList.innerHTML = q.options.map((opt, idx) => {
       let cls = "option-btn";
-      if (hasAnswered) {
+      if (multi) {
+        if (hasAnswered) {
+          const picked = Array.isArray(chosen) && chosen.includes(idx);
+          const isTrue = q.answers.includes(idx);
+          if (picked && isTrue) cls += " correct";
+          else if (picked && !isTrue) cls += " wrong";
+          else if (!picked && isTrue) cls += " missed";
+        } else if (practice.pendingMulti.includes(idx)) {
+          cls += " selected";
+        }
+      } else if (hasAnswered) {
         if (idx === q.answer) cls += " correct";
         else if (idx === chosen && idx !== q.answer) cls += " wrong";
       }
+      const badgeLabel = multi && !hasAnswered
+        ? (practice.pendingMulti.includes(idx) ? "✓" : LETTERS[idx])
+        : LETTERS[idx];
       return `
         <button class="${cls}" data-opt-idx="${idx}" ${hasAnswered ? "disabled" : ""}>
-          <span class="option-letter">${LETTERS[idx]}</span>
+          <span class="option-letter">${badgeLabel}</span>
           <span>${escHtml(opt)}</span>
         </button>
       `;
@@ -893,27 +1066,48 @@
 
     if (!hasAnswered) {
       optList.querySelectorAll(".option-btn").forEach(btn => {
-        btn.addEventListener("click", () => selectPracticeOption(Number(btn.getAttribute("data-opt-idx"))));
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-opt-idx"));
+          if (multi) togglePracticeMultiOption(idx);
+          else selectPracticeOption(idx);
+        });
       });
+    }
+
+    if (multi && !hasAnswered) {
+      multiWrap.classList.remove("hidden");
+      const pickedLetters = practice.pendingMulti.slice().sort((a, b) => a - b).map(i => LETTERS[i]).join("、");
+      $("practiceMultiHint").textContent = pickedLetters
+        ? `☑️ 多選題已勾選：${pickedLetters}（點選項可取消，選完按右方確認）`
+        : "☑️ 本題為多選題：請勾選所有正確選項後按「確認多選答案」";
+      $("btnSubmitMulti").disabled = practice.pendingMulti.length === 0;
+    } else {
+      multiWrap.classList.add("hidden");
     }
 
     // Explanation panel
     const expPanel = $("practiceExplanation");
     if (hasAnswered) {
-      const isRight = chosen === q.answer;
+      const isRight = isAnswerCorrect(q, chosen);
       expPanel.classList.remove("hidden");
       const banner = $("practiceExpBanner");
       banner.className = "exp-banner " + (isRight ? "correct" : "wrong");
+      const correctStr = multi
+        ? q.answers.map(i => LETTERS[i]).join("、")
+        : LETTERS[q.answer];
+      const chosenStr = multi
+        ? (Array.isArray(chosen) ? chosen.map(i => LETTERS[i]).join("、") : "")
+        : LETTERS[chosen];
       banner.textContent = isRight
-        ? `✓ 答對了！正確答案是 ${LETTERS[q.answer]}`
-        : `✕ 答錯囉！你選了 ${LETTERS[chosen]}，正確答案是 ${LETTERS[q.answer]}（已自動收進錯題本）`;
+        ? `✓ 答對了！正確答案是 ${correctStr}`
+        : `✕ 答錯囉！你選了 ${chosenStr}，正確答案是 ${correctStr}（已自動收進錯題本）`;
 
       $("practiceExpPlain").textContent = q.expPlain;
       $("practiceExpTrap").textContent = q.expTrap;
       $("practiceExpEn").textContent = q.expEn;
 
       const metaTags = [
-        `<span class="badge badge-page">簡報 ${escHtml(q.pages)}</span>`,
+        `<span class="badge badge-page">${q.isPastQuiz ? escHtml(q.pages) : `簡報 ${escHtml(q.pages)}`}</span>`,
         ...(q.tags || []).map(t => `<span class="badge badge-morandi">${escHtml(t)}</span>`)
       ];
       $("practiceExpMeta").innerHTML = metaTags.join("");
@@ -953,10 +1147,36 @@
   function selectPracticeOption(optIdx) {
     if (practice.answers[practice.index] !== undefined) return;
     const q = practice.questions[practice.index];
+    if (optIdx < 0 || optIdx >= q.options.length) return;
     practice.answers[practice.index] = optIdx;
-    const isRight = optIdx === q.answer;
+    const isRight = isAnswerCorrect(q, optIdx);
 
     recordAnswer(q.id, optIdx, isRight);
+    renderPracticeQuestion();
+  }
+
+  function togglePracticeMultiOption(optIdx) {
+    if (practice.answers[practice.index] !== undefined) return;
+    const q = practice.questions[practice.index];
+    if (!isMultiQuestion(q) || optIdx < 0 || optIdx >= q.options.length) return;
+    const pos = practice.pendingMulti.indexOf(optIdx);
+    if (pos >= 0) practice.pendingMulti.splice(pos, 1);
+    else practice.pendingMulti.push(optIdx);
+    renderPracticeQuestion();
+  }
+
+  function submitPracticeMulti() {
+    if (practice.answers[practice.index] !== undefined) return;
+    const q = practice.questions[practice.index];
+    if (!isMultiQuestion(q) || !practice.pendingMulti.length) {
+      showToast("請至少勾選一個選項！");
+      return;
+    }
+    const finalPick = practice.pendingMulti.slice().sort((a, b) => a - b);
+    practice.answers[practice.index] = finalPick;
+    practice.pendingMulti = [];
+    const isRight = isAnswerCorrect(q, finalPick);
+    recordAnswer(q.id, finalPick, isRight);
     renderPracticeQuestion();
   }
 
@@ -983,13 +1203,14 @@
       const ans = practice.answers[i];
       let cls = "num-pill";
       if (i === practice.index) cls += " current";
-      else if (ans !== undefined) cls += ans === q.answer ? " correct" : " wrong";
+      else if (ans !== undefined) cls += isAnswerCorrect(q, ans) ? " correct" : " wrong";
       return `<button class="${cls}" data-jump="${i}">${i + 1}</button>`;
     }).join("");
 
     grid.querySelectorAll("[data-jump]").forEach(btn => {
       btn.addEventListener("click", () => {
         practice.index = Number(btn.getAttribute("data-jump"));
+        practice.pendingMulti = [];
         practice.showPlainForCurrent = false;
         hidePracticeSummary();
       });
@@ -1001,6 +1222,7 @@
     if (scope === "highlighted") return ALL_QUESTIONS.filter(q => q.isHighlighted);
     if (scope === "days1to3") return ALL_QUESTIONS.filter(q => q.module >= 1 && q.module <= 10);
     if (scope === "days4to6") return ALL_QUESTIONS.filter(q => q.module >= 11 && q.module <= 19);
+    if (scope === "past") return PAST_QUIZ_QUESTIONS.slice();
     return ALL_QUESTIONS.slice();
   }
 
@@ -1012,6 +1234,7 @@
     $("scopePoolHl").textContent = getExamScopePool("highlighted").length;
     $("scopePoolD13").textContent = getExamScopePool("days1to3").length;
     $("scopePoolD46").textContent = getExamScopePool("days4to6").length;
+    $("scopePoolPast").textContent = getExamScopePool("past").length;
 
     const scopeRadio = document.querySelector('input[name="examScope"]:checked');
     const scope = scopeRadio ? scopeRadio.value : "all";
@@ -1061,25 +1284,26 @@
     const pool = getExamScopePool(scope);
     const count = Math.min(requestedCount, pool.length);
 
-    // Group by module for balanced coverage
-    const byMod = new Map();
+    // Group by quiz (for past quizzes) or module (for core bank) for balanced coverage
+    const byGroup = new Map();
     pool.forEach(q => {
-      if (!byMod.has(q.module)) byMod.set(q.module, []);
-      byMod.get(q.module).push(q);
+      const grpKey = scope === "past" ? q.quiz : q.module;
+      if (!byGroup.has(grpKey)) byGroup.set(grpKey, []);
+      byGroup.get(grpKey).push(q);
     });
-    const modIds = shuffleArray(Array.from(byMod.keys()));
-    byMod.forEach((arr, k) => byMod.set(k, shuffleArray(arr)));
+    const groupIds = shuffleArray(Array.from(byGroup.keys()));
+    byGroup.forEach((arr, k) => byGroup.set(k, shuffleArray(arr)));
 
     const picked = [];
     const pickedIds = new Set();
 
-    // Round-robin pick from every module in scope so all 19 modules appear evenly
+    // Round-robin pick from every group in scope so all modules/quizzes appear evenly
     let round = 0;
     while (picked.length < count) {
       let addedThisRound = false;
-      for (const mId of modIds) {
+      for (const gId of groupIds) {
         if (picked.length >= count) break;
-        const arr = byMod.get(mId);
+        const arr = byGroup.get(gId);
         if (arr && arr[round]) {
           const candidate = arr[round];
           if (!pickedIds.has(candidate.id)) {
@@ -1113,7 +1337,8 @@
       all: "全冊 19 模組",
       highlighted: "⭐ 高頻劃記考點",
       days1to3: "Day 1–3（M01–M10）",
-      days4to6: "Day 4–6（M11–M19）"
+      days4to6: "Day 4–6（M11–M19）",
+      past: "📝 歷屆小考原題（9 次）"
     };
 
     clearInterval(exam.timerId);
@@ -1170,9 +1395,12 @@
     const answeredCount = Object.keys(exam.answers).length;
     const chosen = exam.answers[exam.index];
 
+    const multi = isMultiQuestion(q);
     $("examAnsweredCount").textContent = `已作答 ${answeredCount} / ${total}`;
     $("examBadges").innerHTML = `
       <span class="badge badge-day">第 ${exam.index + 1} / ${total} 題</span>
+      ${multi ? `<span class="badge badge-hl">☑️ 多選題</span>` : ""}
+      ${q.isPastQuiz ? `<span class="badge badge-morandi">📝 小考(${q.quiz}) Q${q.num}</span>` : ""}
       ${q.isHighlighted ? `<span class="badge badge-hl">⭐ 劃記考點</span>` : ""}
     `;
 
@@ -1184,18 +1412,25 @@
     $("examQuestion").textContent = q.question;
     renderExamHints();
 
+    $("examMultiHint").classList.toggle("hidden", !multi);
+
     const optList = $("examOptions");
-    optList.innerHTML = q.options.map((opt, idx) => `
-      <button class="option-btn ${chosen === idx ? "selected" : ""}" data-exam-opt="${idx}">
-        <span class="option-letter">${LETTERS[idx]}</span>
-        <span>${escHtml(opt)}</span>
-      </button>
-    `).join("");
+    optList.innerHTML = q.options.map((opt, idx) => {
+      const isSelected = multi
+        ? (Array.isArray(chosen) && chosen.includes(idx))
+        : (chosen === idx);
+      return `
+        <button class="option-btn ${isSelected ? "selected" : ""}" data-exam-opt="${idx}">
+          <span class="option-letter">${multi && isSelected ? "✓" : LETTERS[idx]}</span>
+          <span>${escHtml(opt)}</span>
+        </button>
+      `;
+    }).join("");
 
     optList.querySelectorAll("[data-exam-opt]").forEach(btn => {
       btn.addEventListener("click", () => {
-        exam.answers[exam.index] = Number(btn.getAttribute("data-exam-opt"));
-        renderExamQuestion();
+        const optIdx = Number(btn.getAttribute("data-exam-opt"));
+        selectExamOption(optIdx);
       });
     });
 
@@ -1203,6 +1438,23 @@
     $("btnExamNext").textContent = exam.index === total - 1 ? "前往交卷批改 ✓" : "下一題 →";
 
     renderExamNavGrid();
+  }
+
+  function selectExamOption(optIdx) {
+    const q = exam.questions[exam.index];
+    if (!q || optIdx < 0 || optIdx >= q.options.length) return;
+    if (isMultiQuestion(q)) {
+      const cur = Array.isArray(exam.answers[exam.index]) ? exam.answers[exam.index].slice() : [];
+      const pos = cur.indexOf(optIdx);
+      if (pos >= 0) cur.splice(pos, 1);
+      else cur.push(optIdx);
+      cur.sort((a, b) => a - b);
+      if (cur.length) exam.answers[exam.index] = cur;
+      else delete exam.answers[exam.index];
+    } else {
+      exam.answers[exam.index] = optIdx;
+    }
+    renderExamQuestion();
   }
 
   function renderExamHints() {
@@ -1259,14 +1511,15 @@
 
     exam.questions.forEach((q, idx) => {
       const chosen = exam.answers[idx];
-      const isRight = chosen === q.answer;
+      const isEmpty = chosen === undefined || (Array.isArray(chosen) && !chosen.length);
+      const isRight = !isEmpty && isAnswerCorrect(q, chosen);
       if (!modBreakdown.has(q.module)) {
         modBreakdown.set(q.module, { moduleId: q.module, total: 0, correct: 0 });
       }
       const stat = modBreakdown.get(q.module);
       stat.total++;
 
-      if (chosen === undefined) {
+      if (isEmpty) {
         unanswered++;
         progress.mistakes[q.id] = (progress.mistakes[q.id] || 0) + 1;
         wrongQuestionObjs.push(q);
@@ -1385,7 +1638,7 @@
     const filter = exam.resultFilter;
     const items = exam.questions
       .map((q, idx) => ({ q, idx, chosen: exam.answers[idx] }))
-      .filter(item => filter === "all" || item.chosen !== item.q.answer);
+      .filter(item => filter === "all" || !isAnswerCorrect(item.q, item.chosen));
 
     const listEl = $("resultReviewList");
     if (!items.length) {
@@ -1394,20 +1647,22 @@
     }
 
     listEl.innerHTML = items.map(({ q, idx, chosen }) => {
-      const isRight = chosen === q.answer;
+      const isRight = isAnswerCorrect(q, chosen);
       const mod = MODULE_MAP.get(q.module);
-      const chosenText = chosen === undefined ? "（未作答）" : `${LETTERS[chosen]}. ${q.options[chosen]}`;
+      const chosenText = formatChosenText(q, chosen);
+      const correctText = formatCorrectText(q);
       return `
         <div class="review-item ${isRight ? "is-correct" : "is-wrong"}">
           <div class="q-badges">
             <span class="badge ${isRight ? "badge-done" : "badge-hl"}">${isRight ? "✓ 答對" : "✕ 錯題"} · 第 ${idx + 1} 題</span>
-            <span class="badge badge-day">${escHtml(mod ? `${mod.code} ${mod.titleZh}` : "")}</span>
-            <span class="badge badge-page">簡報 ${escHtml(q.pages)}</span>
+            ${q.isPastQuiz ? `<span class="badge badge-day">📝 小考(${q.quiz}) Q${q.num}</span>` : `<span class="badge badge-day">${escHtml(mod ? `${mod.code} ${mod.titleZh}` : "")}</span>`}
+            ${isMultiQuestion(q) ? `<span class="badge badge-hl">☑️ 多選題</span>` : ""}
+            <span class="badge badge-page">${q.isPastQuiz ? escHtml(mod ? `${mod.code} ${mod.titleZh}` : q.pages) : `簡報 ${escHtml(q.pages)}`}</span>
           </div>
           <div class="review-q-text">${escHtml(q.question)}</div>
           <div class="review-answers">
             <div><strong>你的選擇：</strong>${escHtml(chosenText)}</div>
-            <div style="color:var(--sage);"><strong>正確答案：</strong>${LETTERS[q.answer]}. ${escHtml(q.options[q.answer])}</div>
+            <div style="color:var(--sage);"><strong>正確答案：</strong>${escHtml(correctText)}</div>
           </div>
           <div class="exp-block exp-plain" style="margin-bottom:8px;">
             <div class="exp-block-label">💡 白話秒懂</div>
@@ -1500,8 +1755,9 @@
         <div class="nb-card">
           <div class="nb-card-top">
             <div class="q-badges">
-              <span class="badge badge-day">${escHtml(mod ? `${mod.code} ${mod.titleZh}` : "")}</span>
-              <span class="badge badge-page">簡報 ${escHtml(q.pages)}</span>
+              ${q.isPastQuiz ? `<span class="badge badge-day">📝 小考(${q.quiz}) Q${q.num}</span>` : `<span class="badge badge-day">${escHtml(mod ? `${mod.code} ${mod.titleZh}` : "")}</span>`}
+              <span class="badge badge-page">${q.isPastQuiz ? escHtml(mod ? `${mod.code} ${mod.titleZh}` : q.pages) : `簡報 ${escHtml(q.pages)}`}</span>
+              ${isMultiQuestion(q) ? `<span class="badge badge-hl">☑️ 多選題</span>` : ""}
               ${q.isHighlighted ? `<span class="badge badge-hl">⭐ 劃記考點</span>` : ""}
               ${notebookTab === "mistakes" ? `<span class="badge badge-morandi">錯 ${errCount} 次</span>` : ""}
             </div>
@@ -1511,7 +1767,7 @@
             </div>
           </div>
           <div class="review-q-text" style="margin:4px 0;">${escHtml(q.question)}</div>
-          <div style="font-size:13px;color:var(--sage);font-weight:600;">正解：${LETTERS[q.answer]}. ${escHtml(q.options[q.answer])}</div>
+          <div style="font-size:13px;color:var(--sage);font-weight:600;">正解：${escHtml(formatCorrectText(q))}</div>
           <div style="font-size:13px;color:var(--text-muted);">💡 ${escHtml(q.expPlain)}</div>
         </div>
       `;
@@ -1737,6 +1993,32 @@
       updateFlipCounter(cards.length);
     });
 
+    // Past Quizzes view actions
+    $("btnPqStartAll").addEventListener("click", () => {
+      startPracticeSession("📝 歷屆小考原題全冊（90 題）", PAST_QUIZ_QUESTIONS.slice(), null, "past-quizzes", false);
+    });
+    $("btnPqMock55").addEventListener("click", () => {
+      startMockExam("past", 55, 60, true);
+    });
+    $("btnPqStartMulti").addEventListener("click", () => {
+      const special = PAST_QUIZ_QUESTIONS.filter(q => isMultiQuestion(q) || q.id === "PQ2-10");
+      startPracticeSession("☑️ 歷屆多選與排序魔王題（5 題）", special, null, "past-quizzes", false);
+    });
+    $("btnPqStartRandom").addEventListener("click", () => {
+      startPracticeSession("🎲 歷屆小考原題隨機打亂（90 題）", shuffleArray(PAST_QUIZ_QUESTIONS), null, "past-quizzes", false);
+    });
+    $("btnPqStartUnanswered").addEventListener("click", () => {
+      const qs = PAST_QUIZ_QUESTIONS.filter(q => !progress.records[q.id]);
+      if (!qs.length) {
+        showToast("太棒了！全部 90 題歷屆小考原題你都寫過一輪囉！");
+        return;
+      }
+      startPracticeSession("🆕 尚未作答之歷屆原題", qs, null, "past-quizzes", false);
+    });
+
+    // Multi-select submit button in Practice room
+    $("btnSubmitMulti").addEventListener("click", submitPracticeMulti);
+
     // Practice view controls
     $("btnPracticeBack").addEventListener("click", () => switchView(practice.returnView || "dashboard"));
     $("btnPracticeOpenCards").addEventListener("click", () => {
@@ -1790,6 +2072,7 @@
     $("btnPrevQ").addEventListener("click", () => {
       if (practice.index > 0) {
         practice.index--;
+        practice.pendingMulti = [];
         practice.showPlainForCurrent = false;
         renderPracticeQuestion();
       }
@@ -1798,6 +2081,7 @@
     $("btnNextQ").addEventListener("click", () => {
       if (practice.index < practice.questions.length - 1) {
         practice.index++;
+        practice.pendingMulti = [];
         practice.showPlainForCurrent = false;
         renderPracticeQuestion();
       } else {
@@ -1807,7 +2091,7 @@
 
     // Practice summary actions
     $("btnSummaryRetryWrong").addEventListener("click", () => {
-      const wrongQs = practice.questions.filter((q, i) => practice.answers[i] !== undefined && practice.answers[i] !== q.answer);
+      const wrongQs = practice.questions.filter((q, i) => practice.answers[i] !== undefined && !isAnswerCorrect(q, practice.answers[i]));
       if (wrongQs.length) {
         startPracticeSession(`🔁 錯題即時重練：${practice.title}`, wrongQs, practice.moduleId, practice.returnView, true);
       }
@@ -1942,7 +2226,8 @@
       const key = e.key.toLowerCase();
 
       if (currentView === "practice" && !practice.showingSummary) {
-        const map = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+        const map = { "1": 0, "2": 1, "3": 2, "4": 3, "5": 4, a: 0, b: 1, c: 2, d: 3, e: 4 };
+        const curQ = practice.questions[practice.index];
         if (key === "h") {
           progress.showHints = !progress.showHints;
           saveProgress();
@@ -1958,13 +2243,18 @@
           $("btnBookmark").click();
           return;
         }
-        if (practice.answers[practice.index] === undefined && key in map) {
-          selectPracticeOption(map[key]);
+        if (practice.answers[practice.index] === undefined && key in map && curQ && map[key] < curQ.options.length) {
+          if (isMultiQuestion(curQ)) togglePracticeMultiOption(map[key]);
+          else selectPracticeOption(map[key]);
           return;
         }
         if (e.key === "Enter") {
           if (practice.answers[practice.index] === undefined) {
-            showToast("請先選一個答案（A–D / 1–4），或按 → 跳過本題");
+            if (curQ && isMultiQuestion(curQ) && practice.pendingMulti.length) {
+              submitPracticeMulti();
+            } else {
+              showToast("請先選一個答案（A–E / 1–5），或按 → 跳過本題");
+            }
           } else {
             $("btnNextQ").click();
           }
@@ -1974,10 +2264,9 @@
           $("btnPrevQ").click();
         }
       } else if (currentView === "exam-run") {
-        const map = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+        const map = { "1": 0, "2": 1, "3": 2, "4": 3, "5": 4, a: 0, b: 1, c: 2, d: 3, e: 4 };
         if (key in map) {
-          exam.answers[exam.index] = map[key];
-          renderExamQuestion();
+          selectExamOption(map[key]);
         } else if (key === "f") {
           $("btnExamFlag").click();
         } else if (e.key === "ArrowRight") {

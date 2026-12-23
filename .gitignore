@@ -1,0 +1,4 @@
+# Exclude raw scanned/photographed quiz sheets (contain student ID & name)
+quiz/
+*.DS_Store
+Thumbs.db

@@ -223,6 +223,12 @@ button, a, label, input, select {
   font-weight: 700;
 }
 
+.nav-count-blue {
+  background: var(--navy-soft);
+  color: var(--navy);
+  border-color: var(--border-strong);
+}
+
 .topbar-controls {
   display: flex;
   align-items: center;
@@ -1435,6 +1441,60 @@ button, a, label, input, select {
   border-color: var(--rose);
 }
 
+/* Multi-select question controls */
+.option-btn.missed {
+  border-color: var(--amber);
+  background: var(--amber-bg);
+}
+
+.option-btn.missed .option-letter {
+  background: var(--amber);
+  color: #ffffff;
+  border-color: var(--amber);
+}
+
+.multi-submit-bar {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--navy-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.multi-hint-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.multi-exam-hint {
+  margin-top: 12px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  color: var(--amber);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.radio-card-full {
+  grid-column: 1 / -1;
+}
+
+.pq-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 7px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
 /* ---------------- 3-Layer Beginner Explanation Panel ---------------- */
 .explanation-panel {
   margin-top: 20px;
@@ -2630,10 +2690,14 @@ button, a, label, input, select {
     font-size: 12.5px;
     text-align: center;
   }
-  #btnSmartStart {
+  #btnSmartStart, #btnPqStartAll {
     grid-column: 1 / -1;
     font-size: 14px;
     min-height: 44px;
+  }
+  .multi-submit-bar .btn {
+    width: 100%;
+    min-height: 42px;
   }
   .stat-box {
     padding: 11px 12px;
