@@ -264,7 +264,7 @@ window.PAST_QUIZ_QUESTIONS = [
     isPastQuiz: true,
     pages: "小考(一) Q7",
     question: "Optimal tariff policy is one of the reasons for trade protectionism. What is the main effect of an \"optimal tariff\" on a large importing country?",
-    plainQuestion: "「最適關稅（optimal tariff）」對一個進口大國最主要的效果是什麼？",
+    plainQuestion: "最適關稅政策是貿易保護主義的理由之一。「最適關稅（optimal tariff）」對一個進口大國最主要的效果是什麼？",
     keywords: [["optimal tariff", "最適關稅"], ["terms of trade", "貿易條件"]],
     options: [
       "It can improve national welfare by shifting the terms of trade in its favor.",
@@ -2120,7 +2120,7 @@ window.PAST_QUIZ_QUESTIONS = [
     isPastQuiz: true,
     pages: "小考(九) Q7",
     question: "Which Members can still avail themselves of transitional periods under the TRIPS Agreement and for how long?",
-    plainQuestion: "依課程教材與 WTO 題庫，關於 TRIPS 協定的「過渡期間（transitional periods）」規定，下列哪一項與官方解答一致？",
+    plainQuestion: "哪些會員在 TRIPS 協定下仍可享有「過渡期間（transitional periods）」？期限分別有多長？",
     keywords: [["transitional periods", "過渡期間"], ["LDCs", "低度開發國家"], ["pharmaceutical products", "藥品"]],
     options: [
       "LDCs until 1 January 2016.",

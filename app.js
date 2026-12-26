@@ -49,6 +49,7 @@
       examHistory: [],
       // preferences
       showHints: true,
+      showQuestionZh: true,
       showOptionZh: true,
       theme: "light"
     };
@@ -163,6 +164,11 @@
 
   function getQuestionsByPastQuiz(quizId) {
     return PAST_QUIZ_QUESTIONS.filter(q => q.quiz === quizId);
+  }
+
+  function getQuestionZh(q) {
+    if (!q || !q.plainQuestion) return "";
+    return q.plainQuestion.replace(/^這題在問：/, "").trim();
   }
 
   function getOptionZh(q, idx) {
@@ -1028,11 +1034,14 @@
     bmBtn.textContent = isBookmarked ? "★ 已收書籤" : "☆ 書籤";
     bmBtn.classList.toggle("active", isBookmarked);
 
-    // Plain question guide
+    // Toggleable Traditional Chinese Question Stem Translation (persisted!)
     const plainBtn = $("btnPlainToggle");
-    plainBtn.classList.toggle("active-blue", practice.showPlainForCurrent);
-    $("practicePlainText").textContent = q.plainQuestion;
-    $("practicePlainPanel").classList.toggle("hidden", !practice.showPlainForCurrent);
+    const showQZh = Boolean(progress.showQuestionZh);
+    const qZhText = getQuestionZh(q);
+    plainBtn.classList.toggle("active-blue", showQZh);
+    plainBtn.textContent = showQZh ? "🈶 題目翻譯：開" : "🈶 題目翻譯：關";
+    $("practicePlainText").textContent = qZhText;
+    $("practicePlainPanel").classList.toggle("hidden", !(showQZh && qZhText));
 
     // Stem
     $("practiceQuestion").textContent = q.question;
@@ -1428,6 +1437,21 @@
     flagBtn.classList.toggle("active", isFlagged);
 
     $("examQuestion").textContent = q.question;
+
+    // Toggleable Question Stem ZH translation in Exam (hidden in pure-English mode)
+    const examQZhBtn = $("btnExamQuestionZhToggle");
+    const examQZhText = getQuestionZh(q);
+    if (exam.disableHints) {
+      examQZhBtn.classList.add("hidden");
+      $("examStemZhPanel").classList.add("hidden");
+    } else {
+      examQZhBtn.classList.remove("hidden");
+      examQZhBtn.classList.toggle("active-blue", progress.showQuestionZh);
+      examQZhBtn.textContent = progress.showQuestionZh ? "🈶 題目翻譯：開" : "🈶 題目翻譯：關";
+      $("examStemZhText").textContent = examQZhText;
+      $("examStemZhPanel").classList.toggle("hidden", !(progress.showQuestionZh && examQZhText));
+    }
+
     renderExamHints();
 
     $("examMultiHint").classList.toggle("hidden", !multi);
@@ -2065,9 +2089,18 @@
       $("practiceDrawer").classList.toggle("hidden");
     });
 
-    $("btnPlainToggle").addEventListener("click", () => {
-      practice.showPlainForCurrent = !practice.showPlainForCurrent;
-      renderPracticeQuestion();
+    const toggleQuestionZh = () => {
+      progress.showQuestionZh = !progress.showQuestionZh;
+      saveProgress();
+      if (currentView === "practice") renderPracticeQuestion();
+      else if (currentView === "exam-run") renderExamQuestion();
+      showToast(progress.showQuestionZh ? "已開啟題目中文翻譯 🈶" : "已關閉題目中文翻譯（純英文題幹）");
+    };
+
+    $("btnPlainToggle").addEventListener("click", toggleQuestionZh);
+    $("btnExamQuestionZhToggle").addEventListener("click", () => {
+      if (exam.disableHints) return;
+      toggleQuestionZh();
     });
 
     const toggleOptionZh = () => {
@@ -2236,10 +2269,12 @@
       if (!window.confirm("確定要清除所有作答紀錄、模組完成狀態、錯題本、書籤與模擬考紀錄嗎？此動作無法復原。")) return;
       const keepTheme = progress.theme;
       const keepHints = progress.showHints;
+      const keepQZh = progress.showQuestionZh;
       const keepOptZh = progress.showOptionZh;
       progress = defaultProgress();
       progress.theme = keepTheme;
       progress.showHints = keepHints;
+      progress.showQuestionZh = keepQZh;
       progress.showOptionZh = keepOptZh;
       saveProgress();
       updateGlobalCounters();
@@ -2283,8 +2318,7 @@
           return;
         }
         if (key === "g") {
-          practice.showPlainForCurrent = !practice.showPlainForCurrent;
-          renderPracticeQuestion();
+          $("btnPlainToggle").click();
           return;
         }
         if (key === "t") {
@@ -2319,6 +2353,8 @@
         const map = { "1": 0, "2": 1, "3": 2, "4": 3, "5": 4, a: 0, b: 1, c: 2, d: 3, e: 4 };
         if (key in map) {
           selectExamOption(map[key]);
+        } else if (key === "g" && !exam.disableHints) {
+          $("btnExamQuestionZhToggle").click();
         } else if (key === "t" && !exam.disableHints) {
           $("btnExamOptionZhToggle").click();
         } else if (key === "f") {

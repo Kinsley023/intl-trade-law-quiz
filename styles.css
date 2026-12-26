@@ -1303,8 +1303,9 @@ button, a, label, input, select {
   border-left: 3px solid var(--morandi-blue);
   border-radius: 9px;
   padding: 10px 13px;
-  margin-bottom: 14px;
-  font-size: 13.5px;
+  margin: -6px 0 16px;
+  font-size: 14px;
+  line-height: 1.55;
   color: var(--text);
   display: flex;
   align-items: baseline;

@@ -403,8 +403,8 @@
           <div class="q-header">
             <div class="q-badges" id="practiceBadges"></div>
             <div class="q-actions">
-              <button class="chip-btn" id="btnPlainToggle" title="快捷鍵 G：展開白話題意導讀">
-                💬 白話題意
+              <button class="chip-btn" id="btnPlainToggle" title="快捷鍵 G：開關題目中文翻譯">
+                🈶 題目翻譯：開
               </button>
               <button class="chip-btn" id="btnOptionZhToggle" title="快捷鍵 T：開關選項中文翻譯">
                 🈶 選項翻譯：開
@@ -420,9 +420,9 @@
 
           <h2 class="q-stem" id="practiceQuestion"></h2>
 
-          <!-- Beginner Plain-Language Question Guide (on-demand toggle) -->
+          <!-- Toggleable Traditional Chinese Question Stem Translation -->
           <div class="plain-guide-box hidden" id="practicePlainPanel">
-            <span class="plain-guide-tag">白話題意導讀</span>
+            <span class="plain-guide-tag">題目中文翻譯</span>
             <span id="practicePlainText"></span>
           </div>
 
@@ -466,7 +466,7 @@
 
           <div class="q-footer">
             <button class="btn btn-ghost" id="btnPrevQ">← 上一題</button>
-            <div class="shortcut-hint">快捷鍵：A–E / 1–5 作答 · Enter 下一題 · G 白話題意 · T 選項翻譯 · H 關鍵詞 · S 書籤</div>
+            <div class="shortcut-hint">快捷鍵：A–E / 1–5 作答 · Enter 下一題 · G 題目翻譯 · T 選項翻譯 · H 關鍵詞 · S 書籤</div>
             <button class="btn btn-primary" id="btnNextQ">下一題 →</button>
           </div>
         </article>
@@ -558,7 +558,7 @@
             <div class="setup-group">
               <label class="mini-check">
                 <input type="checkbox" id="examDisableHints" checked />
-                <span>模擬考期間隱藏所有中文提示與選項翻譯（純英文實戰模式，取消勾選可保留輔助）</span>
+                <span>模擬考期間隱藏所有中文翻譯與關鍵詞提示（純英文實戰模式，取消勾選可保留輔助）</span>
               </label>
             </div>
           </div>
@@ -595,6 +595,9 @@
             <div class="q-header">
               <div class="q-badges" id="examBadges"></div>
               <div class="q-actions">
+                <button class="chip-btn hidden" id="btnExamQuestionZhToggle" title="快捷鍵 G：開關題目中文翻譯">
+                  🈶 題目翻譯：開
+                </button>
                 <button class="chip-btn hidden" id="btnExamOptionZhToggle" title="快捷鍵 T：開關選項中文翻譯">
                   🈶 選項翻譯：開
                 </button>
@@ -603,6 +606,11 @@
             </div>
 
             <h2 class="q-stem" id="examQuestion"></h2>
+
+            <div class="plain-guide-box hidden" id="examStemZhPanel">
+              <span class="plain-guide-tag">題目中文翻譯</span>
+              <span id="examStemZhText"></span>
+            </div>
 
             <div class="hint-panel" id="examHintPanel">
               <div class="hint-title">中文關鍵詞輔助</div>
