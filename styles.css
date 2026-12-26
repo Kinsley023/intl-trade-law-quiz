@@ -1391,6 +1391,25 @@ button, a, label, input, select {
 
 .option-btn:disabled { cursor: default; }
 
+.option-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.option-en {
+  color: var(--text);
+}
+
+.option-zh {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
 .option-letter {
   width: 27px;
   height: 27px;
@@ -2878,6 +2897,9 @@ button, a, label, input, select {
     gap: 10px;
     font-size: 14.5px;
     min-height: 48px;
+  }
+  .option-zh {
+    font-size: 12.5px;
   }
   .q-footer {
     gap: 8px;

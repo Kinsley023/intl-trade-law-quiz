@@ -406,6 +406,9 @@
               <button class="chip-btn" id="btnPlainToggle" title="快捷鍵 G：展開白話題意導讀">
                 💬 白話題意
               </button>
+              <button class="chip-btn" id="btnOptionZhToggle" title="快捷鍵 T：開關選項中文翻譯">
+                🈶 選項翻譯：開
+              </button>
               <button class="chip-btn" id="btnCardHintToggle" title="快捷鍵 H：開關英文關鍵詞提示">
                 💡 關鍵詞
               </button>
@@ -463,7 +466,7 @@
 
           <div class="q-footer">
             <button class="btn btn-ghost" id="btnPrevQ">← 上一題</button>
-            <div class="shortcut-hint">快捷鍵：A–D / 1–4 作答 · Enter 下一題 · G 白話題意 · H 關鍵詞 · S 書籤</div>
+            <div class="shortcut-hint">快捷鍵：A–E / 1–5 作答 · Enter 下一題 · G 白話題意 · T 選項翻譯 · H 關鍵詞 · S 書籤</div>
             <button class="btn btn-primary" id="btnNextQ">下一題 →</button>
           </div>
         </article>
@@ -555,7 +558,7 @@
             <div class="setup-group">
               <label class="mini-check">
                 <input type="checkbox" id="examDisableHints" checked />
-                <span>模擬考期間隱藏所有中文提示（純英文實戰模式，取消勾選可保留關鍵詞）</span>
+                <span>模擬考期間隱藏所有中文提示與選項翻譯（純英文實戰模式，取消勾選可保留輔助）</span>
               </label>
             </div>
           </div>
@@ -592,6 +595,9 @@
             <div class="q-header">
               <div class="q-badges" id="examBadges"></div>
               <div class="q-actions">
+                <button class="chip-btn hidden" id="btnExamOptionZhToggle" title="快捷鍵 T：開關選項中文翻譯">
+                  🈶 選項翻譯：開
+                </button>
                 <button class="chip-btn" id="btnExamFlag">🚩 標記待檢查</button>
               </div>
             </div>
@@ -737,6 +743,7 @@
   <script src="data/questions-part1.js"></script>
   <script src="data/questions-part2.js"></script>
   <script src="data/past-quizzes.js"></script>
+  <script src="data/option-translations.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

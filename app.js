@@ -22,6 +22,7 @@
   ];
   const PAST_QUIZZES = window.PAST_QUIZZES || [];
   const PAST_QUIZ_QUESTIONS = window.PAST_QUIZ_QUESTIONS || [];
+  const OPTION_TRANSLATIONS = window.OPTION_TRANSLATIONS || {};
   const ALL_BANK_QUESTIONS = [...ALL_QUESTIONS, ...PAST_QUIZ_QUESTIONS];
 
   const MODULES = window.STUDY_MODULES || [];
@@ -48,6 +49,7 @@
       examHistory: [],
       // preferences
       showHints: true,
+      showOptionZh: true,
       theme: "light"
     };
   }
@@ -161,6 +163,12 @@
 
   function getQuestionsByPastQuiz(quizId) {
     return PAST_QUIZ_QUESTIONS.filter(q => q.quiz === quizId);
+  }
+
+  function getOptionZh(q, idx) {
+    if (!q) return "";
+    const list = q.optionsZh || OPTION_TRANSLATIONS[q.id];
+    return Array.isArray(list) && list[idx] ? list[idx] : "";
   }
 
   function isMultiQuestion(q) {
@@ -1032,8 +1040,14 @@
     // Keywords hint
     renderPracticeHints();
 
-    // Options (supports single-choice 3–5 options AND multi-select!)
+    // Option translation toggle button state
+    const optZhBtn = $("btnOptionZhToggle");
+    optZhBtn.classList.toggle("active-blue", progress.showOptionZh);
+    optZhBtn.textContent = progress.showOptionZh ? "🈶 選項翻譯：開" : "🈶 選項翻譯：關";
+
+    // Options (supports single-choice 3–5 options AND multi-select, with toggleable ZH translation!)
     const multi = isMultiQuestion(q);
+    const showOptZh = Boolean(progress.showOptionZh);
     const optList = $("practiceOptions");
     const multiWrap = $("practiceMultiSubmitWrap");
 
@@ -1056,10 +1070,14 @@
       const badgeLabel = multi && !hasAnswered
         ? (practice.pendingMulti.includes(idx) ? "✓" : LETTERS[idx])
         : LETTERS[idx];
+      const zhText = showOptZh ? getOptionZh(q, idx) : "";
       return `
         <button class="${cls}" data-opt-idx="${idx}" ${hasAnswered ? "disabled" : ""}>
           <span class="option-letter">${badgeLabel}</span>
-          <span>${escHtml(opt)}</span>
+          <span class="option-content">
+            <span class="option-en">${escHtml(opt)}</span>
+            ${zhText ? `<span class="option-zh">${escHtml(zhText)}</span>` : ""}
+          </span>
         </button>
       `;
     }).join("");
@@ -1414,15 +1432,29 @@
 
     $("examMultiHint").classList.toggle("hidden", !multi);
 
+    const examOptZhBtn = $("btnExamOptionZhToggle");
+    if (exam.disableHints) {
+      examOptZhBtn.classList.add("hidden");
+    } else {
+      examOptZhBtn.classList.remove("hidden");
+      examOptZhBtn.classList.toggle("active-blue", progress.showOptionZh);
+      examOptZhBtn.textContent = progress.showOptionZh ? "🈶 選項翻譯：開" : "🈶 選項翻譯：關";
+    }
+
+    const showExamOptZh = !exam.disableHints && Boolean(progress.showOptionZh);
     const optList = $("examOptions");
     optList.innerHTML = q.options.map((opt, idx) => {
       const isSelected = multi
         ? (Array.isArray(chosen) && chosen.includes(idx))
         : (chosen === idx);
+      const zhText = showExamOptZh ? getOptionZh(q, idx) : "";
       return `
         <button class="option-btn ${isSelected ? "selected" : ""}" data-exam-opt="${idx}">
           <span class="option-letter">${multi && isSelected ? "✓" : LETTERS[idx]}</span>
-          <span>${escHtml(opt)}</span>
+          <span class="option-content">
+            <span class="option-en">${escHtml(opt)}</span>
+            ${zhText ? `<span class="option-zh">${escHtml(zhText)}</span>` : ""}
+          </span>
         </button>
       `;
     }).join("");
@@ -2038,6 +2070,20 @@
       renderPracticeQuestion();
     });
 
+    const toggleOptionZh = () => {
+      progress.showOptionZh = !progress.showOptionZh;
+      saveProgress();
+      if (currentView === "practice") renderPracticeQuestion();
+      else if (currentView === "exam-run") renderExamQuestion();
+      showToast(progress.showOptionZh ? "已開啟選項中文翻譯 🈶" : "已關閉選項中文翻譯（純英文選項）");
+    };
+
+    $("btnOptionZhToggle").addEventListener("click", toggleOptionZh);
+    $("btnExamOptionZhToggle").addEventListener("click", () => {
+      if (exam.disableHints) return;
+      toggleOptionZh();
+    });
+
     $("btnCardHintToggle").addEventListener("click", () => {
       progress.showHints = !progress.showHints;
       saveProgress();
@@ -2190,9 +2236,11 @@
       if (!window.confirm("確定要清除所有作答紀錄、模組完成狀態、錯題本、書籤與模擬考紀錄嗎？此動作無法復原。")) return;
       const keepTheme = progress.theme;
       const keepHints = progress.showHints;
+      const keepOptZh = progress.showOptionZh;
       progress = defaultProgress();
       progress.theme = keepTheme;
       progress.showHints = keepHints;
+      progress.showOptionZh = keepOptZh;
       saveProgress();
       updateGlobalCounters();
       renderNotebook();
@@ -2239,6 +2287,10 @@
           renderPracticeQuestion();
           return;
         }
+        if (key === "t") {
+          $("btnOptionZhToggle").click();
+          return;
+        }
         if (key === "s") {
           $("btnBookmark").click();
           return;
@@ -2267,6 +2319,8 @@
         const map = { "1": 0, "2": 1, "3": 2, "4": 3, "5": 4, a: 0, b: 1, c: 2, d: 3, e: 4 };
         if (key in map) {
           selectExamOption(map[key]);
+        } else if (key === "t" && !exam.disableHints) {
+          $("btnExamOptionZhToggle").click();
         } else if (key === "f") {
           $("btnExamFlag").click();
         } else if (e.key === "ArrowRight") {
