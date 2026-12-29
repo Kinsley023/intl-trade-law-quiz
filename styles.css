@@ -1996,6 +1996,118 @@ button, a, label, input, select {
 
 .empty-state h3 { margin: 0 0 6px; color: var(--text); }
 
+/* ---------------- Real-Time Mistake Knowledge-Point Diagnostics ---------------- */
+.diag-vocab-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.diag-vocab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.diag-vocab-head h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--navy);
+}
+
+.diag-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.diag-card.is-urgent {
+  border-left-color: var(--rose);
+}
+
+.diag-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.diag-mod-title {
+  margin: 4px 0 0;
+  font-size: 16.5px;
+  color: var(--navy);
+}
+
+.diag-rule-box {
+  background: var(--navy-soft);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 13px;
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.diag-rule-box strong {
+  color: var(--navy);
+}
+
+.diag-section-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 6px;
+}
+
+.diag-section-title.is-trap {
+  color: var(--rose);
+}
+
+.diag-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.diag-trap-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.diag-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.badge-urgent {
+  background: var(--rose-bg);
+  color: var(--rose);
+  border: 1px solid var(--rose-border);
+}
+
 /* ---------------- Glossary Slide-Over Drawer ---------------- */
 .drawer-backdrop {
   position: fixed;
@@ -2957,8 +3069,19 @@ button, a, label, input, select {
   }
 
   /* Notebook & Glossary Drawer */
-  .nb-card {
-    padding: 13px 12px;
+  .nb-card, .diag-card {
+    padding: 14px 13px;
+  }
+  .diag-card-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .diag-card-actions .btn-primary {
+    grid-column: 1 / -1;
+  }
+  .nb-tab {
+    padding: 8px 10px;
+    font-size: 13px;
   }
   .glossary-head, .glossary-controls, .glossary-list {
     padding-left: 14px;

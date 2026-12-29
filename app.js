@@ -1750,21 +1750,250 @@
     `).join("");
   }
 
-  // ---------------- VIEW 7: NOTEBOOK (MISTAKES & BOOKMARKS) ----------------
+  // ---------------- VIEW 7: NOTEBOOK (MISTAKES, KNOWLEDGE DIAGNOSIS & BOOKMARKS) ----------------
+  function buildMistakeDiagnosisData(mistakeIds) {
+    const byMod = new Map();
+    const vocabMap = new Map();
+
+    mistakeIds.forEach(id => {
+      const q = QUESTION_MAP.get(id);
+      if (!q) return;
+      const errCount = progress.mistakes[id] || 1;
+      if (!byMod.has(q.module)) {
+        byMod.set(q.module, {
+          moduleId: q.module,
+          questions: [],
+          totalErrors: 0,
+          tags: new Set()
+        });
+      }
+      const entry = byMod.get(q.module);
+      entry.questions.push({ q, errCount });
+      entry.totalErrors += errCount;
+      (q.tags || []).forEach(t => {
+        if (!String(t).startsWith("小考(") && t !== "多選題") entry.tags.add(t);
+      });
+      (q.keywords || []).forEach(([en, zh]) => {
+        const key = String(en).trim().toLowerCase();
+        if (key && !vocabMap.has(key)) {
+          vocabMap.set(key, [en, zh]);
+        }
+      });
+    });
+
+    const groups = Array.from(byMod.values()).sort((a, b) => {
+      const scoreA = a.questions.length * 10 + a.totalErrors;
+      const scoreB = b.questions.length * 10 + b.totalErrors;
+      return scoreB - scoreA || a.moduleId - b.moduleId;
+    });
+
+    return {
+      groups,
+      vocabList: Array.from(vocabMap.values())
+    };
+  }
+
+  function buildCramPlainText(groups, vocabList, totalMistakes) {
+    const lines = [];
+    lines.push("【Intl Trade Law 期末考前急救｜我的錯題必補知識點清單】");
+    lines.push(`待清零錯題：${totalMistakes} 題｜涵蓋弱點模組：${groups.length} 個`);
+    lines.push("========================================");
+
+    groups.forEach((g, idx) => {
+      const mod = MODULE_MAP.get(g.moduleId);
+      const card = CONCEPT_CARDS[g.moduleId];
+      const urgent = g.questions.length >= 2 || g.totalErrors >= 3 ? "🔴 緊急必補" : "🟠 建議補強";
+      lines.push("");
+      lines.push(`${idx + 1}. [${urgent}] ${mod ? `${mod.code} ${mod.titleZh} (${mod.titleEn})` : `Module ${g.moduleId}`} — 錯 ${g.questions.length} 題（累計錯 ${g.totalErrors} 次）`);
+      if (card && card.tree && card.tree.rule) {
+        lines.push(`   ★ 核心原則：${card.tree.rule.title} — ${card.tree.rule.summary}`);
+      }
+      lines.push("   📌 必補觀念：");
+      g.questions.forEach(({ q }) => {
+        lines.push(`   - ${q.expPlain}`);
+      });
+      lines.push("   ⚠️ 踩雷避坑：");
+      g.questions.forEach(({ q }) => {
+        lines.push(`   - ${q.expTrap}`);
+      });
+    });
+
+    if (vocabList.length) {
+      lines.push("");
+      lines.push("========================================");
+      lines.push(`🔤 錯題必背英文關鍵字（共 ${vocabList.length} 個）：`);
+      vocabList.forEach(([en, zh]) => {
+        lines.push(`- ${en}：${zh}`);
+      });
+    }
+    return lines.join("\n");
+  }
+
+  function copyTextToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
   function renderNotebook() {
     const mistakeIds = Object.keys(progress.mistakes).filter(id => QUESTION_MAP.has(id));
     const bookmarkIds = progress.bookmarks.filter(id => QUESTION_MAP.has(id));
+    const diag = buildMistakeDiagnosisData(mistakeIds);
 
     $("nbMistakeCount").textContent = mistakeIds.length;
+    $("nbDiagCount").textContent = diag.groups.length;
     $("nbBookmarkCount").textContent = bookmarkIds.length;
 
     document.querySelectorAll(".nb-tab").forEach(tab => {
       tab.classList.toggle("active", tab.getAttribute("data-nb-tab") === notebookTab);
     });
 
-    const ids = notebookTab === "mistakes" ? mistakeIds : bookmarkIds;
     const actionBar = $("nbActionBar");
     const listEl = $("nbList");
+
+    // Tab: Real-Time Mistake Knowledge-Point Diagnosis
+    if (notebookTab === "diagnosis") {
+      if (!mistakeIds.length) {
+        actionBar.innerHTML = "";
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <h3>🎉 目前沒有待補弱點！</h3>
+            <p>當你在刷題或模擬考答錯題目時，系統會即時在這裡歸納「最危險章節、必補法條觀念、避雷陷阱與英文關鍵字總表」。</p>
+            <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="btnDiagGoPast">📝 去刷歷屆小考原題 (90 題)</button>
+              <button class="btn btn-secondary btn-sm" id="btnDiagGoMock">🎯 打 55 題模擬考測弱點</button>
+            </div>
+          </div>
+        `;
+        if ($("btnDiagGoPast")) $("btnDiagGoPast").addEventListener("click", () => switchView("past-quizzes"));
+        if ($("btnDiagGoMock")) $("btnDiagGoMock").addEventListener("click", () => switchView("exam-setup"));
+        return;
+      }
+
+      actionBar.innerHTML = `
+        <div style="font-size:13.5px;color:var(--text-muted);">
+          已從 <strong>${mistakeIds.length}</strong> 題錯題即時診斷出 <strong>${diag.groups.length}</strong> 個待補強模組與 <strong>${diag.vocabList.length}</strong> 個必背英文關鍵字（由最緊急排序）
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" id="btnCopyCramNotes">📋 一鍵複製考前急救筆記</button>
+          <button class="btn btn-primary btn-sm" id="btnDiagDrillAll">🔁 重練全部錯題 (${mistakeIds.length} 題)</button>
+        </div>
+      `;
+
+      $("btnCopyCramNotes").addEventListener("click", () => {
+        const text = buildCramPlainText(diag.groups, diag.vocabList, mistakeIds.length);
+        copyTextToClipboard(text).then(ok => {
+          showToast(ok ? "已複製考前急救筆記！可直接貼到備忘錄 📋" : "複製失敗，請改用手動選取複製");
+        });
+      });
+
+      $("btnDiagDrillAll").addEventListener("click", () => {
+        const qs = mistakeIds.map(id => QUESTION_MAP.get(id)).filter(Boolean);
+        startPracticeSession("🎯 錯題弱點總清零", shuffleArray(qs), null, "notebook", true);
+      });
+
+      const vocabHtml = diag.vocabList.length ? `
+        <div class="diag-vocab-panel">
+          <div class="diag-vocab-head">
+            <h3>🔤 錯題必背英文關鍵字總表（共 ${diag.vocabList.length} 個，去重複彙整）</h3>
+            <span class="badge badge-morandi">專背會卡住你的法條詞</span>
+          </div>
+          <div class="hint-chips">
+            ${diag.vocabList.map(([en, zh]) => `<span class="hint-chip"><strong>${escHtml(en)}</strong><span>${escHtml(zh)}</span></span>`).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      const cardsHtml = diag.groups.map((g, idx) => {
+        const mod = MODULE_MAP.get(g.moduleId);
+        const card = CONCEPT_CARDS[g.moduleId];
+        const isUrgent = g.questions.length >= 2 || g.totalErrors >= 3;
+        const tagBadges = Array.from(g.tags).slice(0, 6).map(t => `<span class="badge badge-morandi">${escHtml(t)}</span>`).join("");
+        return `
+          <article class="diag-card ${isUrgent ? "is-urgent" : ""}">
+            <div class="diag-card-top">
+              <div>
+                <div class="q-badges">
+                  <span class="badge ${isUrgent ? "badge-urgent" : "badge-hl"}">${isUrgent ? "🔴 緊急必補" : "🟠 建議補強"} · 第 ${idx + 1} 順位</span>
+                  <span class="badge badge-day">${escHtml(mod ? `${mod.code} · Day ${mod.day}` : `M${g.moduleId}`)}</span>
+                  <span class="badge badge-page">錯 ${g.questions.length} 題 · 累計錯 ${g.totalErrors} 次</span>
+                </div>
+                <h3 class="diag-mod-title">${escHtml(mod ? `${mod.titleZh}（${mod.titleEn}）` : `Module ${g.moduleId}`)}</h3>
+              </div>
+            </div>
+
+            ${tagBadges ? `<div class="q-badges">${tagBadges}</div>` : ""}
+
+            ${card && card.tree && card.tree.rule ? `
+              <div class="diag-rule-box">
+                <strong>🏛️ 本章核心原則：${escHtml(card.tree.rule.title)}</strong><br />
+                <span>${escHtml(card.tree.rule.summary)}</span>
+              </div>
+            ` : ""}
+
+            <div>
+              <div class="diag-section-title">📌 必須補足的具體知識點（依你的錯題提煉）</div>
+              <ul class="diag-list">
+                ${g.questions.map(({ q }) => `<li><strong>[${escHtml(q.isPastQuiz ? `小考(${q.quiz}) Q${q.num}` : q.id.toUpperCase())}]</strong> ${escHtml(q.expPlain)}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div>
+              <div class="diag-section-title is-trap">⚠️ 你踩過的陷阱排雷（考前最後 5 分鐘必看）</div>
+              <ul class="diag-trap-list">
+                ${g.questions.map(({ q }) => `<li>${escHtml(q.expTrap)}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="diag-card-actions">
+              <button class="btn btn-ghost btn-sm" data-diag-guide="${g.moduleId}">📖 看本章白話導讀</button>
+              <button class="btn btn-secondary btn-sm" data-diag-cards="${g.moduleId}">🗂️ 翻本章知識圖卡</button>
+              <button class="btn btn-primary btn-sm" data-diag-drill="${g.moduleId}">🔁 只重練本章錯題 (${g.questions.length} 題)</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      listEl.innerHTML = vocabHtml + cardsHtml;
+
+      listEl.querySelectorAll("[data-diag-guide]").forEach(btn => {
+        btn.addEventListener("click", () => openModuleGuide(Number(btn.getAttribute("data-diag-guide")), "notebook"));
+      });
+      listEl.querySelectorAll("[data-diag-cards]").forEach(btn => {
+        btn.addEventListener("click", () => openConceptCards(Number(btn.getAttribute("data-diag-cards")), "notebook"));
+      });
+      listEl.querySelectorAll("[data-diag-drill]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const modId = Number(btn.getAttribute("data-diag-drill"));
+          const mod = MODULE_MAP.get(modId);
+          const qs = mistakeIds.map(id => QUESTION_MAP.get(id)).filter(q => q && q.module === modId);
+          if (qs.length) {
+            startPracticeSession(`🔁 ${mod ? mod.code : `M${modId}`} 錯題專攻清零`, qs, modId, "notebook", true);
+          }
+        });
+      });
+      return;
+    }
+
+    const ids = notebookTab === "mistakes" ? mistakeIds : bookmarkIds;
 
     if (!ids.length) {
       actionBar.innerHTML = "";
@@ -1779,12 +2008,20 @@
         共 <strong>${ids.length}</strong> 題待複習（點擊右方按鈕可立刻進入互動重練）
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${notebookTab === "mistakes" ? `<button class="btn btn-secondary btn-sm" id="btnOpenDiagFromMistakes">🎯 查看必補知識點清單</button>` : ""}
         <button class="btn btn-primary btn-sm" id="btnStartNotebookDrill">
           🔁 開始重練全部 (${ids.length} 題)
         </button>
         ${notebookTab === "mistakes" ? `<button class="btn btn-ghost btn-sm danger-text" id="btnClearMistakes">清空錯題本</button>` : ""}
       </div>
     `;
+
+    if (notebookTab === "mistakes" && $("btnOpenDiagFromMistakes")) {
+      $("btnOpenDiagFromMistakes").addEventListener("click", () => {
+        notebookTab = "diagnosis";
+        renderNotebook();
+      });
+    }
 
     $("btnStartNotebookDrill").addEventListener("click", () => {
       const qs = ids.map(id => QUESTION_MAP.get(id)).filter(Boolean);
