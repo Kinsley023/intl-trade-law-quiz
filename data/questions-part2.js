@@ -1,1126 +1,1127 @@
 /* =====================================================================
-   Question Bank Part 2: Modules 11–19 (55 English MCQs)
-   Total across Part 1 + Part 2 = 115 English MCQs covering all 19 modules
+   Intl Trade Law 期末衝刺站 — 教授級核心題庫 Part 2 (Modules 11–19, 55 題)
+   Law-Professor Final Exam Standard:
+   - Balanced option lengths & plausible academic legal distractors
+   - Surgical doctrinal traps (single-word / article / case-law swaps)
+   - Full beginner plain-language guides, keywords & 3-layer explanations
    ===================================================================== */
 
 window.QUIZ_QUESTIONS_PART2 = [
-  // ==================== MODULE 11 (p. 166–190) ⭐ ====================
+  // ==================== MODULE 11 (q061–q067, q112) ====================
   {
     id: "q061",
     module: 11,
     pages: "p. 169, 176",
     isHighlighted: true,
-    tags: ["GATT Art. XX", "Two-Tier Test", "US—Gasoline", "US—Shrimp"],
-    question: "Under GATT Article XX, what is the mandatory two-tier sequence of analysis established in US—Gasoline and US—Shrimp?",
-    plainQuestion: "這題在問：審查一個措施能不能用 GATT 第 20 條免責時，上訴機構確立的「兩層次審查順序」是先看什麼、再看什麼？",
-    keywords: [["two-tier test", "兩層次審查"], ["subparagraph", "各款事由(a–j)"], ["chapeau", "本文／序言"]],
+    question: "Under US—Gasoline and US—Shrimp, what is the mandatory two-tier sequence of legal analysis when invoking GATT Article XX?",
+    plainQuestion: "依《美國汽油案》與《美國海蝦案》，援引 GATT 第 20 條一般例外時，法定的兩階段審查順序為何？",
+    keywords: [["two-tier test", "兩階段檢驗"], ["provisional justification", "暫時正當性"], ["chapeau", "前言"]],
     options: [
-      "Examine compliance with the chapeau first, and then check whether the measure falls under a specific subparagraph",
-      "Examine provisional justification under a specific subparagraph (a)–(j) first, and then examine whether its application satisfies the chapeau",
-      "Examine only the chapeau whenever an environmental measure is challenged",
-      "Prove that domestic industry suffered serious injury before invoking Article XX"
+      "First assess compliance with the chapeau, and second verify coverage under subparagraphs (a)–(j).",
+      "First assess provisional justification under subparagraphs (a)–(j), and second examine the chapeau.",
+      "Assess only the chapeau when the challenged measure pursues environmental conservation under (g).",
+      "First prove serious injury to domestic industry, and second examine necessity under subparagraph (b)."
     ],
     answer: 1,
-    expPlain: "⭐ 簡報 p. 169、176 螢光筆大重點！把第 20 條想成兩道關卡：第一關先查「各款（理由對不對，例如健康或環保）」，縮小範圍後，第二關再過大門「本文（Chapeau）」，檢查執法上有沒有恣意歧視或偽裝限制！",
-    expTrap: "選項 A 把順序倒過來了，是最經典的期末考陷阱！",
-    expEn: "Under the mandatory two-tier test (US—Gasoline, US—Shrimp), a measure must first be provisionally justified under a specific subparagraph of Article XX and then satisfy the requirements of the chapeau."
+    expPlain: "必背順序不可倒置：**第一關**先審查措施是否落入 `(a)–(j)` 任一特定款項並符合該款要件（暫時正當性）；通過後，**第二關**才審查該措施的「實施方式」是否符合前言（Chapeau）的防濫用要件！",
+    expTrap: "選項 A 正是教授在小考(五) Q10 用過的經典「順序倒置」陷阱！務必牢記「先分款、後前言」！",
+    expEn: "US—Gasoline and US—Shrimp mandate a sequential two-tier test: (1) provisional justification under a specific subparagraph (a)–(j), followed by (2) scrutiny of the measure's application under the chapeau.",
+    tags: ["兩階段檢驗", "⭐劃記考點"]
   },
   {
     id: "q062",
     module: 11,
     pages: "p. 172–175",
     isHighlighted: false,
-    tags: ["Art. XX Nature", "US—Section 337", "US—Shrimp"],
-    question: "Which statement about the nature and interpretation of GATT Article XX is CORRECT?",
-    plainQuestion: "這題在問：關於 GATT 第 20 條例外條款的「性質」與「解釋原則」，哪一項說法正確？",
-    keywords: [["affirmative defense", "例外正當化抗辯"], ["balanced interpretation", "衡平解釋"], ["unilateral measures", "單邊措施"]],
+    question: "Which statement accurately describes the legal nature and interpretive approach to GATT Article XX?",
+    plainQuestion: "關於 GATT 第 20 條的法律性質與解釋原則，下列哪一項敘述正確？",
+    keywords: [["affirmative defense", "積極抗辯"], ["singularia non sunt extendenda", "例外從嚴解釋法諺"]],
     options: [
-      "Members may invoke Article XX for any unlisted social policy goal even outside subparagraphs (a)–(j)",
-      "Article XX must always be interpreted as narrowly as possible under the maxim 'singularia non sunt extendenda'",
-      "As held by the Appellate Body in US—Shrimp, unilateral environmental measures are categorically excluded from Article XX",
-      "Article XX is invoked only after a measure is found inconsistent with another GATT provision, and is interpreted in a balanced, case-by-case manner rather than strictly/narrowly"
+      "Members may invoke Article XX for any unlisted social policy goal outside subparagraphs (a)–(j).",
+      "Article XX must always be interpreted strictly and narrowly under 'singularia non sunt extendenda'.",
+      "Unilateral environmental measures are categorically excluded from Article XX under US—Shrimp.",
+      "Article XX is an affirmative defense invoked after a GATT violation, interpreted in a balanced manner."
     ],
     answer: 3,
-    expPlain: "一次掌握三個重點：① 只有「先違反」GATT 其他條文才需要搬出 Art. XX（US—Section 337）；② 不採死板的限縮解釋，而是在自由貿易與社會價值間做「衡平、個案解釋」；③ Art. XX 是有限列舉（只能在 a–j 款內）。",
-    expTrap: "選項 C 錯在 US—Shrimp 上訴機構「推翻」了 Panel 的見解，認為單邊措施並非一概不能援引 Art. XX！",
-    expEn: "Article XX justifies otherwise GATT-inconsistent measures (US—Section 337), is limited to enumerated grounds, and is interpreted on a balanced, case-by-case basis (US—Gasoline, US—Shrimp)."
+    expPlain: "上訴機構在《美國海蝦案》明確指出：Art. XX 是被告在措施已被認定違反 GATT 實質條文後才援引的「**積極抗辯（affirmative defense，由被告負舉證責任）**」，且應在貿易自由與公益管制權間採「**平衡解釋（balanced interpretation）**」，絕非僵化從嚴解釋（B 錯），也不一概排除單邊環保措施（C 錯）！",
+    expTrap: "選項 A 錯在 (a)–(j) 是**封閉列舉清單（exhaustive list）**，不能隨便自創條文以外的政策目標；選項 C 是被上訴機構推翻的小組錯誤見解！",
+    expEn: "GATT Art. XX is an affirmative defense with an exhaustive list of subparagraphs (a)–(j), interpreted in a balanced manner rather than strictly narrowly, and does not categorically bar unilateral measures (US—Shrimp).",
+    tags: ["Art.XX性質", "美國海蝦案"]
   },
   {
     id: "q063",
     module: 11,
     pages: "p. 169, 177–181",
     isHighlighted: true,
-    tags: ["GATT Art. XX(b)", "Thailand—Cigarettes", "EC—Asbestos"],
-    question: "Why did Thailand's import ban FAIL under GATT Article XX(b) in Thailand—Cigarettes, whereas France's total ban on asbestos SUCCEEDED in EC—Asbestos?",
-    plainQuestion: "這題在問：同樣是為了健康援引 Art. XX(b)，為什麼泰國禁洋菸「失敗」，法國全面禁石綿卻「成功」？",
-    keywords: [["necessary to", "所必要"], ["less trade-restrictive alternative", "較不限制貿易的替代方案"], ["level of protection", "保護程度"]],
+    question: "Under GATT Article XX(b), why did Thailand's cigarette import ban FAIL in Thailand—Cigarettes, whereas France's total asbestos ban SUCCEEDED in EC—Asbestos?",
+    plainQuestion: "同樣援引 GATT 第 20(b) 條保護健康，為何《泰國香菸案》進口禁令「敗訴」，而《歐盟石綿案》全面禁令卻「勝訴」？",
+    keywords: [["Thailand—Cigarettes", "泰國香菸案"], ["EC—Asbestos", "歐盟石綿案"], ["reasonably available alternative", "合理可得替代方案"]],
     options: [
-      "Because Thailand did not prove cigarettes were unhealthy, whereas France did",
-      "Because Article XX(b) applies to industrial materials but not to agricultural goods like tobacco",
-      "In Thailand—Cigarettes, less trade-restrictive alternatives (labeling, ad bans, ingredient controls) were reasonably available; in EC—Asbestos, France was entitled to set a zero-risk level of protection that 'controlled use' could not achieve",
-      "Because France obtained prior consent from Canada before banning asbestos"
+      "Thailand failed to prove smoking harms human health, whereas France submitted peer-reviewed WHO medical studies.",
+      "Article XX(b) permits total import bans only on industrial materials and excludes agricultural tobacco goods.",
+      "Alternatives existed in Thailand—Cigarettes, whereas 'controlled use' failed France's zero-risk goal.",
+      "France obtained prior multilateral approval from the World Health Organization, whereas Thailand acted unilaterally."
     ],
     answer: 2,
-    expPlain: "⭐ 超經典對比！泰國說要減少抽菸，但其實用「禁廣告、貼警語、管成分」就能做到，不需要一刀切禁進口（沒過必要性）；但法國對致癌石綿設了「零風險」的保護程度，WTO 尊重各國自訂保護程度，而「管制使用」根本達不到零風險，所以全面禁止是必要的！",
-    expTrap: "記住 US—Gasoline 與 EC—Asbestos 的重點：WTO 審查的是「手段是否必要」，並不是質疑各國「保護程度設太高」！",
-    expEn: "Thailand—Cigarettes failed necessity because GATT-consistent alternatives could achieve Thailand's goal, whereas in EC—Asbestos, France could choose a zero-risk level of protection that 'controlled use' could not meet."
+    expPlain: "兩案決勝點都在「**合理可得之較低貿易限制替代方案（reasonably available less trade-restrictive alternative）**」：\n• 泰國香菸案：標示警語、禁止廣告、管制成分即可減少吸菸，且泰國還允許賣國產菸，故禁進口不「必要」！\n• 歐盟石綿案：法國有權決定「**零風險（zero-risk）**」健康保護水準，而加拿大提議的「控制使用（controlled use）」仍會致癌，無法達成法國的零風險目標！",
+    expTrap: "注意 WTO 尊重各國自行決定「保護水準（level of protection，包含零風險）」的權利，替代方案必須能「同等達成」該國設定的保護水準才算數！",
+    expEn: "In Thailand—Cigarettes, GATT-consistent alternatives (labeling, ad bans) could achieve Thailand's goal; in EC—Asbestos, 'controlled use' could not achieve France's chosen zero-risk level of health protection.",
+    tags: ["Art.XX(b)必要性", "⭐劃記考點"]
   },
   {
     id: "q064",
     module: 11,
     pages: "p. 170, 182–183",
     isHighlighted: false,
-    tags: ["GATT Art. XX(d)", "Korea—Beef", "Weighing and Balancing"],
-    question: "In Korea—Various Measures on Beef, what 'weighing and balancing' factors did the Appellate Body articulate to evaluate whether a measure is 'necessary' under GATT Article XX(d)?",
-    plainQuestion: "這題在問：韓國牛肉案（Korea—Beef）判斷 Art. XX(d) 必要性時，提出了哪三個「權衡衡量（weighing and balancing）」考量因素？",
-    keywords: [["weighing and balancing", "個案衡量原則"], ["relative importance", "保護價值之重要性"], ["contribution", "達成目標之貢獻度"], ["restrictive effects", "貿易限制程度"]],
+    question: "In Korea—Various Measures on Beef, which three factors make up the 'weighing and balancing' process under the GATT Article XX(d) necessity test?",
+    plainQuestion: "在《韓國牛肉案》中，上訴機構針對 GATT 第 20(d) 條「必要性測試」提出的「權衡比較（weighing and balancing）」包含哪三個因素？",
+    keywords: [["Korea—Beef", "韓國牛肉案"], ["weighing and balancing", "權衡比較"]],
     options: [
-      "The relative importance of the societal interests/values, the contribution of the measure to the end pursued, and its trade-restrictive impact",
-      "Tariff level, GDP per capita, and export volume",
-      "Whether the domestic law is inconsistent with GATT and whether the complainant agrees",
-      "The duration of the measure and whether compensation was paid to exporters"
+      "Importance of the societal values at stake, contribution to the objective, and trade-restrictive impact.",
+      "Applied tariff rate, exporter market share, and availability of domestic price subsidies.",
+      "Duration of the measure, unilateral notice to the WTO, and compensation offered to exporters.",
+      "Legislative intent behind the measure, number of affected Members, and compliance with ISO standards."
     ],
     answer: 0,
-    expPlain: "記住「重要性 × 貢獻度 × 貿易限制」三要素天平！保護的價值越重要（像人命安全）、措施越有效達成目的、對貿易限制越輕微，就越容易通過必要性審查！另外別忘了 Art. XX(d) 所要確保遵循的「國內法本身」不能違反 GATT。",
-    expTrap: "選項 C 錯在 Art. XX(d) 明確要求該國內法必須「不違反 GATT（not inconsistent with this Agreement）」。",
-    expEn: "Korea—Beef established a weighing and balancing test considering (1) the relative importance of the values protected, (2) the measure's contribution to the goal, and (3) its trade-restrictive effect."
+    expPlain: "必背《韓國牛肉案》權衡三要素：① 所保護社會利益／價值的相對重要性（importance of values）、② 措施對達成目標的貢獻度（contribution）、③ 措施對國際貿易的限制程度（trade-restrictiveness）！",
+    expTrap: "此三要素同樣適用於 Art. XX(a)、(b)、(d) 及 GATS Art. XIV(a)、(b)、(c)——且在小考(五) Q5 與 Q7 連考兩題！",
+    expEn: "Korea—Beef established weighing and balancing of: (1) importance of common interests/values, (2) contribution of the measure to the objective, and (3) trade-restrictiveness of the measure.",
+    tags: ["韓國牛肉案", "權衡三要素"]
   },
   {
     id: "q065",
     module: 11,
     pages: "p. 170, 184–185",
     isHighlighted: true,
-    tags: ["GATT Art. XX(g)", "US—Shrimp", "Even-Handed"],
-    question: "Which of the following correctly states the three requirements of GATT Article XX(g) as interpreted in US—Gasoline and US—Shrimp?",
-    plainQuestion: "這題在問：GATT 第 20 條 (g) 款「保存可耗盡自然資源」必須滿足哪三個要件？（簡報 p. 170 特別藍字註記「三個要件」）",
-    keywords: [["exhaustible natural resources", "可耗盡自然資源"], ["relating to", "與之有關（密切且真正關連）"], ["even-handed", "與國內生產消費限制一體適用"]],
+    question: "Which statement accurately sets out the three legal requirements of GATT Article XX(g) as interpreted in US—Gasoline and US—Shrimp?",
+    plainQuestion: "依《美國汽油案》與《美國海蝦案》，援引 GATT 第 20(g) 條保育自然資源必須滿足哪三個要件？",
+    keywords: [["Article XX(g)", "可耗竭自然資源例外"], ["relating to", "有關"], ["even-handedness", "公平對等"]],
     options: [
-      "Concerns exhaustible natural resources (including living/renewable resources) + 'relating to' conservation (close and real relationship) + made effective in conjunction with restrictions on domestic production or consumption (even-handed)",
-      "Limited to non-living minerals + strictly 'necessary' + applies only to imported goods",
-      "Concerns public morals + approved by the UN + no impact on developing countries",
-      "Concerns critical food shortages + lasts under 4 years + provides tariff compensation"
+      "Exhaustible natural resources (including living species), 'relating to' conservation, and even-handed domestic restrictions.",
+      "Non-living mineral resources only, strictly 'necessary' for conservation, and prior UN treaty approval.",
+      "Exhaustible natural resources, strictly 'necessary' for conservation, and zero adverse impact on developing Members.",
+      "Renewable biological species only, 'primarily aimed at' conservation, and border tariffs rather than import bans."
     ],
     answer: 0,
-    expPlain: "⭐ 簡報 p. 170 螢光筆＋藍字『三個要件』必考！①「可耗盡自然資源」連活的、可再生的海龜都算（以 WTO 前言永續發展解釋）；② 用字是較寬鬆的「relating to（密切且真正關連）」；③ 必須同步限制國內生產或消費（even-handed，不能只管外國不管自己）！",
-    expTrap: "選項 B 有兩個坑：活體資源也算可耗盡資源，且 (g) 款用的是 `relating to` 而不是嚴格的 `necessary`！",
-    expEn: "Article XX(g) requires: (1) exhaustible natural resources (including living resources like sea turtles), (2) a close and real relationship ('relating to') conservation, and (3) even-handed restrictions on domestic production or consumption."
+    expPlain: "簡報 p. 170 特別藍字標記「三個要件」：① 屬**可耗竭自然資源**（含海龜等有生命生物資源，US—Shrimp）；② 與保育「**有關（relating to）**」（密切實質關聯，比 necessary 寬鬆！）；③ 與國內生產或消費限制一併實施（**even-handedness 公平對等**，但不要求對國內外完全一模一樣）！",
+    expTrap: "B 和 C 都偷偷把「relating to」偷換成較嚴格的「necessary」，而且 B 還把海龜（生物資源）排除掉——兩大經典考點一次防雷！",
+    expEn: "GATT Art. XX(g) requires: (1) exhaustible natural resources (including living resources), (2) 'relating to' conservation (close and genuine relationship, not 'necessary'), and (3) made effective in conjunction with domestic restrictions (even-handedness).",
+    tags: ["Art.XX(g)三要件", "⭐劃記考點"]
   },
   {
     id: "q066",
     module: 11,
     pages: "p. 186–190",
     isHighlighted: false,
-    tags: ["Art. XX Chapeau", "US—Shrimp", "Art. XXI Security"],
-    question: "Why did the US shrimp import ban ultimately FAIL the Article XX CHAPEAU in US—Shrimp, even though it passed Article XX(g)?",
-    plainQuestion: "這題在問：美國海龜蝦案明明過了第一關 Art. XX(g)，最後為什麼還是敗在第二關「本文（Chapeau）」？",
-    keywords: [["chapeau", "本文條款"], ["arbitrary or unjustifiable discrimination", "恣意或不正當歧視"], ["multilateral negotiations", "多邊協商"]],
+    question: "In US—Shrimp, the United States PASSED Article XX(g) yet ultimately LOST under the Article XX chapeau. What was the decisive flaw?",
+    plainQuestion: "在《美國海蝦案》中，美國明明通過了第一關 Art. XX(g)，最後為何在第二關前言（Chapeau）敗訴？",
+    keywords: [["chapeau", "前言"], ["unjustifiable discrimination", "不當歧視"], ["multilateral negotiations", "多邊談判"]],
     options: [
-      "Because sea turtles were held not to be exhaustible natural resources",
-      "Because Article XX never applies to measures affecting migratory species outside US waters",
-      "Because the US acted unilaterally without engaging in serious multilateral negotiations and rigidly imposed identical requirements across countries with different conditions, causing unjustifiable discrimination",
-      "Because the US invoked Article XXI instead of Article XX"
+      "The Appellate Body held that migratory sea turtles did not qualify as exhaustible natural resources under (g).",
+      "Article XX(g) was held completely inapplicable to any measure protecting species outside US territorial waters.",
+      "The US demanded rigid identical TED rules without serious multilateral talks, causing unjustifiable discrimination.",
+      "The US invoked Article XX(g) instead of notifying the measure under Article XXI national security exceptions."
     ],
     answer: 2,
-    expPlain: "本文（Chapeau）體現的是「善意原則」與「禁止權利濫用」。美國只給部分國家談判跟過渡期，對其他國家卻直接搞單邊禁令、還硬逼不同條件的國家採用一模一樣的美國規格，構成「恣意或不正當歧視」，所以過了 (g) 款還是敗在本文！",
-    expTrap: "選項 A、B 都錯——上訴機構認定海龜算可耗盡資源，且洄游海龜跟美國海域有「足夠管轄關連性」。",
-    expEn: "Although provisionally justified under Article XX(g), the US ban failed the chapeau in US—Shrimp due to unilateralism without serious multilateral negotiations and rigid, inflexible application across differing country conditions."
+    expPlain: "美國在第一關 Art. XX(g) 過關（確認海龜是可耗竭自然資源），卻在第二關 Chapeau 慘敗：美國只跟美洲加勒比海國家談判，對亞洲四國卻完全沒認真進行多邊談判，且僵化強迫各國使用與美國「完全相同（essentially the same）」的排龜網（TED）而不顧各國海域差異，加上認證程序缺乏透明與正當程序，構成恣意且不當歧視！",
+    expTrap: "注意後續《US—Shrimp (Art. 21.5)》中，美國改成要求「效果相當（comparable in effectiveness）」並認真展開多邊談判後，就成功通過 Chapeau 囉！",
+    expEn: "Although passing Art. XX(g), the US failed the chapeau in US—Shrimp due to its failure to engage in serious multilateral negotiations with all exporters and its rigid, coercive requirement of essentially identical TED regimes.",
+    tags: ["美國海蝦案", "Chapeau敗訴原因"]
   },
   {
     id: "q067",
     module: 11,
     pages: "p. 190",
     isHighlighted: false,
-    tags: ["GATT Art. XXI", "Security Exceptions"],
-    question: "Under GATT Article XXI (Security Exceptions), which of the following actions is expressly covered?",
-    plainQuestion: "這題在問：GATT 第 21 條「國家安全例外」明文涵蓋了下列哪些行為？",
-    keywords: [["essential security interests", "基本安全利益"], ["fissionable materials", "核分裂物質"], ["UN Charter", "聯合國憲章"]],
+    question: "Which category of government action is NOT expressly listed under GATT Article XXI (Security Exceptions)?",
+    plainQuestion: "下列哪一類政府行為「並未」明文列舉在 GATT 第 21 條（國家安全例外）之中？",
+    keywords: [["Article XXI", "國家安全例外"], ["fissionable materials", "核分裂物質"], ["UN Charter", "聯合國憲章"]],
     options: [
-      "Exempting all state-owned enterprises from National Treatment",
-      "Protecting domestic agricultural self-sufficiency during economic recessions",
-      "Imposing anti-dumping duties on foreign semiconductors without conducting an injury investigation",
-      "Refusing to disclose info contrary to essential security interests; actions relating to fissionable materials, arms/military traffic, or war/international emergencies; and UN Charter peace/security obligations"
+      "Refusing to disclose information whose disclosure a Member considers contrary to essential security interests.",
+      "Taking actions relating to fissionable materials or traffic in arms, ammunition, and military supplies.",
+      "Taking actions in time of war or other emergency in international relations to protect essential security.",
+      "Imposing safeguard tariffs to protect domestic agricultural self-sufficiency during economic recessions."
     ],
     answer: 3,
-    expPlain: "Art. XXI 三款超清楚：(a) 拒絕揭露危害基本國安的機密；(b) 它『認為必要（which it considers necessary）』保護基本安全利益之措施（限：核分裂物質、軍火軍需物資、戰時或國際關係緊急狀態）；(c) 履行聯合國憲章維護國際和平安全之義務。",
-    expTrap: "平常經濟衰退或糧食自給（選項 B）不能隨便拿 Art. XXI 國家安全例外當藉口喔！",
-    expEn: "GATT Article XXI covers withholding sensitive security info (a), necessary actions for fissionable materials, arms/military supplies, or war/emergencies in international relations (b), and UN Charter obligations (c)."
+    expPlain: "GATT 第 21 條明文列舉三大類國安例外：(a) 拒絕揭露危害基本國安之機密資訊；(b) 核分裂物質、軍火武器交易、戰爭或國際關係緊急情勢；(c) 履行聯合國憲章維持國際和平與安全義務。至於「經濟衰退期間保護農業自給自足（D）」不在 Art. XXI 明文範圍內！",
+    expTrap: "注意題目問的是 **NOT** expressly listed！A、B、C 剛好完整對應 Art. XXI(a)、(b)(i)-(ii)、(b)(iii)。",
+    expEn: "GATT Art. XXI expressly covers security information (a), fissionable materials, arms traffic, war/international emergencies (b), and UN Charter peace obligations (c) — not general economic-recession agricultural protection.",
+    tags: ["國安例外", "Art.XXI"]
+  },
+  {
+    id: "q112",
+    module: 11,
+    pages: "p. 187–188",
+    isHighlighted: false,
+    question: "Which statement regarding the GATT Article XX chapeau is FALSE?",
+    plainQuestion: "關於 GATT 第 20 條前言（Chapeau）的審查標準，下列哪一項敘述是「錯誤」的？",
+    keywords: [["disguised restriction", "變相貿易限制"], ["same conditions prevail", "相同條件存在"]],
+    options: [
+      "A 'disguised restriction' is assessed from a measure's design, architecture, and structure, not only secrecy.",
+      "Chapeau discrimination covers both between exporting countries and between importing and exporting countries.",
+      "Treating countries with materially different conditions rigidly alike can constitute arbitrary discrimination.",
+      "Only secret, unpublished trade restrictions can qualify as a 'disguised restriction on international trade'."
+    ],
+    answer: 3,
+    expPlain: "《歐盟石綿案》與《美國汽油案》確立：就算一個法規「公開張貼發布（published）」，只要從它的設計、架構與結構看得出它假環保／假健康之名行保護主義之實，一樣構成「**變相貿易限制（disguised restriction）**」！所以 D 說「只有秘密未公開才算」是錯的！",
+    expTrap: "A、B、C 三個都是超精細且完全正確的上訴機構見解（特別是 C：把條件不同的國家硬套同一套標準，反而是恣意歧視，US—Shrimp）！",
+    expEn: "Under the Art. XX chapeau, a 'disguised restriction' is NOT limited to secret/unpublished measures; panels evaluate design, architecture, and structure to uncover hidden protectionism.",
+    tags: ["Chapeau細節", "變相限制"]
   },
 
-  // ==================== MODULE 12 (p. 191–224) ⭐ ====================
+  // ==================== MODULE 12 (q068–q072, q113) ====================
   {
     id: "q068",
     module: 12,
     pages: "p. 205–206",
     isHighlighted: true,
-    tags: ["CU vs. FTA", "GATT Art. XXIV:8", "Common External Tariff"],
-    question: "What is the fundamental difference between a CUSTOMS UNION (CU) and a FREE-TRADE AREA (FTA) under GATT Article XXIV:8?",
-    plainQuestion: "這題在問：關稅同盟（CU）和自由貿易區（FTA）最核心的差別是什麼？（簡報 p. 206 藍字重點）",
-    keywords: [["Customs Union (CU)", "關稅同盟"], ["Free-Trade Area (FTA)", "自由貿易區"], ["Common External Tariff (CET)", "共同對外關稅"]],
+    question: "Under GATT Article XXIV:8, what is the structural difference between a Customs Union (CU) and a Free-Trade Area (FTA)?",
+    plainQuestion: "依 GATT 第 24.8 條，「關稅同盟（CU）」與「自由貿易區（FTA）」在結構上最根本的差異為何？",
+    keywords: [["Customs Union (CU)", "關稅同盟"], ["Free-Trade Area (FTA)", "自由貿易區"], ["Common External Tariff", "共同對外關稅"]],
     options: [
-      "Only FTAs eliminate internal tariffs, while CUs keep internal tariffs intact",
-      "CU members apply substantially the same external duties and trade regulations (a Common External Tariff) to non-members, whereas FTA members keep their own independent external tariffs",
-      "FTAs are prohibited under GATT Article XXIV, while CUs are automatically exempt",
-      "CUs apply only to trade in services, while FTAs apply only to trade in goods"
+      "CUs apply substantially the same external duties (CET), whereas FTAs keep independent external tariffs.",
+      "Only FTAs eliminate internal tariffs on substantially all trade, while CUs retain internal customs duties.",
+      "FTAs require eliminating internal non-tariff barriers, whereas CUs eliminate only ad valorem customs duties.",
+      "CUs apply strictly to trade in services under GATS Article V, whereas FTAs cover only trade in goods."
     ],
-    answer: 1,
-    expPlain: "⭐ 簡報 p. 206 藍字筆記必考！CU 跟 FTA 對內都消除絕大部分貿易障礙，最大差別在「對外」：FTA（像美加墨）各國對外「各自決定關稅」（所以要有原產地規則防洗產地）；CU（像歐盟）對外則是大家統一收「相同的共同對外關稅（Common External Tariff）」！",
-    expTrap: "不要搞混誰要統一對外關稅——記「Customs Union = 結合成單一關稅領域 = 統一對外關稅」！",
-    expEn: "While both CUs and FTAs eliminate duties/ORRCs on substantially all internal trade, a CU also applies substantially the same external duties and regulations (Common External Tariff) to third parties, whereas FTA members maintain independent external tariffs."
+    answer: 0,
+    expPlain: "簡報 p. 206 藍字重點：CU 與 FTA 兩者「對內」都必須就實質上所有貿易消除關稅與限制；唯一結構差異在「**對外**」——**CU（如歐盟）對非成員採取「實質相同的共同對外關稅與貿易規章（Common External Tariff）」**，而 **FTA（如 USMCA）各成員各自維持獨立的對外關稅**（因此 FTA 才需要嚴格的原產地規則防止轉運洗產地）！",
+    expTrap: "兩者對內都要取消「實質上所有貿易」的關稅與限制，所以 B 和 C 都錯！",
+    expEn: "Both CUs and FTAs eliminate internal barriers on substantially all trade; only a CU additionally adopts substantially the same external duties and trade regulations (CET) toward non-members.",
+    tags: ["CU vs FTA", "⭐劃記考點"]
   },
   {
     id: "q069",
     module: 12,
     pages: "p. 202–203, 208–209",
     isHighlighted: true,
-    tags: ["Turkey—Textiles", "Two-Tier Defense", "Burden of Proof"],
-    question: "Under Turkey—Textiles, who bears the burden of proof when invoking the GATT Article XXIV RTA defense, and what two-tier test must be satisfied?",
-    plainQuestion: "這題在問：依土耳其紡織品案（Turkey—Textiles），拿 Art. XXIV 區域貿易協定當抗辯時，舉證責任在誰？必須通過哪兩層檢驗？",
-    keywords: [["Turkey—Textiles", "土耳其紡織品案"], ["burden of proof", "舉證責任"], ["prevent the formation", "阻礙成立"]],
+    question: "Under Turkey—Textiles, when a Member invokes GATT Article XXIV to justify an otherwise WTO-inconsistent measure taken upon forming a Customs Union, what must it prove?",
+    plainQuestion: "依《土耳其紡織品案（Turkey—Textiles）》，被告會員援引 GATT 第 24 條為成立關稅同盟所採違法措施抗辯時，必須證明哪兩件事？",
+    keywords: [["Turkey—Textiles", "土耳其紡織品案"], ["burden of proof", "舉證責任"], ["necessity test", "必要性要件"]],
     options: [
-      "The complainant must prove trade diversion occurred",
-      "Any measure adopted 5 years after the formation of a CU is automatically exempted",
-      "The WTO Secretariat automatically certifies any notified RTA as immune from dispute settlement",
-      "The defendant must prove (1) the RTA fully meets Article XXIV:5 and XXIV:8 requirements, AND (2) formation of the CU/FTA would be prevented if the WTO-inconsistent measure were not allowed"
+      "Only that the Customs Union agreement was duly notified to the CRTA prior to its formal entry into force.",
+      "That the complainant failed to prove net trade diversion resulting from formation of the Customs Union.",
+      "That the CU meets Arts. XXIV:5 & XXIV:8, AND formation would be prevented without it.",
+      "That at least two-thirds of WTO Members approved the Customs Union during formal CRTA review."
     ],
-    answer: 3,
-    expPlain: "⭐ 必考判例！因為 Art. XXIV 是「例外抗辯」，舉證責任在「被告」。被告必須過兩關：① 這個 CU/FTA 符合 Art. XXIV:5 & 8 所有條件；② 該措施必須在成立『當時』採行，且「沒有它就組不成這個 CU/FTA（必要性測試）」！",
-    expTrap: "選項 B 錯在 Art. XXIV 豁免的是「成立當時（upon formation）」導入的措施，事後才加碼的措施不受豁免！",
-    expEn: "In Turkey—Textiles, the defendant bears the burden of proving that (1) the CU/FTA satisfies Articles XXIV:5 and XXIV:8, and (2) the WTO-inconsistent measure introduced upon formation is necessary—without it, formation would be prevented."
+    answer: 2,
+    expPlain: "《土耳其紡織品案》超級必考兩階段防線（由**被告**負舉證責任）：① 該 CU/FTA 本身完全符合 Art. XXIV:5（外部標準）與 Art. XXIV:8（內部標準）；**且** ② 若不允許採取該項違反 WTO 規定的措施，**關稅同盟根本無法成立（formation would be prevented）**！（當年土耳其敗訴就是因為可以用原產地證書替代進口配額，關稅同盟不會因此無法成立！）",
+    expTrap: "注意兩大考點：舉證責任在**被告**（不是原告證明貿易轉向，B 錯），且不能只靠「有通知 CRTA」（A 錯）就過關！",
+    expEn: "Turkey—Textiles established a two-part defense borne by the respondent: (1) the RTA fully complies with Arts. XXIV:5 and XXIV:8, and (2) formation of the CU would be prevented if the inconsistent measure were not allowed.",
+    tags: ["土耳其紡織品案", "⭐劃記考點"]
   },
   {
     id: "q070",
     module: 12,
     pages: "p. 207",
     isHighlighted: false,
-    tags: ["Interim Agreement", "10-Year Rule"],
-    question: "Under GATT Article XXIV:5(c) and paragraph 3 of the 1994 Understanding on Article XXIV, an INTERIM AGREEMENT leading to a CU or FTA must be completed within a 'reasonable period of time,' which should exceed how many years ONLY in exceptional cases?",
-    plainQuestion: "這題在問：過渡協定（Interim Agreement）必須在「合理期間」內完成整合，除例外情況外不得超過幾年？",
-    keywords: [["interim agreement", "過渡協定"], ["reasonable period of time", "合理期間"], ["10 years", "10年"]],
+    question: "Under GATT Article XXIV:5(c) and the 1994 Understanding on Article XXIV, an interim agreement leading to a CU or FTA must be completed within a 'reasonable length of time,' which should exceed how many years ONLY in exceptional cases?",
+    plainQuestion: "依 GATT 第 24.5(c) 條與《1994 年第 24 條解釋瞭解書》，成立 CU 或 FTA 的過渡協定（interim agreement）合理期間除例外情形外不得超過幾年？",
+    keywords: [["interim agreement", "過渡協定"], ["reasonable length of time", "合理期間"], ["10 years", "10年"]],
     options: [
-      "10 years",
-      "5 years",
-      "3 years",
-      "20 years"
+      "10 years.",
+      "5 years.",
+      "8 years.",
+      "15 years."
     ],
     answer: 0,
-    expPlain: "數字送分題！依 1994 年關於第 24 條解釋瞭解書第 3 段，過渡協定的合理期間只有在例外情形才能超過「10 年」！（對比一下其他數字：防衛措施 4/8 年、TRIPS 專利 20 年、RTA 過渡協定 10 年！）",
-    expTrap: "別跟防衛措施（4/8 年）或 TRIPS 開發中國家過渡期（5/10 年）記混了。",
-    expEn: "Paragraph 3 of the 1994 Understanding on GATT Article XXIV specifies that the 'reasonable period of time' for an interim agreement should exceed 10 years only in exceptional cases."
+    expPlain: "《1994 年 GATT 第 24 條解釋瞭解書》第 3 段白紙黑字規定：過渡協定的合理期間「**僅在例外情況下才得超過 10 年（exceed 10 years only in exceptional cases）**」（若超過 10 年必須向貨品貿易理事會提出完整說明）！",
+    expTrap: "別跟反傾銷落日複查（5 年）或防衛措施總上限（8 年）或中國入會防衛機制（12 年）搞混！",
+    expEn: "Paragraph 3 of the 1994 Understanding on GATT Article XXIV specifies that the 'reasonable length of time' for an interim agreement should exceed 10 years only in exceptional cases.",
+    tags: ["過渡協定10年", "Art.XXIV"]
   },
   {
     id: "q071",
     module: 12,
     pages: "p. 214–218",
     isHighlighted: false,
-    tags: ["Art. XXIV:5(a) vs. (b)", "External Trade Standards"],
-    question: "How does the 'not higher or more restrictive' external trade test differ between a Customs Union (Art. XXIV:5(a)) and a Free-Trade Area (Art. XXIV:5(b))?",
-    plainQuestion: "這題在問：對外不准變貴或更嚴的標準，在「關稅同盟（CU）」和「自由貿易區（FTA）」有什麼不一樣？",
-    keywords: [["general incidence / on the whole", "整體平均水準"], ["corresponding duties", "個別相對應關稅"], ["Art. XXIV:6", "調高關稅補償協商"]],
+    question: "How does the external trade requirement ('not higher or more restrictive' toward third countries) differ between a Customs Union (Art. XXIV:5(a)) and a Free-Trade Area (Art. XXIV:5(b))?",
+    plainQuestion: "對非成員第三國的外部標準（「不得高於或嚴於」成立前水準），在關稅同盟（CU）與自由貿易區（FTA）有何關鍵差別？",
+    keywords: [["on the whole", "整體評估"], ["Article XXIV:5(a)/(b)", "CU與FTA外部標準"], ["Article XXIV:6", "補償談判"]],
     options: [
-      "An FTA may raise individual tariffs freely, whereas a CU may never adjust any single tariff line",
-      "A CU is assessed 'on the whole' (general incidence / weighted average, allowing a specific duty to rise with Art. XXIV:6 negotiation), whereas in an FTA NO specific duty may be increased above corresponding pre-existing rates",
-      "Both CUs and FTAs are required to harmonize all internal domestic regulations",
-      "External ORCs include export restrictions to third parties but exclude import barriers"
+      "An FTA may raise individual third-party tariffs freely, whereas a CU may never raise any single tariff line.",
+      "Both CUs and FTAs must reduce their external tariffs toward third countries by at least 10% upon formation.",
+      "A CU's external test covers only customs duties, whereas an FTA's external test covers only import quotas.",
+      "A CU is assessed 'on the whole' (with Art. XXIV:6 compensation), while an FTA cannot raise any single duty."
     ],
-    answer: 1,
-    expPlain: "超好理解！CU 因為要大家統一成一套「共同對外關稅」，有的成員原本 5%、有的原本 15%，取平均變 10% 時，原本 5% 的國家勢必調高個別關稅——所以 CU 看「整體平均（on the whole）」且依 Art. XXIV:6 協商補償；但 FTA 根本不用統一對外關稅，所以「任何單項關稅」成立時都不准比以前高！",
-    expTrap: "選項 C 錯（CU 也不必調和境內法規）；選項 D 錯（外部 ORC 管的是自第三國『進口』，不管『出口』）。",
-    expEn: "For CUs (Art. XXIV:5(a)), duties/ORCs are assessed 'on the whole' (weighted average, with Art. XXIV:6 compensation if specific duties rise), whereas for FTAs (Art. XXIV:5(b)), corresponding individual duties cannot be increased."
+    answer: 3,
+    expPlain: "超精細條文差別：\n• **關稅同盟 CU（Art. XXIV:5(a)）**：因為要整合出一套共同對外關稅，必然有成員某些稅號要調高、某些調低，所以採「**整體評估（on the whole / 加權平均）**」，個別稅號調高超過約束上限時依 Art. XXIV:6 進行補償談判！\n• **自由貿易區 FTA（Art. XXIV:5(b)）**：各成員維持各自對外關稅，完全沒有理由調漲，因此**任何單一稅號皆不得高於成立前對應稅率**！",
+    expTrap: "選項 A 剛好把 CU 和 FTA 的規則整個對調了！",
+    expEn: "Under Art. XXIV:5(a), a CU's external duties are assessed 'on the whole' (weighted average, with Art. XXIV:6 compensation for individual hikes); under Art. XXIV:5(b), an FTA may not raise any individual pre-existing duty.",
+    tags: ["CU與FTA外部標準", "Art.XXIV:5"]
   },
   {
     id: "q072",
     module: 12,
     pages: "p. 199–200, 219–223",
     isHighlighted: false,
-    tags: ["GATS Art. V", "CRTA vs. CTD", "Trade Diversion"],
-    question: "Which WTO body reviews RTAs notified under GATT Article XXIV and GATS Article V, and what is a key requirement for a services RTA under GATS Article V:1?",
-    plainQuestion: "這題在問：哪個 WTO 委員會負責審查 GATT 第 24 條與 GATS 第 5 條的區域貿易協定？另外 GATS 第 5 條有什麼重要門檻？",
-    keywords: [["CRTA", "區域貿易協定委員會"], ["CTD", "貿易與發展委員會"], ["substantial sectoral coverage", "相當部門涵蓋"]],
+    question: "Which WTO committee reviews RTAs notified under GATT Article XXIV and GATS Article V, and what is required for a services RTA under GATS Article V:1?",
+    plainQuestion: "哪一個 WTO 委員會負責審查 GATT 第 24 條與 GATS 第 5 條的區域貿易協定？GATS 第 5.1 條對服務業 RTA 的核心門檻為何？",
+    keywords: [["CRTA", "區域貿易協定委員會"], ["CTD", "貿易與發展委員會"], ["a priori exclusion", "事先排除"]],
     options: [
-      "CTD reviews all RTAs; GATS Art. V allows members to exclude Mode 4 completely a priori",
-      "DSB reviews RTAs; GATS Art. V requires eliminating all domestic service regulations",
-      "CRTA reviews GATT Art. XXIV & GATS Art. V RTAs (while CTD handles Enabling Clause RTAs); GATS Art. V requires substantial sectoral coverage without a priori exclusion of any mode of supply",
-      "TPRM reviews RTAs; GATS Art. V requires adopting a common external service tariff"
+      "The CTD reviews all Article XXIV RTAs; GATS Article V permits excluding Mode 4 entirely a priori.",
+      "The DSB reviews all notified RTAs; GATS Article V requires eliminating all domestic service regulations.",
+      "The CRTA reviews Art. XXIV / GATS V RTAs; GATS V bars a priori exclusion of any mode.",
+      "The TPRM reviews all notified RTAs; GATS Article V requires adopting a common external service tariff."
     ],
     answer: 2,
-    expPlain: "兩個機構對好位：一般 GATT 24 與 GATS 5 的 RTA 給「CRTA（區域貿易協定委員會）」審；開發中國家依授權條款簽的 RTA 給「CTD（貿易與發展委員會）」審。而且 GATS 第 5 條要求涵蓋「相當部門」且『不得事前排除任何一種服務模式』！",
-    expTrap: "選項 A 把 CRTA 跟 CTD 搞混，還違反了 GATS Art. V「不得事前排除任一模式」的規定。",
-    expEn: "The CRTA oversees RTAs under GATT Article XXIV and GATS Article V (the CTD oversees Enabling Clause RTAs). GATS Article V requires substantial sectoral coverage with no a priori exclusion of any mode of supply."
-  },
-
-  // ==================== MODULE 13 (p. 225–238, 300) ====================
-  {
-    id: "q073",
-    module: 13,
-    pages: "p. 227–228",
-    isHighlighted: false,
-    tags: ["TBT Annex 1", "Technical Regulation vs. Standard"],
-    question: "Under Annex 1 of the TBT Agreement, what is the key difference between a 'technical regulation' and a 'standard,' and which measures are EXCLUDED from the TBT Agreement?",
-    plainQuestion: "這題在問：TBT 協定中，「技術性規章」和「標準」最大的差異是什麼？哪些項目被排除在 TBT 適用範圍外？",
-    keywords: [["technical regulation", "技術性規章（強制）"], ["standard", "標準（自願）"], ["SPS & government procurement", "檢疫與政府採購"]],
-    options: [
-      "Technical regulations are voluntary and standards are mandatory; TBT covers SPS measures",
-      "Both technical regulations and standards are mandatory; TBT applies only to industrial goods",
-      "Technical regulations are MANDATORY while standards are VOLUNTARY (non-mandatory); TBT excludes SPS measures and government procurement specifications",
-      "TBT applies solely to central government bodies and excludes local or non-governmental bodies"
-    ],
-    answer: 2,
-    expPlain: "超好記：Regulation（規章）＝法律「強制遵守」；Standard（標準）＝「自願非強制」。TBT 同時管工業品、農產品與中央／地方／非政府機構，但明確『踢出』兩樣東西：SPS 檢疫措施（Art. 1.5）與政府採購規格（Art. 1.4）！",
-    expTrap: "別以為 TBT 只管工業品（它也管農產品的一般標示規格），也別以為它涵蓋 SPS（兩者互斥）！",
-    expEn: "Under TBT Annex 1, compliance with a technical regulation is mandatory whereas a standard is voluntary. TBT covers industrial and agricultural goods across central, local, and non-governmental bodies, but excludes SPS measures and government procurement."
-  },
-  {
-    id: "q074",
-    module: 13,
-    pages: "p. 229–230",
-    isHighlighted: false,
-    tags: ["TBT Art. 2.4 & 2.5", "International Standards"],
-    question: "Under TBT Agreement Articles 2.4 and 2.5, what happens when a Member prepares a technical regulation for a legitimate objective and IN ACCORDANCE WITH relevant international standards?",
-    plainQuestion: "這題在問：如果一國為了合法目的（如安全、環保），而且依據「國際標準」訂定技術性規章，在 TBT 協定下會產生什麼法律效果？",
-    keywords: [["international standards", "國際標準"], ["rebuttably presumed", "推定（得以反證推翻）"], ["unnecessary obstacle to trade", "不必要之貿易障礙"]],
-    options: [
-      "It is irrebuttably immune from any challenge under WTO law",
-      "It automatically violates TBT Article 2.1 unless adopted by consensus",
-      "It must still pass a mandatory risk assessment under SPS Article 5.1",
-      "It is rebuttably presumed NOT to create an unnecessary obstacle to international trade"
-    ],
-    answer: 3,
-    expPlain: "這叫「安全港推定（Art. 2.5）」：會員國有義務以現有國際標準為基礎（除非無效或不適當，Art. 2.4）；只要你是為了合法目的且照國際標準訂，就「推定」不會造成不必要的貿易障礙——但注意這個推定是「可以舉反證推翻（rebuttably presumed）」的！",
-    expTrap: "選項 A 說「絕對不能被推翻（irrebuttably）」錯了，簡報 p. 230 明確寫「惟該推定得以反證推翻」。",
-    expEn: "Under TBT Article 2.5, a technical regulation prepared for an enumerated legitimate objective and in accordance with relevant international standards is rebuttably presumed not to create an unnecessary obstacle to trade."
-  },
-  {
-    id: "q075",
-    module: 13,
-    pages: "p. 232–233",
-    isHighlighted: false,
-    tags: ["SPS Scope", "Territorial Limit", "SPS Art. 2.4"],
-    question: "Which of the following is TRUE regarding the territorial scope of the SPS Agreement and its relationship with GATT 1994?",
-    plainQuestion: "這題在問：SPS 協定保護的對象在「地理範圍」上有什麼限制？還有符合 SPS 跟 GATT 1994 是什麼關係？",
-    keywords: [["within the territory", "限於該會員國境內"], ["extraterritorial", "境外"], ["presumed consistent", "推定符合"]],
-    options: [
-      "SPS applies ONLY to protect human, animal, or plant life/health WITHIN the territory of the importing Member, and measures conforming to SPS are presumed to conform to GATT 1994 (Art. 2.4)",
-      "SPS protects human, animal, and plant life/health worldwide, including extraterritorial wildlife",
-      "A measure conforming to SPS must still separately prove compliance with GATT Article XX(b)",
-      "SPS applies exclusively to industrial chemical safety, not foodborne or pest risks"
-    ],
-    answer: 0,
-    expPlain: "記住 SPS 的「境內限定」大原則（簡報 p. 232）：SPS 只保護「本國境內」的人／動／植物免於有害食品或病蟲害風險（像美國想保護公海海龜就不是 SPS，要回頭用 GATT Art. XX）！而且只要過了 SPS，依 Art. 2.4 就直接推定符合 GATT 1994！",
-    expTrap: "別把境外生態保護（像海龜、海豚）算進 SPS——SPS 只管進口國「境內」的食安與病蟲害！",
-    expEn: "SPS measures protect human, animal, or plant life or health strictly within the importing Member's territory (excluding extraterritorial concerns). Under SPS Article 2.4, SPS-conforming measures are presumed to comply with GATT 1994."
-  },
-  {
-    id: "q076",
-    module: 13,
-    pages: "p. 234–235",
-    isHighlighted: false,
-    tags: ["SPS Art. 3.3", "Higher Level of Protection"],
-    question: "Under SPS Agreement Article 3, may a WTO Member adopt an SPS measure that achieves a HIGHER level of health protection than existing international standards?",
-    plainQuestion: "這題在問：會員國能不能採取比國際標準「更嚴格、保護程度更高」的衛生檢疫（SPS）措施？",
-    keywords: [["higher level of protection", "較高的保護標準"], ["scientific justification", "足夠科學證據"], ["risk analysis", "風險分析"]],
-    options: [
-      "No, all WTO Members are legally forced to adopt exact international standards",
-      "Yes, provided there is scientific justification (sufficient scientific evidence) and it is based on a proper risk analysis (Art. 3.3)",
-      "Yes, without providing any scientific evidence as long as the measure is non-discriminatory",
-      "Yes, but only after obtaining a 3/4 waiver from the Ministerial Conference"
-    ],
-    answer: 1,
-    expPlain: "SPS 沒逼各國一定要降標準（鼓勵一致但不強迫）：照國際標準做就「推定符合 SPS（3.2）」；但如果你想要「比國際標準更嚴格（3.3）」，完全可以，只要拿出「足夠的科學證據」並做「風險分析（評估＋管理）」證明正當性！",
-    expTrap: "選項 A（強迫照國際標準）跟 C（不用科學證據就能變嚴）都各錯一半！",
-    expEn: "Under SPS Article 3.3, Members may adopt a higher level of sanitary or phytosanitary protection than international standards if there is scientific justification based on a risk assessment."
-  },
-  {
-    id: "q077",
-    module: 13,
-    pages: "p. 236–238, 300",
-    isHighlighted: false,
-    tags: ["Risk Assessment vs. Management", "SPS Art. 5.1 & 5.7"],
-    question: "Which statement accurately distinguishes RISK ASSESSMENT from RISK MANAGEMENT and describes provisional measures under SPS Article 5?",
-    plainQuestion: "這題在問：「風險評估」跟「風險管理」怎麼區分？另外科學證據不足時（Art. 5.7）怎麼辦？",
-    keywords: [["risk assessment", "風險評估（科學驗證）"], ["risk management", "風險管理（政策制訂）"], ["provisional measures (Art. 5.7)", "暫時性措施"]],
-    options: [
-      "Each Member must conduct its own laboratory risk assessment and may never rely on international organizations' assessments",
-      "Risk assessment is a scientific process evaluating actual specific risks (and may rely on other Members' or international assessments); risk management is a policy process; Art. 5.7 allows provisional measures when scientific evidence is insufficient",
-      "Theoretical scientific uncertainty alone is sufficient to satisfy a risk assessment under Art. 5.1",
-      "When scientific evidence is insufficient, Members are strictly forbidden from taking any precautionary SPS action"
-    ],
-    answer: 1,
-    expPlain: "一句話分清楚：風險評估＝「科學家的工作」（證明『真正的、特定型態』風險，可質可量，也可借用他國或國際組織的報告！）；風險管理＝「政策決定者的工作」（考量社會偏好與成本效益、把貿易限制降到最低）。如果科學證據真的不夠，Art. 5.7 允許先採「暫時性措施」！",
-    expTrap: "選項 A 錯（Art. 5.1 不要求一定要『自行』做評估）；選項 C 錯（風險評估不能只是「理論上不確定性」，必須證明真正風險）。",
-    expEn: "Risk assessment is a scientific evaluation of actual, specific risks (Members may rely on external assessments); risk management is policy-making; and Art. 5.7 permits provisional measures where scientific evidence is insufficient."
-  },
-
-  // ==================== MODULE 14 (p. 239–261) ====================
-  {
-    id: "q078",
-    module: 14,
-    pages: "p. 240–243",
-    isHighlighted: false,
-    tags: ["Dumping", "WTO Attitude", "GATT Art. VI"],
-    question: "What is the WTO's legal stance toward 'dumping' (exporting a product below its normal value)?",
-    plainQuestion: "這題在問：WTO 法律對於「傾銷（出口價低於正常價值）」本身是什麼態度？",
-    keywords: [["dumping", "傾銷"], ["private enterprise conduct", "廠商私人行為"], ["material injury", "實質損害"]],
-    options: [
-      "Dumping is strictly prohibited per se as a violation of WTO law by the exporting government",
-      "Importing Members may bring a direct WTO dispute against the private foreign company engaged in dumping",
-      "Dumping is allowed only for agricultural goods from developing countries",
-      "Dumping is private enterprise conduct and is NOT prohibited per se; it is condemnable only if it causes (or threatens) material injury to the importing Member's domestic industry, allowing unilateral anti-dumping remedies"
-    ],
-    answer: 3,
-    expPlain: "這題超多小白會選錯！因為 WTO 規範原則上只綁「政府行為」，而傾銷是「私人企業」的低價策略，所以 WTO 並「不直接禁止」傾銷！只有當傾銷造成進口國國內產業「實質損害」且具因果關係時，進口國政府才可以依 GATT Art. VI 單邊課徵反傾銷稅。",
-    expTrap: "千萬別選 A（傾銷本身不當然違法）或 B（WTO 不能告私人企業）！",
-    expEn: "Because dumping is private business conduct, WTO law does not prohibit it per se. It is condemnable only when it causes or threatens material injury to domestic industry, permitting unilateral anti-dumping measures under GATT Article VI."
-  },
-  {
-    id: "q079",
-    module: 14,
-    pages: "p. 245–249",
-    isHighlighted: false,
-    tags: ["Normal Value", "Ex-Factory Level", "ADA Art. 2"],
-    question: "Under Article 2 of the Anti-Dumping Agreement, how is 'normal value' primarily determined, and at what level of trade should normal value and export price be compared?",
-    plainQuestion: "這題在問：反傾銷調查中，「正常價值」原則上怎麼找？跟出口價格比較時，應該拉齊到哪一個階段來比才公平？",
-    keywords: [["normal value", "正常價值"], ["ordinary course of trade", "常規交易"], ["ex-factory level", "出廠階段"]],
-    options: [
-      "Retail price in the importing country; compared at the retail shelf level",
-      "Lowest price sold to related affiliated companies; compared at the border CIF level",
-      "Comparable price of the like product sold for domestic consumption in the exporting country in the ordinary course of trade; compared at the ex-factory level",
-      "World average market price published by the WTO; compared annually"
-    ],
-    answer: 2,
-    expPlain: "正常價值就是「同類產品在出口國自己國內『常規交易』（排除低於成本或關係人交易）的內銷價」；而且為了公平起見，要把運費、稅費、銷售條件差異都扣調乾淨，統一拉回「出廠階段（ex-factory level）」來比！",
-    expTrap: "關係人交易或低於成本的賤賣不屬於「常規交易（ordinary course of trade）」，不能拿來算正常價值。",
-    expEn: "Normal value is primarily the domestic consumption price of the like product in the exporting country in the ordinary course of trade, compared fairly against export price at the ex-factory level (Art. 2.4)."
-  },
-  {
-    id: "q080",
-    module: 14,
-    pages: "p. 250",
-    isHighlighted: false,
-    tags: ["Dumping Margin", "ADA Art. 2.4.2"],
-    question: "Under Article 2.4.2 of the Anti-Dumping Agreement, when may an investigating authority compare a WEIGHTED-AVERAGE normal value against INDIVIDUAL (transaction-by-transaction) export prices?",
-    plainQuestion: "這題在問：計算傾銷差額時，什麼情況下主管機關才可以使用第三種方法「加權平均正常價值 vs 逐筆出口交易價格」？",
-    keywords: [["weighted-average", "加權平均"], ["transaction-by-transaction", "逐筆交易"], ["pattern of export prices", "出口價格模式顯著價差"]],
-    options: [
-      "Only when there is a pattern of export prices differing significantly among different purchasers, regions, or time periods, and the authority explains why the two normal methods cannot account for it",
-      "At any time, as the default primary method for all investigations",
-      "Only when the exporting country is a non-market economy",
-      "Never; Article 2.4.2 strictly prohibits asymmetrical comparisons"
-    ],
-    answer: 0,
-    expPlain: "平常只能對稱比較（平均對平均、或逐筆對逐筆）；只有抓到出口商搞「針對性傾銷」（對特定買家、特定地區或特定時段呈現顯著價差），而且主管機關能說明為何前兩種方法抓不出來時，才破例允許用「加權平均正常價對逐筆出口價」！",
-    expTrap: "這種不對稱算法是「例外第三法」，不是預設方法（選項 B 錯）。",
-    expEn: "Weighted-average-to-transaction comparison is permitted exceptionally under ADA Article 2.4.2 when export prices differ significantly across purchasers, regions, or time periods and symmetrical methods cannot take those differences into account."
-  },
-  {
-    id: "q081",
-    module: 14,
-    pages: "p. 251–254",
-    isHighlighted: false,
-    tags: ["Domestic Industry", "Non-Attribution", "Threat of Injury"],
-    question: "Under Article 3.5 of the Anti-Dumping Agreement, what does the 'non-attribution' requirement oblige investigating authorities to do?",
-    plainQuestion: "這題在問：反傾銷協定第 3.5 條因果關係裡的「非歸屬要件（non-attribution）」要求主管機關做到什麼？",
-    keywords: [["non-attribution", "非歸屬要件"], ["causation", "因果關係"], ["other known factors", "其他已知因素"]],
-    options: [
-      "Examine any known factors other than dumped imports that are injuring the domestic industry at the same time, and NOT attribute the injury caused by those other factors to dumped imports",
-      "Attribute all domestic industry losses automatically to dumped imports once dumping is found",
-      "Exclude non-dumped imports from all trade statistics",
-      "Prove that dumped imports are the sole and exclusive cause of domestic injury"
-    ],
-    answer: 0,
-    expPlain: "白話說就是「冤有頭債有主，不能亂牽拖」！如果國內產業虧錢同時是因為景氣差、消費習慣改變或自家技術落後，調查機關必須把這些「其他已知因素」造成的傷害區分開來，絕對不能全部算在傾銷頭上！",
-    expTrap: "選項 B 跟非歸屬原則完全相反；選項 D 過頭了（不需要證明傾銷是唯一原因，但不能把別的原因混算進去）。",
-    expEn: "Under ADA Article 3.5 (non-attribution), authorities must examine other known factors injuring the domestic industry simultaneously and ensure injury caused by those other factors is not attributed to dumped imports."
-  },
-  {
-    id: "q082",
-    module: 14,
-    pages: "p. 255–261",
-    isHighlighted: false,
-    tags: ["Provisional Measures", "Price Undertakings", "Lesser Duty Rule"],
-    question: "Which of the following accurately states the timing and rules for Anti-Dumping measures under Articles 7, 8, and 9 of the ADA?",
-    plainQuestion: "這題在問：關於三種反傾銷措施（暫時性措施、價格具結、終局反傾銷稅）的時間門檻與規則，哪一項完全正確？",
-    keywords: [["60 days", "展開調查滿60日後"], ["4 months", "不逾4個月"], ["price undertaking", "價格具結"], ["lesser duty rule", "較低稅額原則"]],
-    options: [
-      "Provisional measures may be imposed immediately on Day 1 of an investigation for up to 2 years",
-      "Exporters can be legally forced into price undertakings before any preliminary determination",
-      "Provisional measures cannot be applied sooner than 60 days after initiation and generally last no longer than 4 months; price undertakings are voluntary after a preliminary affirmative determination; a lesser duty is encouraged if sufficient to remove injury",
-      "Definitive anti-dumping duties must always be set higher than the dumping margin to deter future dumping"
-    ],
-    answer: 2,
-    expPlain: "一次記住反傾銷三大措施關鍵數字：① 暫時性措施：展開調查滿「60 天」後才能課，原則不超過「4 個月」（出口商要求可至 6 個月；審查較低稅額可為 6/9 個月）；② 價格具結：初步肯定認定後「自願」約定漲價，若最後認定沒傾銷則自動失效；③ 終局稅：絕不能超過傾銷差額，若低於差額就能消除損害則鼓勵課較低稅！",
-    expTrap: "選項 B（價格具結必須是自願且在初步認定後）跟 D（反傾銷稅絕對『不能』超過傾銷差額）都是必考陷阱！",
-    expEn: "Provisional measures require at least 60 days from initiation and normally max out at 4 months (Art. 7); price undertakings are voluntary after a preliminary affirmative determination (Art. 8); and definitive duties cannot exceed the dumping margin, with a lesser duty encouraged (Art. 9.1)."
-  },
-
-  // ==================== MODULE 15 (p. 262–280) ====================
-  {
-    id: "q083",
-    module: 15,
-    pages: "p. 262, 264–267",
-    isHighlighted: false,
-    tags: ["SCM Art. 1.1", "Conferring a Benefit", "Recipient Perspective"],
-    question: "Under Article 1.1 of the SCM Agreement, how is the existence of 'conferring a benefit' determined when a government provides a loan or purchases goods from a company?",
-    plainQuestion: "這題在問：依補貼協定（SCM）第 1.1 條，怎麼判斷政府的貸款或採購到底有沒有「給予利益（conferring a benefit）」？",
-    keywords: [["conferring a benefit", "給予利益"], ["recipient's perspective", "受領人觀點"], ["market benchmark", "市場行情基準"]],
-    options: [
-      "By measuring whether the transaction incurred a net budgetary cost to the government",
-      "Only direct cash grants count as conferring a benefit; loans and equity infusions never count",
-      "Any financial interaction between a government and a private firm automatically confers a benefit",
-      "From the RECIPIENT'S perspective using the MARKET as a benchmark—i.e., whether the recipient receives terms more favorable than available in the market"
-    ],
-    answer: 3,
-    expPlain: "超經典考題！判斷有沒有給好處，「不是」看政府自己有沒有賠錢（cost to government），而是站在「受領人（企業）」的角度，跟「市場行情」比一比：如果市場借錢利率 5%，政府借你 1%，你就拿到了優於市場的利益！",
-    expTrap: "選項 A（以政府成本為標準）是簡報 p. 267 明確點出來「不是這樣判斷」的經典干擾選項！",
-    expEn: "Under SCM Article 1.1, whether a financial contribution confers a benefit is determined from the recipient's perspective against a market benchmark—not by the cost to the government."
-  },
-  {
-    id: "q084",
-    module: 15,
-    pages: "p. 268–270",
-    isHighlighted: false,
-    tags: ["Specificity", "SCM Art. 2", "De Facto Specificity"],
-    question: "Why does the SCM Agreement require 'specificity' (Art. 2), and which of the following is TRUE about specificity?",
-    plainQuestion: "這題在問：為什麼補貼協定要求具備「特定性（specificity）」？關於特定性的分類與認定，哪項說法正確？",
-    keywords: [["specificity", "特定性"], ["de jure and de facto", "法律上與事實上"], ["enterprise / industry / regional", "企業／產業／區域"]],
-    options: [
-      "WTO regulates ALL government spending including general public roads and schools",
-      "Only specific subsidies (enterprise, industry, regional, or prohibited subsidies) are regulated, and specificity covers BOTH de jure and de facto specificity",
-      "If a subsidy law appears neutral on paper, it can never be found specific in fact",
-      "Regional subsidies offered to a specific province are never considered specific"
-    ],
-    answer: 1,
-    expPlain: "WTO 不管政府修一般馬路、蓋公立學校這種人人受惠的支出；它只管「偏心給特定對象」的 4 種特定補貼（特定企業、特定產業、特定區域、以及自動推定特定性的禁止補貼）！就算法律字面寫誰都能申請，實際上只發給少數企業（de facto 事實上特定性）照樣受規範！",
-    expTrap: "選項 C 錯（SCM Art. 2.1 明確包含事實上特定性）；選項 D 錯（針對境內特定區域生產者就是『區域特定性』，Art. 2.2）。",
-    expEn: "SCM disciplines apply only to specific subsidies (enterprise, industry, regional, and prohibited subsidies) and encompass both de jure and de facto specificity."
-  },
-  {
-    id: "q085",
-    module: 15,
-    pages: "p. 263, 271–272",
-    isHighlighted: false,
-    tags: ["Prohibited Subsidies", "Actionable Subsidies", "SCM Art. 3 & 5"],
-    question: "Under Article 3 of the SCM Agreement, which TWO types of subsidies are strictly PROHIBITED ('red-light' subsidies)?",
-    plainQuestion: "這題在問：SCM 協定第 3 條紅燈區「絕對禁止」的是哪兩種補貼？",
-    keywords: [["prohibited subsidies", "禁止補貼"], ["export performance", "以出口表現為條件"], ["import substitution", "進口替代（使用國貨）"]],
-    options: [
-      "Research & development subsidies and environmental compliance subsidies",
-      "All loans provided by state-owned banks regardless of interest rate",
-      "Regional infrastructure subsidies and agricultural crop insurance",
-      "Export subsidies (contingent upon export performance) and import substitution subsidies (contingent upon the use of domestic over imported goods)"
-    ],
-    answer: 3,
-    expPlain: "紅燈區兩種直接出局：①「出口補貼」（你出口越多我發越多獎金／退稅）；②「進口替代補貼」（你買國產零件我就補助你）。這兩種扭曲貿易太嚴重，連損害都不用證明就直接禁止！",
-    expTrap: "其他一般具有特定性的國內補貼多屬於黃燈「可控訴補貼（actionable）」，必須另外證明造成負面影響（損害、利益減損或嚴重侵害）。",
-    expEn: "SCM Article 3 strictly prohibits (1) export subsidies (contingent in law or fact upon export performance) and (2) import substitution subsidies (contingent upon using domestic over imported goods)."
-  },
-  {
-    id: "q086",
-    module: 15,
-    pages: "p. 278–280",
-    isHighlighted: false,
-    tags: ["Dumping vs. Subsidies", "Multilateral vs. Unilateral"],
-    question: "What is a major difference in REMEDIES between dumping (Anti-Dumping Agreement) and subsidies (SCM Agreement)?",
-    plainQuestion: "這題在問：「傾銷」跟「補貼」在「救濟途徑」上最大的差別是什麼？",
-    keywords: [["multilateral remedy", "多邊救濟（WTO提告）"], ["unilateral remedy", "單邊救濟（課反傾銷／平衡稅）"], ["government conduct", "政府行為"]],
-    options: [
-      "Dumping is private conduct permitting ONLY unilateral remedies (anti-dumping measures), whereas subsidies are government conduct permitting BOTH multilateral remedies (SCM Arts. 4/7) AND unilateral countervailing measures",
-      "Dumping allows multilateral WTO remedies, whereas subsidies allow only unilateral duties",
-      "Neither dumping nor subsidies allows provisional measures or undertakings",
-      "Countervailing duties may be imposed without proving injury or causation"
-    ],
-    answer: 0,
-    expPlain: "抓準核心差別：傾銷是「廠商」搞的，WTO 不能直接叫廠商改，所以受害國只能自己課稅（「僅可單邊救濟」）；補貼是「政府」發的，所以受害國除了自己課平衡稅（單邊救濟），還能直接告上 WTO 逼對方政府撤銷補貼（「多邊救濟」）！",
-    expTrap: "選項 D 錯——走單邊課徵平衡稅（CVD）前，一樣必須證明「補貼＋損害＋因果關係」（Art. 11.2）。",
-    expEn: "Because dumping is private conduct, only unilateral remedies exist; because subsidies are government actions, affected Members may pursue both multilateral remedies (SCM Arts. 4/7) and unilateral countervailing measures."
-  },
-  {
-    id: "q087",
-    module: 15,
-    pages: "p. 274–277",
-    isHighlighted: false,
-    tags: ["Actionable Subsidies", "Adverse Effects", "Like Product"],
-    question: "Under Article 5 of the SCM Agreement, which three 'adverse effects' make an actionable subsidy challengeable by another WTO Member?",
-    plainQuestion: "這題在問：依 SCM 第 5 條，可控訴補貼造成哪三種「負面影響」時，他國可以提起控訴？",
-    keywords: [["adverse effects", "負面影響"], ["nullification or impairment", "利益之喪失或減損"], ["serious prejudice", "嚴重損害利益"]],
-    options: [
-      "Price inflation, currency depreciation, and labor shortages",
-      "Injury to another Member's domestic industry; nullification or impairment of GATT benefits; or serious prejudice (or threat thereof) to another Member's interests",
-      "Only total bankruptcy of domestic firms in the importing country",
-      "Violation of domestic environmental standards, consumer complaints, and tariff escalation"
-    ],
-    answer: 1,
-    expPlain: "可控訴補貼（黃燈）三種負面影響：① 害到他國國內產業（實質損害、之虞或阻礙產業建立）；② 讓別國基於 GATT 原本拿到的好處喪失或減損；③ 對他國利益造成嚴重危害（serious prejudice）或之虞。",
-    expTrap: "注意簡報 p. 274 提醒：在補貼損害認定中，「同類產品」的概念比一般情形更狹窄、門檻較高。",
-    expEn: "Under SCM Article 5, actionable subsidies cause adverse effects through (1) injury to domestic industry, (2) nullification or impairment of GATT benefits, or (3) serious prejudice (or threat thereof) to another Member's interests."
-  },
-
-  // ==================== MODULE 16 (p. 281–297) ====================
-  {
-    id: "q088",
-    module: 16,
-    pages: "p. 281, 285–286",
-    isHighlighted: false,
-    tags: ["Safeguards", "Unforeseen Developments", "Argentina—Footwear"],
-    question: "In Argentina—Footwear (EC), what crucial requirement from GATT Article XIX did the Appellate Body hold STILL applies alongside the WTO Agreement on Safeguards?",
-    plainQuestion: "這題在問：在阿根廷鞋類案中，雖然防衛協定沒寫，上訴機構還是堅持必須同時證明 GATT 第 19 條的哪一個要件？",
-    keywords: [["unforeseen developments", "不可預見之發展"], ["Argentina—Footwear (EC)", "阿根廷鞋類案"], ["cumulative application", "同時適用"]],
-    options: [
-      "Proof that the exporting government provided prohibited export subsidies",
-      "Proof that exporting firms engaged in predatory pricing below normal value",
-      "Proof that the import surge resulted from 'unforeseen developments' and the effect of GATT obligations",
-      "Prior approval by a two-thirds majority of the General Council"
-    ],
-    answer: 2,
-    expPlain: "因為 GATT 第 19 條跟防衛協定沒有衝突，所以要「同時適用」！雖然烏拉圭回合寫的防衛協定漏掉了這句，上訴機構仍要求啟動防衛措施必須證明進口暴增是源於關稅減讓當時無法預見的「不可預見之發展（unforeseen developments）」！",
-    expTrap: "選項 A（補貼）與 B（傾銷）都是針對『不公平貿易』，而防衛措施針對的是『公平貿易』！",
-    expEn: "In Argentina—Footwear (EC), the Appellate Body held that GATT Article XIX and the Safeguards Agreement apply cumulatively, so Members must still demonstrate 'unforeseen developments.'"
-  },
-  {
-    id: "q089",
-    module: 16,
-    pages: "p. 285, 287–288",
-    isHighlighted: false,
-    tags: ["Grey-Area Measures", "Duration 4/8 Years"],
-    question: "What is the maximum initial duration and total extended duration of a safeguard measure (Art. 7), and how does the Safeguards Agreement treat 'grey-area measures' (VERs, VRAs, OMAs)?",
-    plainQuestion: "這題在問：防衛措施最長可以實施幾年（含展延）？另外防衛協定對 VERs、VRAs、OMAs 等「灰色領域措施」怎麼規定？",
-    keywords: [["4 years / 8 years", "4年／總計不超過8年"], ["grey-area measures", "灰色領域措施"], ["prohibited", "禁止"]],
-    options: [
-      "Initial max 2 years (total 4 years); grey-area measures are permitted if notified",
-      "Indefinite duration as long as imports remain high; VERs are preferred over tariffs",
-      "Initial max 4 years (total max 8 years with extension if necessary and industry is adjusting); grey-area measures (VERs, VRAs, OMAs) are PROHIBITED",
-      "Initial max 10 years; OMAs are allowed for steel and textiles"
-    ],
-    answer: 2,
-    expPlain: "記住防衛措施只是暫時喘息的「安全瓣」：原則不超過「4 年」，若證明仍有必要且國內產業確實在進行調整，展延後總計絕不能超過「8 年」！至於躲避補償又挑國家打的灰色領域措施（VERs、VRAs、OMAs）一律禁止！",
-    expTrap: "別把防衛措施的 4/8 年跟 RTA 過渡協定的 10 年或 TRIPS 專利的 20 年搞混！",
-    expEn: "Safeguard measures may last up to 4 years initially and no more than 8 years total upon justified extension (Art. 7). Grey-area measures (VERs, VRAs, OMAs) are prohibited."
-  },
-  {
-    id: "q090",
-    module: 16,
-    pages: "p. 289–291",
-    isHighlighted: false,
-    tags: ["Safeguards MFN", "Exceptions", "Compensation"],
-    question: "Under Article 2.2 of the Safeguards Agreement, safeguard measures must generally be applied to imports irrespective of source (MFN basis). Which TWO exceptions allow selective application or exemption?",
-    plainQuestion: "這題在問：防衛措施原則上要「不分來源國（MFN）」一體適用，但防衛協定開了哪兩個例外？",
-    keywords: [["irrespective of source", "不論來源國（不歧視）"], ["quota modulation (Art. 5.2(b))", "配額比例異常暴增例外"], ["developing countries (Art. 9.1)", "開發中國家排除"]],
-    options: [
-      "Exempting all RTA partners and targeting only non-market economies",
-      "There are zero exceptions to MFN under the Safeguards Agreement",
-      "Targeting only countries with a bilateral trade surplus, AND exempting agricultural goods",
-      "Quota modulation where imports from certain Members surged disproportionately (Art. 5.2(b)), AND exempting products originating in developing countries (Art. 9.1)"
-    ],
-    answer: 3,
-    expPlain: "因為防衛措施打的是無辜的「公平貿易」，原則必須對所有國家一視同仁（不可挑特定國家打），還要談補償！唯二例外：① 採「配額」方式時，若有明白證據顯示某特定國進口暴增比例遠大於總進口（Art. 5.2(b)）；② 依 Art. 9.1 不應針對「開發中國家」產品適用。",
-    expTrap: "反傾銷和平衡稅是針對特定國家／廠商的，但防衛措施原則上是「不分來源國（MFN）」！",
-    expEn: "Safeguards generally apply on an MFN basis (Art. 2.2), with two exceptions: quota modulation for disproportionate surges from specific Members (Art. 5.2(b)) and exemption of developing country Members (Art. 9.1)."
-  },
-  {
-    id: "q091",
-    module: 16,
-    pages: "p. 292–297",
-    isHighlighted: false,
-    tags: ["Three Remedies Comparison", "Serious Injury"],
-    question: "Comparing Anti-Dumping, Subsidies/CVM, and Safeguards (Slide p. 297), which statement is CORRECT?",
-    plainQuestion: "這題在問：對照「反傾銷、補貼平衡稅、防衛措施」三大貿易救濟制度（簡報 p. 297 總表），哪一項敘述完全正確？",
-    keywords: [["fair vs. unfair trade", "公平貿易 vs 不公平貿易"], ["serious injury vs. material injury", "嚴重損害 vs 實質損害"], ["forms of measures", "採行措施"]],
-    options: [
-      "Safeguards target FAIR trade, require a stricter 'serious injury' threshold (with recent/sudden/sharp/significant import increase), allow tariff hikes or QRs, and require compensation to affected exporters",
-      "All three target unfair trade practices and require the exact same 'material injury' threshold",
-      "Safeguards can ONLY be imposed as tariffs and may never take the form of quantitative restrictions",
-      "Anti-dumping requires proving 'serious injury,' whereas safeguards require only 'material injury'"
-    ],
-    answer: 0,
-    expPlain: "這張 p. 297 比較表是期末考黃金考點！防衛措施與另外兩者三大不同：① 對象是『公平貿易』；② 門檻是更嚴格的『嚴重損害（serious injury）』；③ 形式不限關稅，也可以用「數量限制」，但因為人家沒作弊，所以要給受影響出口國「補償」！",
-    expTrap: "選項 D 把 `serious injury`（防衛）跟 `material injury`（反傾銷／補貼）講反了，千萬別中計！",
-    expEn: "Unlike anti-dumping and CVMs (unfair trade, material injury), safeguards address FAIR trade surges, demand a higher 'serious injury' standard, may use tariffs or QRs, and require compensation."
-  },
-  {
-    id: "q092",
-    module: 16,
-    pages: "p. 282–284",
-    isHighlighted: false,
-    tags: ["China Accession Protocol", "Transitional Safeguard"],
-    question: "Under China's WTO Accession Protocol, the Transitional Product-Specific Safeguard Mechanism allowed WTO Members to limit Chinese imports causing market disruption for how many years after accession?",
-    plainQuestion: "這題在問：中國 WTO 入會議定書裡特別訂的「過渡性特定產品防衛機制」，在入會後幾年終止適用？",
-    keywords: [["Transitional Product-Specific Safeguard", "過渡性特定產品防衛機制"], ["market disruption", "市場擾亂"], ["12 years", "12年（至2013）"]],
-    options: [
-      "5 years after accession",
-      "12 years after accession (until 2013)",
-      "8 years after accession",
-      "20 years after accession"
-    ],
-    answer: 1,
-    expPlain: "簡報 p. 282–284 特別節錄了這段條文：中國入會議定書允許其他會員在發生「市場擾亂」且 60 天諮商不成時，單獨針對中國產品撤回減讓或設限，並於入會滿「12 年（西元 2013 年）」後終止！",
-    expTrap: "注意這條是「60 天諮商期＋12 年落日條款」，別跟一般防衛措施的 4/8 年搞混。",
-    expEn: "Section 16 of China's WTO Accession Protocol provided a Transitional Product-Specific Safeguard Mechanism for market disruption (with 60-day consultations) terminating 12 years after accession."
-  },
-
-  // ==================== MODULE 17 (p. 298–312) ====================
-  {
-    id: "q093",
-    module: 17,
-    pages: "p. 299, 303",
-    isHighlighted: false,
-    tags: ["Characteristics of Services", "Domestic Regulation"],
-    question: "Why do barriers to trade in services primarily take the form of DOMESTIC REGULATIONS rather than border tariffs?",
-    plainQuestion: "這題在問：為什麼服務貿易的主要障礙來自「國內規範」，而不是像貨品那樣在海關收「邊境關稅」？",
-    keywords: [["non-storability", "不可儲存性"], ["intangible", "無形產品"], ["domestic regulations", "國內規範"]],
-    options: [
-      "Because GATS prohibits all governments from regulating service industries",
-      "Because services are intangible and non-storable (produced and consumed simultaneously inside national territories) rather than physical goods crossing customs borders",
-      "Because tariffs on services are already bound at 0% under GATT Article II",
-      "Because services can only be traded electronically"
-    ],
-    answer: 1,
-    expPlain: "剪頭髮、看醫生、做法律諮詢都是「無形的」而且具「不可儲存性（生產跟消費同時發生）」、多在國內境內進行，海關根本攔不到箱子來貼關稅，所以障礙自然來自國內的設立門檻、執照與法規！而且 GATS 並不反對各國為了正當目的管制服務業。",
-    expTrap: "選項 A 錯——簡報 p. 303 特別強調：GATS 的目標「不在於解除服務業之管制」！",
-    expEn: "Because services are intangible and non-storable (simultaneous production and consumption inside domestic markets), barriers arise mainly from domestic regulations rather than border tariffs; GATS does not aim to deregulate."
-  },
-  {
-    id: "q094",
-    module: 17,
-    pages: "p. 302",
-    isHighlighted: false,
-    tags: ["GATS Four Modes", "Modes of Supply"],
-    question: "A Taiwanese student travels to London to enroll in a university degree program, while a Japanese bank opens a physical branch office in Taipei. Which GATS Modes of Supply do these two examples represent respectively?",
-    plainQuestion: "這題在問：「台灣學生去倫敦唸大學」和「日本銀行來台北開實體分行」，分別屬於 GATS 的哪兩種服務提供型態？",
-    keywords: [["Mode 1: cross-border", "跨國提供"], ["Mode 2: consumption abroad", "海外消費"], ["Mode 3: commercial presence", "商業呈現"], ["Mode 4: natural persons", "自然人移動"]],
-    options: [
-      "Mode 1 (cross-border supply) and Mode 4 (presence of natural persons)",
-      "Mode 4 (presence of natural persons) and Mode 1 (cross-border supply)",
-      "Mode 3 (commercial presence) and Mode 2 (consumption abroad)",
-      "Mode 2 (consumption abroad) and Mode 3 (commercial presence)"
-    ],
-    answer: 3,
-    expPlain: "用「誰移動」一秒秒殺四模式：人都沒動、服務自己飛過去（線上課程）＝Mode 1；『消費者』出國去花錢（留學、觀光）＝Mode 2；外商『公司』來設分行／子公司＝Mode 3；外國『個人專家』飛來出差提供服務＝Mode 4！",
-    expTrap: "最常搞混的是 Mode 2（消費者出國）vs Mode 4（服務提供者出國）——學生去英國花錢上課是消費者，所以是 Mode 2！",
-    expEn: "A student studying abroad is Mode 2 (consumption abroad), and a foreign bank opening a local branch is Mode 3 (commercial presence)."
-  },
-  {
-    id: "q095",
-    module: 17,
-    pages: "p. 304–306",
-    isHighlighted: false,
-    tags: ["GATS Art. XVI:2", "Market Access Limitations"],
-    question: "Which of the following is NOT one of the six types of Market Access limitations prohibited (when committed) under GATS Article XVI:2?",
-    plainQuestion: "這題在問：下列哪一項「不屬於」GATS 第 16 條第 2 項列舉的六大市場進入障礙？",
-    keywords: [["GATS Art. XVI:2", "服務市場進入障礙"], ["maximum quantitative limits", "最高數量限制"], ["professional qualification", "專業執照／資格"]],
-    options: [
-      "Limiting the maximum number of foreign banks allowed to operate in the country",
-      "Requiring foreign service suppliers to form a joint venture with a local company",
-      "Requiring all engineers to pass a professional licensing exam or hold minimum quality qualifications",
-      "Capping foreign equity participation in telecom companies at 49%"
-    ],
-    answer: 2,
-    expPlain: "簡報 p. 306 超級考點！GATS Art. XVI:2 只管「4 種『最高』數量限制（家數、金額、據點、人數）＋ 法律組織／合資限制 ＋ 外資比例上限」。至於服務「品質」、語言要求、專業證照（如工程師執照）以及「最低」門檻，都『不是』Art. XVI:2 的市場進入障礙（歸 Art. VI 國內規章管）！",
-    expTrap: "看到「要求考工程師執照」或「最低資本額」感覺像障礙，但它們不是 Art. XVI:2 的六大市場進入障礙！",
-    expEn: "GATS Article XVI:2 covers four types of MAXIMUM quantitative limits, legal entity/joint-venture requirements, and foreign equity caps. Service quality, professional licensing/qualifications, and minimum requirements fall outside Art. XVI:2."
-  },
-  {
-    id: "q096",
-    module: 17,
-    pages: "p. 307–311",
-    isHighlighted: false,
-    tags: ["Specific Commitments", "None vs. Unbound"],
-    question: "In a WTO Member's GATS Schedule of Specific Commitments, what do the entries 'None' and 'Unbound' mean in the Market Access column?",
-    plainQuestion: "這題在問：在 GATS 特定承諾表的市場進入欄位裡，填寫 `None` 和 `Unbound` 各代表什麼意思？",
-    keywords: [["None", "無限制（完全承諾開放）"], ["Unbound", "無拘束（不作承諾）"], ["Schedule of Specific Commitments", "特定承諾表"]],
-    options: [
-      "'None' means FULL commitment (no Article XVI:2 limitations), while 'Unbound' means NO commitment (the Member retains freedom to impose restrictions)",
-      "'None' means NO market access is allowed (closed market), while 'Unbound' means full free-market openness",
-      "'None' applies only to horizontal commitments, while 'Unbound' applies only to Mode 2",
-      "Both 'None' and 'Unbound' legally prohibit the Member from adopting any domestic regulations"
-    ],
-    answer: 0,
-    expPlain: "小白最容易看反的字！欄位標題是「市場進入之『限制（Limitations）』」，所以填 **None**＝「**沒有**限制」＝完全開放承諾；填 **Unbound**＝「**不受**拘束」＝不承諾，保留隨時設限的自由！",
-    expTrap: "選項 B 正是照字面直覺猜錯的經典陷阱——記住欄位問的是「有什麼『限制』？」回答 None 就是沒限制！",
-    expEn: "Because the GATS Schedule column lists 'Limitations on Market Access,' entering 'None' indicates a full commitment (no restrictions), whereas 'Unbound' means no commitment is made."
-  },
-  {
-    id: "q097",
-    module: 17,
-    pages: "p. 308–309, 312",
-    isHighlighted: false,
-    tags: ["Horizontal Commitments", "Mode 2 vs. Mode 4"],
-    question: "In GATS negotiations and Schedules, what is the function of 'horizontal commitments,' and which Mode of Supply typically faces the MOST restrictions versus the FEWEST?",
-    plainQuestion: "這題在問：特定承諾表裡的「水平承諾」有何功能？實務上哪種服務型態限制「最多」，哪種限制「最少」？",
-    keywords: [["horizontal commitments", "水平承諾"], ["standstill binding", "維持現狀拘束"], ["Mode 2 vs. Mode 4", "海外消費 vs 自然人移動"]],
-    options: [
-      "Horizontal commitments apply across all listed sectors to avoid repetition; Mode 4 (natural persons) faces the MOST restrictions while Mode 2 (consumption abroad) faces the FEWEST",
-      "Horizontal commitments apply only to financial services; Mode 2 faces the most restrictions",
-      "Horizontal commitments replace MFN obligations; Mode 4 is completely unrestricted worldwide",
-      "Horizontal commitments bind only Mode 1 electronic commerce"
-    ],
-    answer: 0,
-    expPlain: "「水平承諾」就像統一寫在開頭的共同條款，適用表內所有部門、省得每個部門重複抄寫。談判現狀上，各國最不在意自己人出國花錢（Mode 2 海外消費幾乎無限制），但最怕外國勞工搶飯碗，所以 Mode 4（自然人移動）限制最多！",
-    expTrap: "記住：Mode 2 最鬆（難管也沒必要管），Mode 4 最嚴（怕衝擊國內勞動市場）。",
-    expEn: "Horizontal commitments apply to all scheduled sectors to avoid repetition. In practice, Mode 2 (consumption abroad) has the fewest restrictions, while Mode 4 (movement of natural persons) faces the most."
-  },
-
-  // ==================== MODULE 18 (p. 313–344) ====================
-  {
-    id: "q098",
-    module: 18,
-    pages: "p. 314, 317–319",
-    isHighlighted: false,
-    tags: ["TRIPS Precursors", "North-South Trade-Off"],
-    question: "Which two pre-existing international IP conventions served as major precursors to the TRIPS Agreement, and what did the 'South' (developing countries) gain in the North-South trade-off?",
-    plainQuestion: "這題在問：TRIPS 的兩大歷史前身公約是哪兩個？在南北談判交換中，開發中國家（南方）換到了什麼好處？",
-    keywords: [["Paris Convention (1883)", "巴黎公約（工業財產）"], ["Berne Convention (1886)", "伯恩公約（著作權）"], ["North-South trade-off", "南北交換"]],
-    options: [
-      "Havana Charter and Kyoto Convention; the South gained permanent exemption from all patent laws",
-      "Vienna Convention and Chicago Convention; the South gained free patent licenses forever",
-      "Paris Convention (1883, industrial property) and Berne Convention (1886, literary/artistic works); the South gained multilateral dispute settlement, minimum-only standards, and 5–11 year transitional periods",
-      "Bretton Woods Agreements; the South gained veto power over TRIPS Council decisions"
-    ],
-    answer: 2,
-    expPlain: "兩大前身：1883 巴黎公約（專利／商標等工業財產）＋ 1886 伯恩公約（文學藝術著作權）。南北交換：北方拿到全球統一「最低保護標準」；南方換到「不能單邊制裁（走多邊爭端解決）」、「不強迫超過最低標準」、以及「5～11 年過渡期」！",
-    expTrap: "TRIPS 是「最低標準（minimum standards）」協定——各國可以保護得更嚴，但沒義務比 TRIPS 更高。",
-    expEn: "TRIPS built upon the 1883 Paris Convention and 1886 Berne Convention. In the North-South bargain, developing nations gained multilateral dispute settlement, minimum-only obligations, and 5–11 year transitional periods."
-  },
-  {
-    id: "q099",
-    module: 18,
-    pages: "p. 321–324",
-    isHighlighted: false,
-    tags: ["TRIPS Art. 27", "Patentability", "Micro-organisms"],
-    question: "Under TRIPS Article 27.3(b), which of the following MUST be eligible for patent protection (i.e., CANNOT be excluded from patentability)?",
-    plainQuestion: "這題在問：依 TRIPS 第 27.3(b) 條，雖然有些生物項目可以排除專利，但下列哪一項「必須」給予專利保護（不可排除）？",
-    keywords: [["patentability (Art. 27.1)", "可專利性要件"], ["micro-organisms", "微生物"], ["non-biological and microbiological processes", "非生物與微生物方法"]],
-    options: [
-      "Diagnostic, therapeutic, and surgical methods for treating humans or animals",
-      "Higher plants and animals",
-      "Essentially biological processes for the production of plants or animals",
-      "Micro-organisms, as well as non-biological and microbiological processes"
-    ],
-    answer: 3,
-    expPlain: "Art. 27.3 是生技專利超級必考條文！可以排除不給專利的是：① 人類動物診斷／治療／手術『方法』；② 動植物；③ 實質生物方法。但「但書中的例外」——**微生物（micro-organisms）**以及**非生物與微生物方法**——絕對『不能』排除，必須給專利！",
-    expTrap: "條文寫 `other than micro-organisms`（微生物除外），意思是動植物可以不給專利，但「微生物一定要給」！",
-    expEn: "While TRIPS Article 27.3 permits excluding diagnostic/therapeutic/surgical methods, plants/animals, and essentially biological processes, Members MUST grant patents for micro-organisms and non-biological/microbiological processes."
-  },
-  {
-    id: "q100",
-    module: 18,
-    pages: "p. 326–327",
-    isHighlighted: false,
-    tags: ["TRIPS Art. 29 & 33", "Patent Duration", "Filing Date"],
-    question: "Under TRIPS Articles 29 and 33, how long is the minimum duration of patent protection, from what date is it counted, and is indicating the 'best mode' mandatory?",
-    plainQuestion: "這題在問：TRIPS 規定的專利最低保護期是幾年？從哪一天開始算？還有申請書揭露「最佳實施例（best mode）」是強制還是選擇性的？",
-    keywords: [["20 years", "20年"], ["filing date", "申請日"], ["granting date", "核准日"], ["best mode", "最佳實施例"]],
-    options: [
-      "15 years from the granting date; indicating the best mode is strictly mandatory",
-      "At least 20 years counted from the FILING date; Members MAY (optionally) require indicating the best mode",
-      "20 years counted from the date the invention was first conceived; best mode is prohibited",
-      "50 years from the filing date; disclosure is not required"
-    ],
-    answer: 1,
-    expPlain: "兩個數字跟字眼記死：① 保護期自「申請日（filing date）」起算不得少於「20 年」（不是核准日！）；② Art. 29.1 強制要求清楚完整揭露讓熟習該技術者能做出來（`shall`），但「最佳實施例（best mode）」條文用的是 `may`（各國可自行決定要不要要求）！",
-    expTrap: "選項 A 寫「從核准日（granting date）起算」是每年必出的經典陷阱！",
-    expEn: "Under TRIPS Article 33, patent protection must last at least 20 years counted from the FILING date. Under Article 29.1, clear/complete disclosure is mandatory, whereas requiring the 'best mode' is optional ('may')."
-  },
-  {
-    id: "q101",
-    module: 18,
-    pages: "p. 328–331",
-    isHighlighted: false,
-    tags: ["TRIPS Art. 28 & 30", "Bolar Exception", "Exhaustion"],
-    question: "What is the 'Bolar' (early-working) exception under TRIPS Article 30?",
-    plainQuestion: "這題在問：TRIPS 第 30 條底下最著名的「波拉例外（Bolar exception）」是什麼意思？",
-    keywords: [["Bolar exception", "波拉例外／早期實施例外"], ["generic drug", "學名藥"], ["regulatory approval", "上市審查許可"]],
-    options: [
-      "Prohibiting all parallel imports of patented pharmaceuticals",
-      "Allowing governments to revoke any pharmaceutical patent without judicial review",
-      "Extending a patent's term by an extra 10 years for agricultural chemicals",
-      "Allowing generic drug makers to initiate regulatory approval procedures BEFORE a patent expires so generic drugs can enter the market promptly upon expiration"
-    ],
-    answer: 3,
-    expPlain: "超實用的生活概念！新藥上市要跑好幾年食藥署審查，如果學名藥廠一定要等到 20 年專利到期那天才准開始實驗送審，原廠等於變相多獨占好幾年。「波拉例外」允許學名藥廠在專利到期『之前』先做測試與跑上市審查，但不能提前開賣或違法囤貨！",
-    expTrap: "波拉例外屬於 Art. 30 有限例外（不需付補償金），別跟 Art. 31 強制授權搞混。",
-    expEn: "The Bolar (regulatory/early-working) exception under TRIPS Article 30 allows generic manufacturers to conduct testing and seek regulatory approval before patent expiration without infringing the patent."
-  },
-  {
-    id: "q102",
-    module: 18,
-    pages: "p. 332–338",
-    isHighlighted: false,
-    tags: ["Compulsory Licensing", "TRIPS Art. 31", "Adequate Remuneration"],
-    question: "Under TRIPS Article 31 (Compulsory Licensing), in which situations may the requirement of PRIOR negotiation with the patent holder be WAIVED, and what standard of remuneration applies?",
-    plainQuestion: "這題在問：發放「強制授權（Art. 31）」時，什麼情況可以『跳過』事前向專利權人協商？另外給專利權人的補償標準用哪個英文詞？",
-    keywords: [["compulsory licensing", "強制授權"], ["waived", "免除事前協商"], ["adequate remuneration", "適當補償"]],
-    options: [
-      "Prior authorization may be waived in cases of national emergency/extreme urgency, public non-commercial use, or anti-competitive practices (with prompt notification); remuneration must be 'adequate'",
-      "Prior negotiation can NEVER be waived; remuneration must be 'full market value'",
-      "Prior authorization is waived only for semiconductor patents; remuneration must be 'zero'",
-      "Prior authorization is waived for any commercial export business; remuneration must be 'reasonable'"
-    ],
-    answer: 0,
-    expPlain: "Art. 31 強制授權考點超集中：原則要先找專利權人談，但遇「國家緊急危難／極度緊急」、「非營利公用」、「反競爭行為」三大狀況可『免事前協商』（但還是要盡快通知專利權人）！補償用字是歐盟折衷版的 **adequate（適當）**，不是美國喊的 full 也不是印度喊的 reasonable！",
-    expTrap: "注意強制授權還必須是「非專屬、不可單獨轉讓、主要供應國內市場（反競爭除外）」，且法院審查僅限於『法律效力』！",
-    expEn: "Under TRIPS Article 31, prior negotiation may be waived for national emergency/extreme urgency, public non-commercial use, or anti-competitive practices (though the right-holder must still be notified), and remuneration must be 'adequate.'"
-  },
-  {
-    id: "q103",
-    module: 18,
-    pages: "p. 339–340",
-    isHighlighted: false,
-    tags: ["TRIPS Art. 34", "Reversal of Burden of Proof", "Art. 32"],
-    question: "Under TRIPS Article 34, when may a judicial authority order the DEFENDANT to prove that it used a different manufacturing process (reversal of burden of proof)?",
-    plainQuestion: "這題在問：依 TRIPS 第 34 條，什麼樣的訴訟中法院可以把「舉證責任倒置」，要求『被告』自己證明沒侵權？",
-    keywords: [["reversal of burden of proof", "舉證責任倒置"], ["process patent", "方法專利"], ["new product", "新產品"]],
-    options: [
-      "In any copyright or trademark infringement lawsuit",
-      "In PROCESS patent litigation, if the product obtained by the patented process is 'new' OR there is a substantial likelihood it was made by the process and the patent owner cannot determine the actual process through reasonable efforts",
-      "In all product patent lawsuits whenever the plaintiff is a multinational firm",
-      "Only when the defendant refuses to pay a compulsory license fee"
-    ],
-    answer: 1,
-    expPlain: "為什麼只有「方法專利」要舉證責任倒置？因為產品擺在眼前看得出來，但人家在自家工廠關起門用什麼『製程方法』做的，專利權人根本看不到！所以若做出的東西是「新產品」，或「極可能用該方法製造且原告盡合理努力仍查不到」，就改由被告自證清白（同時保護被告營業秘密）。",
-    expTrap: "只適用於「方法專利（process patent）」，不是產品專利或著作權！",
-    expEn: "TRIPS Article 34 allows reversing the burden of proof onto the defendant in PROCESS patent infringement cases if the obtained product is new, or if there is a substantial likelihood the patented process was used and the owner could not determine it despite reasonable efforts."
-  },
-  {
-    id: "q104",
-    module: 18,
-    pages: "p. 341–343",
-    isHighlighted: false,
-    tags: ["Transitional Periods", "EMR", "Mailbox Art. 70.8–70.9"],
-    question: "Which statement correctly describes TRIPS transitional periods (Arts. 65–66) and Exclusive Marketing Rights (EMRs, Art. 70.9)?",
-    plainQuestion: "這題在問：關於 TRIPS 的「過渡期間」和藥品／農化品的「專屬行銷權（EMR）」，哪一個敘述是對的？",
-    keywords: [["transitional periods", "過渡期間"], ["Exclusive Marketing Rights (EMR)", "專屬行銷權"], ["mailbox provision (Art. 70.8)", "信箱條款"]],
-    options: [
-      "EMRs granted broader rights than a patent, including preventing production for export",
-      "Transitional periods also exempted developing countries from National Treatment and MFN obligations",
-      "Developing countries had a 5-year transition (10 years for new product-patent tech like pharma), LDCs had 11 years, NT & MFN were NOT delayed, and EMRs lasted up to 5 years (or until patent grant/rejection, whichever shorter)",
-      "Developing countries had to formally notify the WTO to claim transitional periods"
-    ],
-    answer: 2,
-    expPlain: "這題把最後三頁（p. 341–343）精華全收齊：① 開發中國家 5 年（原無藥品等產品專利者 10 年）、LDCs 11 年，自動適用不須通知，但「NT 與 MFN 沒過渡期」立刻生效；② 針對藥品與農化品的 EMR 配合 1995/1/1 後的「信箱收件」，最長 5 年或到專利准駁止（較短者），權利比專利小（不能禁出口生產）。",
-    expTrap: "選項 B（NT/MFN 不可延後）、A（EMR 權利比專利更有限）、D（過渡期自動適用不須通知）全都是簡報白紙黑字點出的陷阱！",
-    expEn: "Developing countries received 5 years (10 for unpatented tech areas) and LDCs 11 years automatically, excluding NT/MFN. EMRs for pharmaceuticals/agrochemicals lasted 5 years after marketing approval or until patent grant/rejection (whichever shorter) and were narrower than patents."
-  },
-
-  // ==================== MODULE 19 (p. 345–364) ====================
-  {
-    id: "q105",
-    module: 19,
-    pages: "p. 346–347",
-    isHighlighted: false,
-    tags: ["DSU History", "Section 301", "3 Innovations"],
-    question: "What were the THREE major institutional innovations introduced by the WTO Dispute Settlement Understanding (DSU) in response to unilateral trade sanctions such as US Section 301?",
-    plainQuestion: "這題在問：烏拉圭回合為了換取美國撤回 301 單邊制裁而訂出的 WTO 爭端解決瞭解書（DSU），有哪「三大創新發明」？",
-    keywords: [["semi-automatic adoption", "半自動採納"], ["strict timeframes", "嚴格時限"], ["appellate review", "上訴機制"]],
-    options: [
-      "Private citizen standing, retroactive monetary damages, and remand authority",
-      "Positive consensus voting, advisory legal opinions, and binding diplomatic mediation",
-      "Semi-automatic adoption (reverse consensus) of panels/reports/retaliation, strict timeframes at each stage, and the right to appellate review",
-      "Elimination of consultations, mandatory 5-member panels, and open public voting"
-    ],
-    answer: 2,
-    expPlain: "簡報 p. 347 原封不動的三大創新：① 半自動採納（小組成立、報告採認、授權報復採反面共識決）；② 各階段訂有嚴格時限；③ 提供向常設上訴機構上訴的機會！",
-    expTrap: "選項 A 裡三個全部都是 WTO『沒有』的東西（無私人當事人資格、無追溯賠償、無發回更審）！",
-    expEn: "The WTO DSU introduced three key innovations: (1) semi-automatic adoption via reverse consensus, (2) strict timeframes at every stage, and (3) appellate review by a standing Appellate Body."
-  },
-  {
-    id: "q106",
-    module: 19,
-    pages: "p. 350",
-    isHighlighted: false,
-    tags: ["Covered Agreements", "TPRM Excluded", "DSU Art. 1"],
-    question: "Which of the following WTO instruments is NOT a 'covered agreement' subject to the WTO dispute settlement system?",
-    plainQuestion: "這題在問：下列哪一個 WTO 機制「不包含」在爭端解決制度的「涵蓋協定（covered agreements）」範圍內？",
-    keywords: [["covered agreements", "涵蓋協定"], ["TPRM", "貿易政策審查機制"], ["DSU Art. 1.1", "爭端解決管轄"]],
-    options: [
-      "GATT 1994 and the multilateral agreements on trade in goods",
-      "The General Agreement on Trade in Services (GATS)",
-      "The TRIPS Agreement",
-      "The Trade Policy Review Mechanism (TPRM)"
-    ],
-    answer: 3,
-    expPlain: "簡報 p. 350 特別寫了『注意』兩個字！TPRM（貿易政策審查機制）只是定期體檢大家貿易政策、增加透明度的機制，『不是』可以拿來打官司的涵蓋協定！",
-    expTrap: "只要題目問哪個不在 DSU 管轄內，看到 **TPRM** 直接選下去就對了！",
-    expEn: "The Trade Policy Review Mechanism (TPRM, Annex 3) is NOT a covered agreement under the DSU and cannot be the basis of WTO dispute settlement claims."
-  },
-  {
-    id: "q107",
-    module: 19,
-    pages: "p. 351–352",
-    isHighlighted: false,
-    tags: ["Compulsory & Exclusive Jurisdiction", "Standing", "US—Section 301"],
-    question: "Which statement accurately describes the JURISDICTION and STANDING of the WTO dispute settlement system?",
-    plainQuestion: "這題在問：關於 WTO 爭端解決的「管轄權性質」與「誰有資格提告」，下列哪個敘述完全正確？",
-    keywords: [["compulsory jurisdiction", "強制管轄"], ["exclusive jurisdiction", "專屬管轄"], ["contentious jurisdiction", "爭議管轄"], ["government-to-government", "政府對政府"]],
-    options: [
-      "It is strictly government-to-government (only WTO Members have standing), with compulsory, exclusive (no unilateral determinations, US—Section 301), and contentious (no advisory opinions) jurisdiction",
-      "Multinational corporations and NGOs may directly initiate WTO panel proceedings against foreign governments",
-      "A responding Member must sign a separate consent agreement before a Panel can hear each dispute",
-      "Members may request non-binding legal advisory opinions from the Appellate Body even without an actual dispute"
-    ],
-    answer: 0,
-    expPlain: "四個關鍵詞一次吃透：① 強制管轄（加入 WTO 就等於同意受審，被告不能拒絕）；② 專屬管轄（不得單邊認定他國違法，US—Section 301）；③ 爭議管轄（只判真實爭端，不開法律諮詢服務）；④ 政府對政府（只有 WTO 會員國能告，個人／企業／NGO 都不行）。",
-    expTrap: "企業遇到貿易障礙只能去請求自己國家政府出面告，絕不能自己去 WTO 告外國政府（選項 B 錯）。",
-    expEn: "WTO dispute settlement is exclusively government-to-government (Members only) and features compulsory jurisdiction, exclusive jurisdiction (US—Section 301), and contentious jurisdiction (no advisory opinions)."
-  },
-  {
-    id: "q108",
-    module: 19,
-    pages: "p. 353–355",
-    isHighlighted: false,
-    tags: ["DSU Timeframes", "Remedies", "Prospective Compensation"],
-    question: "What is the standard timeframe for appellate review, and what is the nature of FINAL versus TEMPORARY remedies under the DSU?",
-    plainQuestion: "這題在問：WTO 上訴程序的標準時限是幾天？另外敗訴後的「最終救濟」和「暫時救濟（補償／報復）」各有什麼特性？",
-    keywords: [["90 days", "上訴程序90天"], ["withdrawal or amendment", "撤銷或修正違法措施"], ["prospective only", "僅向將來適用"]],
-    options: [
-      "Appellate review takes 2 years; final remedy is retroactive financial damages paid for past losses",
-      "Appellate review takes 90 days; final remedy is withdrawal/amendment of the WTO-inconsistent measure, while temporary compensation is voluntary and PROSPECTIVE only (no compensation for past harm)",
-      "Appellate review takes 30 days; retaliation is the preferred permanent remedy over withdrawal",
-      "Compensation is mandatory and automatically covers all past profits lost by private exporters"
-    ],
-    answer: 1,
-    expPlain: "時間很好記：小組程序原則 9 個月（實務約 1 年）、上訴程序「90 天」。救濟最愛考「不賠過去」：最終目標永遠是叫敗訴國「撤銷或修正」違法措施；若合理期間內沒改，才啟動暫時性的「自願補償」或「報復（停止減讓）」——而且通通「只向將來適用（prospective）」，過去虧的錢不能追討！",
-    expTrap: "別被一般民法打官司的習慣誤導——WTO 爭端解決「沒有」追溯賠償過去損失的制度！",
-    expEn: "Appellate review takes up to 90 days. The final remedy is withdrawal or amendment of the unlawful measure; temporary compensation and retaliation are prospective only and do not redress past harm."
-  },
-  {
-    id: "q109",
-    module: 19,
-    pages: "p. 357, 360",
-    isHighlighted: false,
-    tags: ["DSB", "Reverse Consensus"],
-    question: "For which THREE critical decisions does the Dispute Settlement Body (DSB) apply REVERSE CONSENSUS (meaning the decision passes automatically unless ALL Members oppose it)?",
-    plainQuestion: "這題在問：爭端解決機構（DSB）原則用一般共識決，但哪「三項關鍵決定」改用「反面共識決」？",
-    keywords: [["Dispute Settlement Body (DSB)", "爭端解決機構"], ["reverse consensus", "反面共識決"]],
-    options: [
-      "Appointing Appellate Body members, approving the WTO budget, and admitting new Members",
-      "Establishing a panel (at the second DSB meeting), adopting Panel/Appellate Body reports, and authorizing retaliation (suspension of concessions)",
-      "Granting waivers, adopting authoritative interpretations, and amending GATT",
-      "Initiating consultations, selecting panel chairs, and issuing TPRM reports"
-    ],
-    answer: 1,
-    expPlain: "背這「反面共識決三連擊」就穩拿分：① 成立小組（第一次會議用一般共識決常被被告擋掉，第二次會議就改用反面共識決半自動成立！）；② 採認小組與上訴機構報告；③ 授權勝訴國報復（撤回減讓）。",
-    expTrap: "注意「任命上訴機構（AB）成員」（選項 A）用的還是「一般共識決」（這也是近年美國能擋住 AB 任命的原因）！",
-    expEn: "The DSB applies reverse consensus to three key decisions: (1) panel establishment (at the second DSB meeting), (2) adoption of Panel and Appellate Body reports, and (3) authorization of retaliation."
-  },
-  {
-    id: "q110",
-    module: 19,
-    pages: "p. 359, 361–362",
-    isHighlighted: false,
-    tags: ["Panels vs. Appellate Body", "Composition & Nationality"],
-    question: "How do Dispute Settlement PANELS and the APPELLATE BODY differ in permanence, size, and nationality rules?",
-    plainQuestion: "這題在問：「爭端解決小組（Panel）」跟「上訴機構（Appellate Body）」在常設性、人數與國籍迴避規則上有什麼不同？",
-    keywords: [["ad hoc vs. standing", "臨時設立 vs 常設機構"], ["3 (or 5) panelists", "小組3人（可5人）"], ["7 AB members / division of 3", "上訴7人／輪流3人審理"]],
-    options: [
-      "Appellate Body members from disputing countries are strictly barred from sitting on the 3-member division",
-      "Both Panels and the Appellate Body are permanent bodies of 7 full-time judges living in Geneva",
-      "Panels hear appeals in divisions of 7, while the Appellate Body is created ad hoc for each dispute",
-      "Panels are ad hoc (3 panelists, or 5 if agreed; citizens of parties/third parties excluded), whereas the Appellate Body is standing (7 part-time members, 4-year term renewable once; hears cases in divisions of 3 REGARDLESS of nationality)"
-    ],
-    answer: 3,
-    expPlain: "超經典比較表！Panel＝「臨時設（結案解散）、3 人（同意可 5 人）、要迴避當事國及第三國國籍（20 天選不出由秘書長派）」；Appellate Body＝「常設機構、7 名兼職成員（4 年一任得連任一次）、輪流抽 3 人審理且『不考慮國籍』」！",
-    expTrap: "選項 A 最愛考：小組要避國籍，但上訴機構 3 人庭基於輪流原則「不考慮成員國籍」！另外上訴成員是「兼職」且不要求常駐日內瓦。",
-    expEn: "Panels are ad hoc (normally 3 panelists; excluding parties'/third parties' nationals). The Appellate Body is standing (7 part-time members, 4-year terms renewable once), sitting in 3-member divisions selected by rotation regardless of nationality."
-  },
-  {
-    id: "q111",
-    module: 19,
-    pages: "p. 363–364",
-    isHighlighted: false,
-    tags: ["Appellate Review Scope", "DSU Art. 17.13", "No Remand"],
-    question: "Which statement accurately describes who may appeal, the scope of appellate review, and the Appellate Body's powers under DSU Article 17.13?",
-    plainQuestion: "這題在問：誰可以提起上訴？上訴機構審查什麼範圍？如果小組漏審爭點，上訴機構能不能「發回小組更審」？",
-    keywords: [["parties only (not third parties)", "僅爭端當事國可上訴"], ["issues of law", "僅限法律爭議"], ["no remand authority", "無發回更審制度"]],
-    options: [
-      "Third parties may freely appeal; the AB reviews all factual evidence de novo and may remand cases back to Panels",
-      "The AB can only uphold or annul a Panel report and can never modify legal findings",
-      "Only parties to the dispute (NOT third parties) may appeal; review is limited to issues of law (except claims under DSU Art. 11 objective assessment); the AB may uphold, modify, or reverse, and has NO remand authority",
-      "Any WTO Member can appeal a Panel report even if it did not participate in the dispute"
-    ],
-    answer: 2,
-    expPlain: "把上訴機構四個死規則記起來：① 只有「爭端當事國」能上訴（第三國不行！）；② 只審「法律爭議」（例外：主張小組認定事實違反 DSU Art. 11 客觀評估）；③ 權限是支持、修正、駁回（Art. 17.13）；④ WTO「沒有發回更審（remand）」制度，所以上訴機構只能自己完成法律分析，或者乾脆留著未決！",
-    expTrap: "很多人用國內法院常識以為上級可以「發回更審」，這是 WTO DSU 最獨特也最愛考的制度缺口！",
-    expEn: "Only parties (not third parties) may appeal; review is limited to issues of law (plus DSU Art. 11 objective-assessment claims); under Art. 17.13 the AB may uphold, modify, or reverse, and has NO remand authority."
-  },
-
-  // Extra high-yield questions for Modules 11, 12, 13, 18 to hit 115 balanced MCQs!
-  {
-    id: "q112",
-    module: 11,
-    pages: "p. 187–188",
-    isHighlighted: false,
-    tags: ["Art. XX Chapeau", "Disguised Restriction"],
-    question: "Under GATT Article XX's chapeau, how do WTO adjudicators evaluate whether a measure constitutes a 'disguised restriction on international trade,' and what forms of discrimination are prohibited?",
-    plainQuestion: "這題在問：在 GATT 第 20 條本文下，要怎麼判斷是不是「偽裝的貿易限制」？還有本文禁止的歧視包含哪幾種國家之間？",
-    keywords: [["disguised restriction", "偽裝之限制"], ["design, architecture, structure", "設計、結構或架構"], ["same conditions prevail", "相同條件下"]],
-    options: [
-      "Adjudicators examine the measure's design, architecture, and structure to see if it genuinely pursues an Art. XX objective; prohibited discrimination covers both between exporting countries AND between importing and exporting countries (including treating different conditions identically)",
-      "Only secret, unpublished restrictions count as disguised restrictions; discrimination is prohibited only between exporting countries",
-      "Any measure that reduces imports by more than 10% is automatically a disguised restriction",
-      "Justifiable discrimination is also completely prohibited by the chapeau"
-    ],
-    answer: 0,
-    expPlain: "本文兩個精細考點：① 不只禁止「出口國之間」歧視，也禁止「進口國與出口國之間」歧視；而且把相同標準硬套在「不同條件」國家身上也算恣意歧視！（注意：本文並不禁止『正當』歧視。）② 偽裝限制一樣是客觀看該措施的「設計、結構與架構」。",
-    expTrap: "選項 D 錯在本文禁止的是『恣意或不正當（arbitrary or unjustifiable）』歧視，並不是禁止一切歧視。",
-    expEn: "Disguised restriction is assessed via the measure's design, architecture, and structure. The chapeau prohibits arbitrary or unjustifiable discrimination both among exporting countries and between importing and exporting countries."
+    expPlain: "兩個常考細節一次鎖定：① **CRTA（區域貿易協定委員會）** 負責審查 GATT Art. XXIV 與 GATS Art. V 的 RTA（而開發中國家間依「授權條款 Enabling Clause」簽的才歸 CTD 貿易與發展委員會！）；② GATS Art. V:1 註腳 1 明定「實質業別涵蓋（substantial sectoral coverage）」**不得事先排除任何一種服務提供模式（no a priori exclusion of any mode of supply）**！",
+    expTrap: "選項 A 把 CRTA 與 CTD 混淆，又故意說可以事先排除 Mode 4（自然人呈現）——錯，四種模式都不能事先排除！",
+    expEn: "The CRTA reviews GATT Art. XXIV and GATS Art. V RTAs (CTD handles Enabling Clause RTAs); GATS Art. V:1 requires substantial sectoral coverage without a priori exclusion of any mode of supply.",
+    tags: ["CRTA與CTD", "GATS Art.V"]
   },
   {
     id: "q113",
     module: 12,
     pages: "p. 210–213",
     isHighlighted: false,
-    tags: ["Substantially All the Trade", "ORRCs", "Art. XXIV:8"],
-    question: "Under GATT Article XXIV:8, what does the internal trade standard 'duties and other restrictive regulations of commerce (ORRCs) eliminated on substantially all the trade' mean?",
-    plainQuestion: "這題在問：RTA 對內貿易標準要求就「絕大部分貿易」消除關稅與其他限制商業規章（ORRCs），這句話在 WTO 實務上怎麼理解？",
-    keywords: [["substantially all the trade", "絕大部分貿易"], ["ORRCs", "其他限制性商業規章"], ["border-free, not regulation-free", "無邊境障礙而非無管制"]],
+    question: "In interpreting GATT Article XXIV:8's internal requirement that duties and ORRCs be eliminated on 'substantially all the trade', how did the Appellate Body in Turkey—Textiles characterize this standard?",
+    plainQuestion: "在《土耳其紡織品案》中，上訴機構如何闡釋 GATT 第 24.8 條「就實質上所有貿易（substantially all the trade）消除關稅與其他限制商業規章」的標準？",
+    keywords: [["substantially all the trade", "實質上所有貿易"], ["ORRCs", "其他限制商業規章"]],
     options: [
-      "Between 'some' and 'all' trade (assessed qualitatively by major sectors and quantitatively e.g. ~95%), aiming to be border-free rather than regulation-free, while allowing listed exceptions (Arts. XI, XII, XIII, XIV, XV, XX) where necessary",
-      "100% of all trade and all domestic laws must be abolished immediately",
-      "Eliminating tariffs on at least 50% of industrial products while excluding agriculture entirely",
-      "Eliminating only customs duties while keeping all import quotas intact"
+      "It requires abolishing 100% of all trade barriers and harmonizing all domestic regulations immediately.",
+      "It is satisfied once members eliminate tariffs on 50% of industrial goods even if agriculture is excluded.",
+      "It sits between 'some' and 'all' (quantitative & qualitative), allowing listed exceptions.",
+      "It covers only ad valorem customs duties while permitting members to retain all bilateral import quotas."
+    ],
+    answer: 2,
+    expPlain: "上訴機構在《土耳其紡織品案》指出：「substantially all the trade」**顯然不等於「全部（all）」但也顯然大於「部分（some）」**，須兼具**量化**（實務常參考約 90–95%）與**質化**（不可把整個重要部門如農業整塊排除）雙重檢驗，且條文括號內明文允許必要時保留 Art. XI、XII、XIII、XIV、XV、XX 等例外！",
+    expTrap: "選項 A 說必須 100% 消除（太極端）；選項 B 排除整個農業部門（違反質化要件）；選項 D 忽略了「and other restrictive regulations of commerce（ORRCs，含配額）」！",
+    expEn: "Turkey—Textiles clarified that 'substantially all the trade' is less than 100% ('all') but much more than 'some', requiring both quantitative and qualitative coverage (e.g., not excluding whole major sectors) while allowing listed exceptions.",
+    tags: ["實質上所有貿易", "Art.XXIV:8"]
+  },
+
+  // ==================== MODULE 13 (q073–q077) ====================
+  {
+    id: "q073",
+    module: 13,
+    pages: "p. 227–228",
+    isHighlighted: false,
+    question: "Under Annex 1 and Article 1 of the TBT Agreement, which statement accurately distinguishes a 'technical regulation' from a 'standard' and identifies TBT exclusions?",
+    plainQuestion: "依 TBT 協定附件 1 與第 1 條，「技術性法規」與「標準」的核心差別為何？哪些項目排除在 TBT 之外？",
+    keywords: [["technical regulation", "技術性法規（強制）"], ["standard", "標準（自願）"], ["government procurement", "政府採購規格"]],
+    options: [
+      "Technical regulations are voluntary and standards are mandatory; TBT covers SPS sanitary measures.",
+      "Both technical regulations and standards are legally mandatory; TBT excludes agricultural products.",
+      "Regulations are mandatory and standards voluntary; TBT excludes SPS and procurement specs.",
+      "Technical regulations are issued solely by international bodies, whereas standards are issued by governments."
+    ],
+    answer: 2,
+    expPlain: "TBT 協定定義鐵律：① **技術性法規（Technical regulation）＝強制遵守（mandatory）**；② **標準（Standard）＝自願遵守（voluntary / non-mandatory）**；③ TBT 同時涵蓋工業品與農產品，但依 Art. 1.4 & 1.5 明文排除 **政府採購規格** 與 **SPS 檢疫措施**！",
+    expTrap: "A 把強制／自願寫反又混入 SPS；B 誤以為 TBT 不含農產品（TBT Art. 1.3 明確說涵蓋工業與農業所有產品，只是排除 SPS 風險措施）！",
+    expEn: "Under TBT Annex 1 and Art. 1, technical regulations are mandatory while standards are voluntary; TBT applies to all industrial and agricultural goods but excludes SPS measures and government procurement specifications.",
+    tags: ["TBT法規vs標準", "TBT排除範圍"]
+  },
+  {
+    id: "q074",
+    module: 13,
+    pages: "p. 229–230",
+    isHighlighted: false,
+    question: "Under TBT Agreement Article 2.5, what legal effect arises when a Member prepares a technical regulation for a listed legitimate objective AND in accordance with relevant international standards?",
+    plainQuestion: "依 TBT 協定第 2.5 條，當會員為列舉之正當目標且「依據相關國際標準」制定技術性法規時，會產生何種法律效果？",
+    keywords: [["rebuttably presumed", "可推翻之推定"], ["TBT Article 2.5", "TBT第2.5條"]],
+    options: [
+      "It enjoys irrebuttable immunity from any challenge under TBT Articles 2.1 and 2.2.",
+      "It is rebuttably presumed not to create an unnecessary obstacle to international trade.",
+      "It automatically violates TBT Article 2.1 unless adopted by consensus in the TBT Committee.",
+      "It must additionally undergo a formal scientific risk assessment under SPS Article 5.1."
+    ],
+    answer: 1,
+    expPlain: "精準區分法律用語：依 TBT 第 2.5 條，為列舉正當目標且「依據國際標準（in accordance with relevant international standards）」訂定之技術性法規，享有 **「可推翻之推定（rebuttably presumed）」**，推定其不構成對國際貿易的不必要障礙（意即舉證責任轉由控訴國去推翻）！",
+    expTrap: "小心選項 A 的 **irrebuttable immunity（不可推翻之豁免）**——法律系最愛考 `rebuttable（可推翻）` vs `irrebuttable（不可推翻）` 的一字之差！",
+    expEn: "Under TBT Article 2.5, a technical regulation prepared for a listed legitimate objective in accordance with relevant international standards is 'rebuttably presumed' not to create an unnecessary obstacle to trade.",
+    tags: ["TBT Art.2.5", "可推翻推定"]
+  },
+  {
+    id: "q075",
+    module: 13,
+    pages: "p. 232–233",
+    isHighlighted: false,
+    question: "Which statement is TRUE regarding the territorial scope of the SPS Agreement and its legal relationship with GATT 1994?",
+    plainQuestion: "關於 SPS 協定的「地理適用範圍」以及與 GATT 1994 之關係，下列哪一項敘述正確？",
+    keywords: [["within the territory", "進口會員境內"], ["SPS Article 2.4", "推定符合GATT"]],
+    options: [
+      "SPS covers risks within the importing Member's territory, and compliant measures are presumed GATT-consistent.",
+      "SPS protects human, animal, and plant health worldwide, including extraterritorial high-seas wildlife conservation.",
+      "An SPS-compliant measure must still independently pass the full GATT Article XX(b) two-tier legal test.",
+      "If a measure violates GATT Article III:4, the SPS Agreement can no longer be invoked as a legal defense."
     ],
     answer: 0,
-    expPlain: "上訴機構說 `substantially all the trade` 介於「部分（some）」與「全部（all）」之間——既看「量」（如 95% 貿易量／稅號），也看「質」（不能把農業這種整個主要經濟部門整塊排除掉）！目標是「無邊境障礙，而不是無政府管制」，必要時仍可保留 Art. XI, XII, XIII, XIV, XV, XX 允許的限制。",
-    expTrap: "選項 B（要求 100% 且無管制）跟選項 C（才 50% 且排除整塊農業）都違背 Art. XXIV:8！",
-    expEn: "'Substantially all the trade' falls between 'some' and 'all' (evaluated qualitatively across major sectors and quantitatively, e.g. ~95%). Eliminating duties and ORRCs aims for border-free—not regulation-free—trade, with enumerated exceptions permitted where necessary."
+    expPlain: "SPS 兩大核心條文（Annex A(1) & Art. 2.4）：① SPS 只管保護「**進口會員自己領土境內（within the territory of the Member）**」的人類、動植物生命或健康（域外保育如公海海龜歸 GATT Art. XX(g)，不歸 SPS）；② 依 SPS Art. 2.4，凡符合 SPS 協定之措施，**推定符合 GATT 1994（特別是 Art. XX(b)）**，不須再重考一次 Art. XX(b)！",
+    expTrap: "選項 B 故意把域外海龜保育混進 SPS；選項 C 則是違反了 SPS Art. 2.4 的推定條款！",
+    expEn: "SPS Annex A(1) covers health risks strictly within the importing Member's territory, and Art. 2.4 presumes SPS-conforming measures to be consistent with GATT 1994 (including Art. XX(b)).",
+    tags: ["SPS境內限定", "SPS Art.2.4"]
+  },
+  {
+    id: "q076",
+    module: 13,
+    pages: "p. 234–235",
+    isHighlighted: false,
+    question: "Under Article 3.3 of the SPS Agreement (as clarified in EC—Hormones), may a Member adopt an SPS measure achieving a HIGHER level of protection than relevant international standards?",
+    plainQuestion: "依 SPS 協定第 3.3 條（如《歐盟荷爾蒙牛肉案》所闡釋），會員國是否可以採取比國際標準「更高保護水準」的檢疫措施？",
+    keywords: [["SPS Article 3.3", "高於國際標準"], ["EC—Hormones", "歐盟荷爾蒙牛肉案"], ["scientific justification", "科學正當理由"]],
+    options: [
+      "No, harmonization under Article 3 legally obliges all Members to mirror Codex, WOAH, and IPPC standards.",
+      "Yes, provided there is scientific justification based on a proper risk assessment under Article 5.",
+      "Yes, without presenting any risk assessment so long as the measure is applied non-discriminatorily.",
+      "Yes, but only after obtaining a three-fourths waiver from the SPS Committee."
+    ],
+    answer: 1,
+    expPlain: "《歐盟荷爾蒙牛肉案》確立：會員擁有自主權設定「高於國際標準」的保護水準（Art. 3.3 並非例外，而是自主權利），但條件是必須提出「**科學正當理由（scientific justification）**」，也就是依照 Art. 5 進行適當的**科學風險評估（risk assessment）**！",
+    expTrap: "歐盟在荷爾蒙案之所以敗訴，不是因為它不能訂比 Codex 嚴格的標準，而是因為它「沒做出能佐證該禁令的科學風險評估」（反證 C 錯）！",
+    expEn: "Under SPS Art. 3.3 (EC—Hormones), Members have an autonomous right to set a higher level of protection than international standards if backed by scientific justification / a proper Art. 5 risk assessment.",
+    tags: ["SPS Art.3.3", "歐盟荷爾蒙案"]
+  },
+  {
+    id: "q077",
+    module: 13,
+    pages: "p. 236–238, 300",
+    isHighlighted: false,
+    question: "Which statement regarding risk assessment and provisional measures under Article 5 of the SPS Agreement is FALSE?",
+    plainQuestion: "關於 SPS 協定第 5 條的「風險評估」與「暫時性預防措施（Art. 5.7）」，下列哪一項敘述是「錯誤」的？",
+    keywords: [["risk assessment", "風險評估"], ["risk management", "風險管理"], ["Article 5.7", "暫時性措施"]],
+    options: [
+      "Risk assessment is a scientific process evaluating specific risks, whereas risk management is a policy choice.",
+      "A Member may rely on risk assessments conducted by other Members or relevant international organizations.",
+      "Under Article 5.7, provisional SPS measures may be adopted when relevant scientific evidence is insufficient.",
+      "Theoretical scientific uncertainty alone satisfies the Article 5.1 risk-assessment requirement for permanent bans."
+    ],
+    answer: 3,
+    expPlain: "《歐盟荷爾蒙牛肉案》明確裁定：風險評估必須針對「具體可確認的實際風險（ascertainable risk）」，單純「**理論上的科學不確定性（theoretical uncertainty）**」（因為科學永遠不可能 100% 證明絕對零風險）**不足以**撐起 Art. 5.1 的永久禁令（D 錯）！",
+    expTrap: "注意 A、B、C 全都是完全正確的 SPS 條文與判例見解（特別是 B：小國不必每件事都自己蓋實驗室，可以援引他國或國際組織的風險評估報告）！",
+    expEn: "In EC—Hormones, mere 'theoretical uncertainty' does not satisfy SPS Art. 5.1; risk assessment must evaluate an ascertainable risk (though Members may rely on others' assessments or use Art. 5.7 provisionally).",
+    tags: ["風險評估vs管理", "SPS Art.5"]
+  },
+
+  // ==================== MODULE 14 (q078–q082) ====================
+  {
+    id: "q078",
+    module: 14,
+    pages: "p. 240–243",
+    isHighlighted: false,
+    question: "How does WTO law (GATT Article VI and the Anti-Dumping Agreement) legally characterize the practice of 'dumping'?",
+    plainQuestion: "WTO 法（GATT 第 6 條與《反傾銷協定》）在法律上如何定性「傾銷（dumping）」行為？",
+    keywords: [["dumping", "傾銷"], ["material injury", "實質損害"], ["private enterprise conduct", "私人企業行為"]],
+    options: [
+      "Dumping is strictly prohibited per se as a breach of treaty obligations by the exporting government.",
+      "Dumping is private firm pricing conduct, condemnable only when it causes or threatens material injury.",
+      "Importing Members may initiate WTO DSU proceedings directly against the foreign private firm.",
+      "Dumping is prohibited only for manufactured industrial goods and excluded from agricultural trade."
+    ],
+    answer: 1,
+    expPlain: "超核心觀念：傾銷是**私人企業的跨國差別定價行為**，並不是國家行為，因此 WTO 法**並不一律禁止傾銷本身（not prohibited per se）**！只有當傾銷「造成或威脅造成進口國國內產業實質損害（material injury）」時才應受譴責，並授權進口國採取單邊反傾銷稅！",
+    expTrap: "選項 A 是初學者最常犯的錯——跟「政府發的禁止性補貼」不同，傾銷本身並不違反 WTO 義務！",
+    expEn: "Under GATT Art. VI, dumping is private commercial pricing and is not prohibited per se; it is condemnable only if it causes or threatens material injury (or materially retards establishment of a domestic industry).",
+    tags: ["傾銷法律定位", "GATT Art.VI"]
+  },
+  {
+    id: "q079",
+    module: 14,
+    pages: "p. 245–249",
+    isHighlighted: false,
+    question: "Under Article 2 of the Anti-Dumping Agreement, how is 'normal value' primarily established, and at what level of trade must normal value and export price be compared?",
+    plainQuestion: "依《反傾銷協定》第 2 條，「正常價格（normal value）」第一順位如何決定？比較正常價格與出口價格時應拉齊到哪一個交易層次？",
+    keywords: [["normal value", "正常價格"], ["ex-factory level", "出廠價層次"], ["ordinary course of trade", "正常貿易過程"]],
+    options: [
+      "Retail selling price in the importing country's domestic market, compared at the retail shelf level.",
+      "Lowest price charged to affiliated foreign distributors, compared strictly at the border CIF level.",
+      "Domestic price in the exporting country in ordinary trade, compared at the ex-factory level.",
+      "World average market price published annually by the WTO Secretariat, compared at the port level."
+    ],
+    answer: 2,
+    expPlain: "記住反傾銷 Art. 2 兩大關鍵詞：① 正常價格第一順位＝**出口國國內市場**於正常貿易過程中供國內消費之同類產品可比較價格；② 公平比較（Art. 2.4）必須拉齊到同一交易層次，原則上為「**出廠價層次（ex-factory level）**」（扣除運費、保險、關稅等差異）！",
+    expTrap: "選項 A（進口國零售價）和選項 B（賣給關係企業之價格——不屬正常貿易過程！）全都是反傾銷實務的典型錯誤陷阱！",
+    expEn: "ADA Art. 2.1 defines normal value primarily as the comparable domestic price in the exporting country in the ordinary course of trade; Art. 2.4 requires fair comparison normally at the ex-factory level.",
+    tags: ["正常價格", "出廠價公平比較"]
+  },
+  {
+    id: "q080",
+    module: 14,
+    pages: "p. 250",
+    isHighlighted: false,
+    question: "Under Article 2.4.2 of the Anti-Dumping Agreement, when may an investigating authority use the asymmetrical method comparing weighted-average normal value to INDIVIDUAL export transactions (W-to-T)?",
+    plainQuestion: "依《反傾銷協定》第 2.4.2 條，調查機關在什麼情況下才獲准採用不對稱比較法「加權平均正常價格 vs 逐筆出口交易價格（W-to-T）」？",
+    keywords: [["Article 2.4.2", "傾銷差額比較方法"], ["targeted dumping", "針對性傾銷"], ["W-to-T", "加權平均對逐筆"]],
+    options: [
+      "When export prices differ markedly by buyer, region, or period and normal methods fail.",
+      "Freely at the investigating authority's discretion as an alternative to W-to-W in any dumping inquiry.",
+      "Only when the exporting Member has been classified as a non-market economy in its accession protocol.",
+      "Never, because Article 2.4.2 strictly prohibits all asymmetrical dumping margin comparison methods."
+    ],
+    answer: 0,
+    expPlain: "ADA 第 2.4.2 條常規是對稱比較（W-to-W 或 T-to-T）；唯有出現「**針對性傾銷（targeted dumping）**」——即出口價格在不同買主、不同地區或不同時期呈現顯著差異型態，且主管機關說明為何 W-to-W 與 T-to-T 無法妥善反映該差異時，才允許例外動用不對稱的 **W-to-T**！",
+    expTrap: "選項 B（可自由選用）和 D（絕對禁止）都錯在太極端；它是有嚴格要件的第三種「例外」方法！",
+    expEn: "ADA Art. 2.4.2 permits the asymmetrical W-to-T method only in targeted dumping — where a pattern of export prices differs significantly among purchasers, regions, or time periods and symmetrical methods cannot account for it.",
+    tags: ["W-to-T例外", "針對性傾銷"]
+  },
+  {
+    id: "q081",
+    module: 14,
+    pages: "p. 251–254",
+    isHighlighted: false,
+    question: "What does the 'non-attribution' requirement under Article 3.5 of the Anti-Dumping Agreement oblige investigating authorities to do?",
+    plainQuestion: "《反傾銷協定》第 3.5 條因果關係審查中的「不歸責要件（non-attribution）」要求主管機關做到什麼？",
+    keywords: [["non-attribution", "不歸責要件"], ["Article 3.5", "因果關係"], ["other known factors", "其他已知致損因素"]],
+    options: [
+      "Prove that dumped imports are the sole and exclusive cause of every loss suffered by domestic producers.",
+      "Examine other known injurious factors and avoid attributing their harm to dumped imports.",
+      "Attribute all simultaneous domestic industry losses automatically to dumped imports once dumping exceeds 2%.",
+      "Exclude non-dumped imports from the same exporting country when calculating total domestic consumption."
+    ],
+    answer: 1,
+    expPlain: "不歸責原則（ADA Art. 3.5）是一刀兩面：① 傾銷**不必是唯一原因**（A 錯），② 但主管機關必須把傾銷以外的其他已知致損因素（如消費需求衰退、技術落後、原料漲價）區隔開來，**不可把別的因素造成的損害算在傾銷頭上**（B 對、C 錯）！",
+    expTrap: "選項 A（「唯一原因 sole cause」）是最具迷惑性的干擾項——不論反傾銷、平衡稅還是防衛措施，都「不要求」進口是損害的唯一原因！",
+    expEn: "Under ADA Art. 3.5, dumped imports need not be the sole cause of injury, but authorities must examine other known injurious factors and avoid attributing their injury to dumped imports.",
+    tags: ["不歸責原則", "ADA Art.3.5"]
+  },
+  {
+    id: "q082",
+    module: 14,
+    pages: "p. 255–261",
+    isHighlighted: false,
+    question: "Which statement regarding Anti-Dumping remedies (provisional measures, price undertakings, and definitive duties) under ADA Articles 7–9 is FALSE?",
+    plainQuestion: "關於《反傾銷協定》第 7～9 條的臨時措施、價格具結與確定反傾銷稅，下列哪一項敘述是「錯誤」的？",
+    keywords: [["60 days", "立案後60天"], ["price undertaking", "價格具結"], ["lesser duty rule", "從輕課稅原則"]],
+    options: [
+      "Provisional measures shall not be applied sooner than 60 days from the date of initiation of the investigation.",
+      "Price undertakings are voluntary commitments that may be accepted only after a preliminary affirmative determination.",
+      "The ADA encourages a 'lesser duty' if a duty below the dumping margin is adequate to remove domestic injury.",
+      "Definitive anti-dumping duties may exceed the dumping margin by up to 20% to deter repeat dumping."
+    ],
+    answer: 3,
+    expPlain: "反傾銷稅是救濟措施，不是懲罰性罰款！依 ADA 第 9.3 條，確定反傾銷稅**絕對不得超過傾銷差額（must not exceed the margin of dumping）**（甚至還鼓勵「從輕課稅原則 lesser duty rule」，只要能消除損害就課低一點）！所以 D 說可超過 20% 當作嚇阻懲罰完全錯誤！",
+    expTrap: "A（立案滿 60 天才可課臨時稅，原則最長 4 個月）、B（初判肯定後才能接受自願價格具結）、C（鼓勵從輕課稅）三個全都是必考正確規則！",
+    expEn: "Under ADA Art. 9.3, anti-dumping duties may NEVER exceed the margin of dumping (they are remedial, not punitive); Arts. 7–9 require 60 days before provisional duties, voluntary undertakings after preliminary determination, and encourage a lesser duty.",
+    tags: ["反傾銷措施期限", "從輕課稅原則"]
+  },
+
+  // ==================== MODULE 15 (q083–q087) ====================
+  {
+    id: "q083",
+    module: 15,
+    pages: "p. 262, 264–267",
+    isHighlighted: false,
+    question: "In Canada—Aircraft, how did the Appellate Body hold that 'a benefit is thereby conferred' under Article 1.1(b) of the SCM Agreement must be assessed?",
+    plainQuestion: "在《加拿大民航機案（Canada—Aircraft）》中，上訴機構如何判斷 SCM 協定第 1.1(b) 條是否「授予利益（conferring a benefit）」？",
+    keywords: [["Canada—Aircraft", "加拿大民航機案"], ["market benchmark", "市場基準"], ["cost to government", "政府財政成本"]],
+    options: [
+      "By measuring whether the financial contribution resulted in a net budgetary cost to the granting government.",
+      "By restricting 'benefit' strictly to direct cash grants and excluding government loans or equity infusions.",
+      "From the recipient's view against the marketplace—whether terms beat market terms.",
+      "By presuming any financial transaction between a public body and a private firm automatically confers a benefit."
+    ],
+    answer: 2,
+    expPlain: "《加拿大民航機案》經典判例：判斷有沒有「利益（benefit）」，**不是看政府花了多少錢（cost to government，A 錯）**，而是站在「**受領企業（recipient）**」的角度，拿「**商業市場基準（market benchmark）**」來比——如果政府給的貸款利率、採購價或注資條件比市場上拿得到的更優惠，就是有授予利益！",
+    expTrap: "選項 A（「政府財政成本說」）正是當年加拿大政府主張、被上訴機構徹底駁回的經典考點！",
+    expEn: "In Canada—Aircraft, the Appellate Body rejected 'cost to government', holding that 'benefit' is evaluated from the recipient's perspective against a commercial market benchmark.",
+    tags: ["加拿大民航機案", "授予利益基準"]
+  },
+  {
+    id: "q084",
+    module: 15,
+    pages: "p. 268–270",
+    isHighlighted: false,
+    question: "Which statement regarding the 'specificity' requirement under Article 2 of the SCM Agreement is FALSE?",
+    plainQuestion: "關於 SCM 協定第 2 條補貼「特定性（specificity）」要件，下列哪一項敘述是「錯誤」的？",
+    keywords: [["specificity", "特定性"], ["de jure and de facto", "法律上與事實上"], ["prohibited subsidies", "禁止性補貼"]],
+    options: [
+      "Only specific subsidies are subject to SCM multilateral remedies or countervailing duties.",
+      "Specificity encompasses enterprise, industry, and regional specificity, as well as de facto specificity.",
+      "Prohibited subsidies under Article 3 are automatically deemed specific under Article 2.3.",
+      "If a subsidy statute sets neutral eligibility criteria on paper, it can never be found specific in fact."
+    ],
+    answer: 3,
+    expPlain: "SCM 第 2.1(c) 條明文規定：即使法規紙面上看起來中立客觀、似乎人人可申請，但若實際上只有極少數企業使用或某特定產業拿走不成比例的補助金額，依然會構成 **「事實上特定性（de facto specificity）」**！所以 D 錯！",
+    expTrap: "注意 C 是正確條文！依 SCM 第 2.3 條，紅燈「禁止性補貼（出口補貼與進口替代補貼）」法律上直接**視為具特定性（deemed to be specific）**，不須再另外舉證！",
+    expEn: "Under SCM Art. 2.1(c), facially neutral subsidy laws can still be de facto specific if predominantly used by limited enterprises; Art. 2.3 deems all Art. 3 prohibited subsidies specific.",
+    tags: ["補貼特定性", "de facto特定性"]
+  },
+  {
+    id: "q085",
+    module: 15,
+    pages: "p. 263, 271–272",
+    isHighlighted: false,
+    question: "Under Article 3 of the SCM Agreement, which TWO categories of subsidies are strictly PROHIBITED ('red-light' subsidies)?",
+    plainQuestion: "依 SCM 協定第 3 條，哪兩類補貼屬於紅燈區「絕對禁止的補貼（prohibited subsidies）」？",
+    keywords: [["export subsidies", "出口補貼"], ["import substitution subsidies", "進口替代補貼"], ["Article 3", "紅燈禁止性補貼"]],
+    options: [
+      "Research and development (R&D) subsidies and environmental compliance adjustment subsidies.",
+      "Regional development subsidies for disadvantaged provinces and national agricultural crop insurance.",
+      "All state-owned bank loans regardless of interest rate and general corporate tax depreciation allowances.",
+      "Export subsidies (contingent on export performance) and import substitution (local content) subsidies."
+    ],
+    answer: 3,
+    expPlain: "必背 SCM 第 3 條紅燈雙禁令：① **出口補貼（Art. 3.1(a)，以出口實績為條件）**；② **進口替代／當地成分補貼（Art. 3.1(b)，以優先使用國產貨替代進口貨為條件）**！兩者皆因直接嚴重扭曲貿易而絕對禁止。",
+    expTrap: "選項 A（研發、環保）與 B（落後地區發展）其實是當年 SCM 第 8 條的「綠燈不可訴補貼（已於 1999 年底屆滿失效，現在歸類為一般黃燈可訴補貼）」！",
+    expEn: "SCM Article 3 strictly prohibits two red-light categories: (a) export subsidies contingent on export performance, and (b) import substitution subsidies contingent on using domestic over imported goods.",
+    tags: ["紅燈禁止性補貼", "SCM Art.3"]
+  },
+  {
+    id: "q086",
+    module: 15,
+    pages: "p. 278–280",
+    isHighlighted: false,
+    question: "What is a key structural difference in available REMEDIES between dumping (Anti-Dumping Agreement) and subsidies (SCM Agreement)?",
+    plainQuestion: "在救濟途徑（remedies）上，反傾銷協定與補貼暨平衡措施協定（SCM）最大的結構差異為何？",
+    keywords: [["unilateral remedy", "單邊救濟"], ["multilateral remedy", "多邊爭端解決救濟"], ["two tracks", "雙軌救濟"]],
+    options: [
+      "Dumping permits only unilateral AD duties; subsidies permit both WTO action and unilateral CVDs.",
+      "Dumping allows multilateral WTO dispute remedies against exporting states, whereas subsidies allow only unilateral duties.",
+      "Both dumping and subsidies strictly prohibit unilateral border duties until a WTO Panel confirms injury.",
+      "Countervailing duties under the SCM Agreement may be imposed unilaterally without proving injury or causation."
+    ],
+    answer: 0,
+    expPlain: "超級重要對比：\n• **傾銷（私人行為）**：只能由進口國走**單邊救濟**（調查後課反傾銷稅），不能去 WTO 告出口國政府叫它停止民間企業傾銷！\n• **補貼（政府行為）**：擁有 **雙軌救濟（Two tracks）**——① **多邊途徑**（直接去 WTO 告補貼國，依 Art. 4/7 要求撤銷補貼），或 ② **單邊途徑**（進口國調查損害後課平衡稅 CVD）！",
+    expTrap: "注意兩軌雖然都可以選，但針對「同一項補貼造成的國內損害」，最後只能擇一執行救濟，不可雙重懲罰（SCM Footnote 35）！",
+    expEn: "Because dumping is private conduct, only unilateral anti-dumping measures exist; because subsidies are governmental, the SCM Agreement provides both Track 1 multilateral WTO remedies (Arts. 4/7) and Track 2 unilateral countervailing duties.",
+    tags: ["雙軌救濟", "AD vs SCM"]
+  },
+  {
+    id: "q087",
+    module: 15,
+    pages: "p. 274–277",
+    isHighlighted: false,
+    question: "Under Article 5 of the SCM Agreement, which three 'adverse effects' render a specific actionable ('yellow-light') subsidy challengeable before the WTO?",
+    plainQuestion: "依 SCM 協定第 5 條，特定性「可訴補貼（黃燈）」造成哪三種「不利影響（adverse effects）」時，他國可向 WTO 提起控訴？",
+    keywords: [["adverse effects", "不利影響"], ["nullification or impairment", "利益剝奪或減損"], ["serious prejudice", "嚴重損害"]],
+    options: [
+      "Injury to a domestic industry, nullification/impairment of GATT benefits, or serious prejudice.",
+      "Domestic consumer price inflation, exchange-rate depreciation, and structural domestic labor shortages.",
+      "Complete insolvency of competing firms, export-volume drops over 25%, and formal consumer complaints.",
+      "Tariff escalation in third-country markets, breach of domestic labor laws, and falling tax revenue."
+    ],
+    answer: 0,
+    expPlain: "背熟 SCM 第 5 條三大不利影響：(a) 損害另一會員之國內產業（injury）；(b) 剝奪或減損另一會員於 GATT 1994 下之利益（nullification or impairment，特別是關稅減讓利益）；(c) 對另一會員利益造成「**嚴重損害（serious prejudice，含之虞）**」（例如排擠他在第三國市場的出口）！",
+    expTrap: "記得「嚴重損害（serious prejudice）」是 SCM 多邊控訴獨有的武器，就算補貼貨沒進到你國內、只是在第三國市場搶走你的訂單，也能告！",
+    expEn: "SCM Article 5 defines three adverse effects for actionable subsidies: (a) injury to another Member's domestic industry, (b) nullification or impairment of GATT benefits, and (c) serious prejudice (or threat thereof).",
+    tags: ["可訴補貼", "SCM Art.5"]
+  },
+
+  // ==================== MODULE 16 (q088–q092) ====================
+  {
+    id: "q088",
+    module: 16,
+    pages: "p. 281, 285–286",
+    isHighlighted: false,
+    question: "In Argentina—Footwear (EC), which prerequisite from GATT Article XIX did the Appellate Body hold MUST STILL be demonstrated even though it is omitted from the WTO Agreement on Safeguards?",
+    plainQuestion: "在《阿根廷鞋類案》中，儘管 WTO《防衛協定》條文沒寫，上訴機構仍堅持必須同時證明 GATT 第 19 條的哪一項要件？",
+    keywords: [["Argentina—Footwear", "阿根廷鞋類案"], ["unforeseen developments", "無法預見之發展"], ["GATT Article XIX", "GATT第19條"]],
+    options: [
+      "Proof that the exporting government granted prohibited export subsidies under SCM Article 3.",
+      "Proof that foreign exporting producers engaged in predatory pricing below normal domestic value.",
+      "Proof that the import surge resulted from 'unforeseen developments' and GATT obligations.",
+      "Prior two-thirds authorization from the Council for Trade in Goods before initiating an investigation."
+    ],
+    answer: 2,
+    expPlain: "超必考判例《阿根廷鞋類案》：GATT Art. XIX 與《防衛協定》必須「**累積併用（cumulative application）**」！雖然《防衛協定》沒寫，但進口國在採取防衛措施前，依然必須證明進口暴增是由「**無法預見之發展（unforeseen developments）**」以及履行 GATT 義務之效果所引起！",
+    expTrap: "A（補貼）與 B（低價傾銷）全是不公平貿易救濟的要件；防衛措施針對的是「公平貿易」，不問出口國有無不公平行為！",
+    expEn: "In Argentina—Footwear (EC), the Appellate Body held GATT Art. XIX and the Agreement on Safeguards apply cumulatively, so 'unforeseen developments' must still be demonstrated.",
+    tags: ["無法預見之發展", "阿根廷鞋類案"]
+  },
+  {
+    id: "q089",
+    module: 16,
+    pages: "p. 285, 287–288",
+    isHighlighted: false,
+    question: "Under Articles 7 and 11 of the Agreement on Safeguards, what is the standard duration cap for a safeguard measure, and how are 'grey-area measures' (VERs, VRAs, OMAs) treated?",
+    plainQuestion: "依《防衛協定》第 7 條與第 11 條，防衛措施的標準實施年限上限為何？對 VERs、VRAs、OMAs 等「灰色區域措施」作何規範？",
+    keywords: [["4 years / 8 years", "初次4年／總計8年"], ["grey-area measures", "灰色區域措施"]],
+    options: [
+      "Initial max 2 years (4 years total); grey-area measures are permitted if bilaterally notified to WTO.",
+      "Initial max 4 years (8 years total); grey-area measures (VERs, VRAs, OMAs) are prohibited.",
+      "Initial max 5 years (10 years total for all Members); VERs are preferred over formal import quotas.",
+      "Indefinite duration while imports remain elevated; OMAs remain permitted for textiles and steel."
+    ],
+    answer: 1,
+    expPlain: "防衛協定兩大硬指標（Art. 7 & Art. 11）：① 一般會員初次最長 **4 年**，若證實仍屬必要且產業正在進行調整，展延後總計最長 **8 年**（開發中國家可多 2 年至總計 10 年）；② 第 11.1(b) 條全面**禁止** VER、VRA、OMA 等灰色區域措施！",
+    expTrap: "小心 C 的「10 years for all Members」——總計 10 年僅限「開發中國家（Art. 9.2）」，一般標準上限是 **4 年／8 年**！",
+    expEn: "Under Safeguards Arts. 7 & 11, standard duration is max 4 years initially and 8 years total (10 for developing Members under Art. 9.2), and grey-area measures (VERs/VRAs/OMAs) are strictly prohibited.",
+    tags: ["防衛措施期限", "禁止灰色區域措施"]
+  },
+  {
+    id: "q090",
+    module: 16,
+    pages: "p. 289–291",
+    isHighlighted: false,
+    question: "Although Safeguards Article 2.2 requires measures to be applied irrespective of source (MFN basis), which TWO exceptions allow selective adjustment or exemption?",
+    plainQuestion: "雖然《防衛協定》第 2.2 條要求防衛措施原則上應不分來源國（MFN）實施，但哪兩個條文允許選擇性調整或豁免？",
+    keywords: [["quota modulation", "配額調整 Art.5.2(b)"], ["developing countries", "開發中國家微量豁免 Art.9.1"]],
+    options: [
+      "Exempting all regional trade agreement partners automatically, and targeting only non-market economies.",
+      "There are zero exceptions to MFN application anywhere in the text of the Agreement on Safeguards.",
+      "Targeting only Members holding a bilateral trade surplus, and exempting primary agricultural products.",
+      "Quota modulation for disproportionate surges (Art. 5.2(b)) and developing de minimis exemption (Art. 9.1)."
+    ],
+    answer: 3,
+    expPlain: "防衛協定對 MFN 的兩大明文例外：① **配額調整（Quota modulation, Art. 5.2(b)）**：若某特定會員進口量不成比例暴增，可偏離歷史份額單獨調整其配額；② **開發中國家微量豁免（Art. 9.1）**：單一開發中國家進口占比 ≤ 3%（且這些微量國家合計 ≤ 9%）者，豁免課徵防衛措施！",
+    expTrap: "特別注意 A：若會員在 RTA 下把盟友排除在防衛措施外，須遵守「平行主義（parallelism）」——調查損害時也不能把盟友的進口算進去，絕不是自動豁免！",
+    expEn: "Two express exceptions to MFN in the Safeguards Agreement are Art. 5.2(b) quota modulation for disproportionate import surges and Art. 9.1 de minimis exemption for developing countries (≤3% individual / ≤9% collective).",
+    tags: ["防衛措施MFN例外", "3%/9%微量豁免"]
+  },
+  {
+    id: "q091",
+    module: 16,
+    pages: "p. 292–297",
+    isHighlighted: false,
+    question: "Comparing Anti-Dumping, Countervailing Measures, and Safeguards (Slide p. 297), which statement is CORRECT?",
+    plainQuestion: "綜合比較「反傾銷、平衡稅、防衛措施」三大貿易救濟制度（簡報 p. 297），下列哪一項敘述正確？",
+    keywords: [["serious injury", "嚴重損害"], ["material injury", "實質損害"], ["compensation", "補償義務"]],
+    options: [
+      "Safeguards target fair trade, require 'serious injury', allow tariffs/QRs, and involve compensation.",
+      "All three trade remedy instruments target unfair trade practices and apply the identical 'material injury' threshold.",
+      "Safeguards may be imposed solely as customs duties and can never take the form of quantitative restrictions.",
+      "Anti-dumping measures require proving 'serious injury', whereas safeguards require only 'material injury'."
+    ],
+    answer: 0,
+    expPlain: "必背三大救濟總比較表：\n• **反傾銷（AD）／平衡稅（CVD）**：針對「不公平貿易」、門檻較低（**實質損害 material injury**）、只能課「**關稅**」、不須給出口國補償、針對特定國家課徵！\n• **防衛措施（Safeguards）**：針對「**公平貿易**」、門檻最高（**嚴重損害 serious injury**）、可用「**關稅或配額**」、須維持實質同等減讓水準（**補償義務 Art. 8**）、原則上 MFN 一體適用！",
+    expTrap: "D 把「serious injury（防衛）」跟「material injury（反傾銷／平衡稅）」剛好寫反了！",
+    expEn: "Unlike AD/CVD (unfair trade, material injury, duties only, no compensation), Safeguards address fair trade, require the stricter 'serious injury' standard, allow tariffs or QRs, and entail compensation (Art. 8).",
+    tags: ["三大貿易救濟總比較", "嚴重vs實質損害"]
+  },
+  {
+    id: "q092",
+    module: 16,
+    pages: "p. 282–284",
+    isHighlighted: false,
+    question: "Under Section 16 of China's WTO Accession Protocol, for how many years after China's accession could WTO Members invoke the Transitional Product-Specific Safeguard Mechanism?",
+    plainQuestion: "依《中國 WTO 入會議定書》第 16 條，其他 WTO 會員在中國入會後幾年內可針對中國產品啟動「過渡性特定產品防衛機制」？",
+    keywords: [["Transitional Product-Specific Safeguard", "中國特定產品防衛機制"], ["market disruption", "市場擾亂"], ["12 years", "12年"]],
+    options: [
+      "5 years after accession (until 2006).",
+      "12 years after accession (until 2013).",
+      "8 years after accession (until 2009).",
+      "15 years after accession (until 2016)."
+    ],
+    answer: 1,
+    expPlain: "簡報 p. 282–284 專題記憶點：中國 2001 年入會，特定產品防衛機制（門檻為「市場擾亂 market disruption」，比嚴重損害低，且可單獨針對中國）有效期限為 **入會後 12 年（至 2013 年 12 月終止）**！（註：15 年至 2016 年是反傾銷「非市場經濟替代國」條款！）",
+    expTrap: "選項 D 的 15 年（2016）是反傾銷非市場經濟條款的期限，千萬別跟 12 年（2013）的特定產品防衛機制搞混！",
+    expEn: "China's Transitional Product-Specific Safeguard Mechanism (Section 16 of China's Accession Protocol) terminated 12 years after accession (December 2013), distinct from the 15-year NME dumping provision.",
+    tags: ["中國入會防衛機制", "12年"]
+  },
+
+  // ==================== MODULE 17 (q093–q097, q114) ====================
+  {
+    id: "q093",
+    module: 17,
+    pages: "p. 299, 303",
+    isHighlighted: false,
+    question: "Why do barriers to international trade in services take the form of domestic regulations rather than border tariffs?",
+    plainQuestion: "為何國際服務貿易的障礙主要是「國內規章（domestic regulations）」，而非海關邊境關稅？",
+    keywords: [["intangible and non-storable", "無形且不可儲存"], ["domestic regulations", "國內規章"]],
+    options: [
+      "Because GATS Article XVI prohibits WTO Members from applying any domestic regulations to foreign services.",
+      "Because services are intangible and non-storable, produced and consumed inside national territories.",
+      "Because customs duties on all service sectors were already bound at 0% under GATT Article II Schedules.",
+      "Because international service transactions occur exclusively through electronic cross-border transmission."
+    ],
+    answer: 1,
+    expPlain: "服務不像實體貨品會裝在貨櫃裡經過海關報關——服務具有「**無形性（intangible）與不可儲存性（non-storable）**」，往往在境內同時生產與消費，因此各國限制外國服務的方式不是收關稅，而是透過執照門檻、外資持股上限、分支家數限制等「國內規章」！",
+    expTrap: "A 錯在 GATS 明確承認會員的「管制權（right to regulate）」；C 錯在服務根本沒關稅；D 錯在服務有四種模式，不只電子跨境（Mode 1）。",
+    expEn: "Because services are intangible and non-storable—simultaneously produced and consumed across borders or inside territories—trade barriers arise primarily from domestic regulatory regimes rather than customs tariffs.",
+    tags: ["服務貿易特性", "國內規章"]
+  },
+  {
+    id: "q094",
+    module: 17,
+    pages: "p. 302",
+    isHighlighted: false,
+    question: "A Taiwanese student travels to London to enroll in a university degree program, while a Japanese bank establishes a physical branch in Taipei. Which GATS Modes of Supply do these two cases represent respectively?",
+    plainQuestion: "「台灣學生赴倫敦就讀大學學位」與「日本銀行來台北設立實體分行」，分別屬於 GATS 的哪兩種服務提供模式？",
+    keywords: [["Mode 2", "模式二：國外消費"], ["Mode 3", "模式三：商業據點呈現"]],
+    options: [
+      "Mode 1 (cross-border supply) and Mode 4 (presence of natural persons).",
+      "Mode 4 (presence of natural persons) and Mode 1 (cross-border supply).",
+      "Mode 3 (commercial presence) and Mode 2 (consumption abroad).",
+      "Mode 2 (consumption abroad) and Mode 3 (commercial presence)."
+    ],
+    answer: 3,
+    expPlain: "拆解兩個動作：① 台灣學生（消費者）飛去倫敦消費教育服務＝**Mode 2（國外消費）**；② 日本銀行（外國企業）來台北開實體分行＝**Mode 3（商業據點呈現）**！合起來依序是 **Mode 2 與 Mode 3**（D）！",
+    expTrap: "選項 C 故意把順序對調（Mode 3 和 Mode 2），做「respectively（分別地）」題一定要核對前後順序！",
+    expEn: "A student traveling abroad to study is Mode 2 (consumption abroad), and a foreign bank opening a local branch is Mode 3 (commercial presence).",
+    tags: ["GATS四種模式", "Mode 2與Mode 3"]
+  },
+  {
+    id: "q095",
+    module: 17,
+    pages: "p. 304–306",
+    isHighlighted: false,
+    question: "Which of the following government measures is NOT one of the six quantitative/legal-form Market Access limitations prohibited (when committed) under GATS Article XVI:2?",
+    plainQuestion: "在已做出開放承諾的業別中，下列哪一種政府規定「不屬於」GATS 第 16.2 條列舉禁止的六大市場進入限制？",
+    keywords: [["GATS Article XVI:2", "六大市場進入限制"], ["domestic regulation", "國內規章資格審查"]],
+    options: [
+      "Limiting the maximum number of foreign commercial banks permitted to operate within the territory.",
+      "Requiring foreign service suppliers to establish a formal joint venture with a domestic corporate partner.",
+      "Requiring all civil engineers to pass a technical licensing exam for professional competence.",
+      "Capping foreign equity participation in domestic telecommunications enterprises strictly at 49%."
+    ],
+    answer: 2,
+    expPlain: "GATS 第 16.2 條列舉的六大市場進入限制全是「**數量限制**（家數上限 A、交易總值、營運總數、僱用人數上限、外資持股上限 D）或**特定法人型態要求**（強制合資 B）」；至於「要求工程師通過專業執照考試（C）」屬於品質與資格審查，歸 **Art. VI 國內規章**，並非市場進入限制！",
+    expTrap: "這題超考實務直覺！A（家數限制 Art. XVI:2(a)）、B（合資法人型態限制 Art. XVI:2(e)）、D（外資持股上限 Art. XVI:2(f)）全在六大清單內，唯有 C 是品質資格要求！",
+    expEn: "GATS Art. XVI:2 exhaustively lists six quantitative/legal-entity limitations (number of suppliers, value, operations, personnel, legal form/JV, foreign equity); technical licensing exams are qualitative domestic regulations under Art. VI.",
+    tags: ["GATS六大市場進入限制", "Art.XVI:2 vs VI"]
+  },
+  {
+    id: "q096",
+    module: 17,
+    pages: "p. 307–311",
+    isHighlighted: false,
+    question: "In a WTO Member's GATS Schedule of Specific Commitments, what do the entries 'None' and 'Unbound' signify in the Market Access or National Treatment column?",
+    plainQuestion: "在會員的 GATS 特定承諾表中，市場進入或國民待遇欄位填寫 `None` 與 `Unbound` 各代表何種法律意義？",
+    keywords: [["None", "無限制（完全開放承諾）"], ["Unbound", "不作承諾（保留設限自由）"]],
+    options: [
+      "'None' means full commitment with no limitations, whereas 'Unbound' means no commitment is undertaken.",
+      "'None' means zero market access is permitted, whereas 'Unbound' means unrestricted free-market access.",
+      "'None' applies exclusively to horizontal commitments, whereas 'Unbound' applies only to Mode 4.",
+      "'None' prohibits enforcing domestic licensing standards, whereas 'Unbound' waives the MFN obligation."
+    ],
+    answer: 0,
+    expPlain: "最常看反的英文術語！承諾表欄位名稱是「**Limitations（限制）**」：\n• 填 **`None`**＝「限制為無」＝**完全開放承諾（Full commitment）**！\n• 填 **`Unbound`**＝「不受約束」＝**不作承諾（No commitment，政府保留隨時設限或關閉的自由）**！",
+    expTrap: "選項 B 就是專騙照英文直覺猜的人（以為 None＝不開放、Unbound＝無束縛很自由，結果完全相反！）",
+    expEn: "Because GATS Schedule columns list 'Limitations', 'None' signifies NO limitations (full commitment), whereas 'Unbound' signifies NO binding commitment (retaining regulatory freedom to restrict).",
+    tags: ["None與Unbound", "GATS承諾表"]
+  },
+  {
+    id: "q097",
+    module: 17,
+    pages: "p. 308–309, 312",
+    isHighlighted: false,
+    question: "In GATS Schedules of Specific Commitments, what is the function of 'horizontal commitments,' and which Mode of Supply typically faces the MOST restrictions versus the FEWEST?",
+    plainQuestion: "在 GATS 承諾表中，「水平承諾（horizontal commitments）」的作用為何？實務上哪種提供模式受到「最多」限制、哪種受到「最少」限制？",
+    keywords: [["horizontal commitments", "水平承諾"], ["Mode 4", "自然人呈現（限制最多）"], ["Mode 2", "國外消費（限制最少）"]],
+    options: [
+      "Horizontal commitments apply across all scheduled sectors; Mode 4 faces the most restrictions while Mode 2 faces the fewest.",
+      "Horizontal commitments apply solely to financial services; Mode 2 faces the most restrictions while Mode 4 faces the fewest.",
+      "Horizontal commitments override MFN exemptions; Mode 3 faces the fewest restrictions while Mode 1 faces the most.",
+      "Horizontal commitments bind only unscheduled sectors; Mode 1 and Mode 4 face identical restriction levels."
+    ],
+    answer: 0,
+    expPlain: "兩個實務必背常識：① **水平承諾（Horizontal commitments）** 寫在承諾表最前面，一體適用於表內**所有已列入的業別**（例如外人土地取得或高階經理人簽證上限，避免每個業別重複抄寫）；② 實務上因涉及移民與本國就業，**Mode 4（自然人呈現）限制最多**（多寫 Unbound except...），而 **Mode 2（國外消費，如出國觀光留學）限制最少**！",
+    expTrap: "選項 B 把最多限制（Mode 4）跟最少限制（Mode 2）完全寫反！",
+    expEn: "Horizontal commitments apply uniformly across all scheduled sectors to avoid repetition; in practice, Mode 4 (movement of natural persons) is the most restricted, while Mode 2 (consumption abroad) is the least restricted.",
+    tags: ["水平承諾", "Mode4最多Mode2最少"]
   },
   {
     id: "q114",
     module: 17,
     pages: "p. 301, 308",
     isHighlighted: false,
-    tags: ["GATS General Obligations", "Part III Specific Commitments"],
-    question: "Under the GATS architecture, which obligations are GENERAL obligations applying across all services (unless exempted), versus SPECIFIC commitments that apply ONLY to sectors inscribed in a Member's Schedule?",
-    plainQuestion: "這題在問：在 GATS 架構中，哪些是全體適用（正面表列之前就綁定）的「總義務」？哪些是寫進承諾表才受拘束的「特定承諾」？",
-    keywords: [["general obligations", "總義務（全體適用）"], ["specific commitments", "特定承諾（寫表才綁）"], ["Market Access & NT", "市場進入與國民待遇"]],
+    question: "Under the GATS positive-list architecture, how are 'general obligations' distinguished from 'specific commitments'?",
+    plainQuestion: "在 GATS 的正面表列架構下，「一般義務（general obligations）」與「特定承諾（specific commitments）」如何劃分？",
+    keywords: [["general obligations", "一般義務"], ["specific commitments", "特定承諾"], ["positive-list approach", "正面表列法"]],
     options: [
-      "Market Access (Art. XVI) and National Treatment (Art. XVII) are general obligations; MFN (Art. II) applies only when scheduled",
-      "All GATS obligations apply only if inscribed in a Member's Schedule",
-      "MFN (Art. II) and Transparency (Art. III) are general obligations; Market Access (Art. XVI), National Treatment (Art. XVII), and Additional Commitments (Art. XVIII) are specific commitments",
-      "All GATS obligations apply automatically to every service sector without schedules"
+      "Market Access (Art. XVI) and National Treatment (Art. XVII) are general obligations; MFN applies only when scheduled.",
+      "All GATS obligations, including MFN and Transparency, apply solely to sectors inscribed in a Member's Schedule.",
+      "National Treatment (Art. XVII) applies automatically across all service sectors just like GATT Article III.",
+      "MFN (Art. II) & Transparency (Art. III) are general obligations; Arts. XVI & XVII are specific commitments."
+    ],
+    answer: 3,
+    expPlain: "GATS 跟 GATT 最大的架構差異就在「**國民待遇（NT）**」：\n• GATT 的 NT（Art. III）是**全體貨品自動適用**；\n• GATS 採「正面表列（positive-list）」：**MFN（Art. II）與透明化（Art. III）是一般義務**（全業別適用，除豁免清單外）；而 **市場進入（Art. XVI）、國民待遇（Art. XVII）與額外承諾（Art. XVIII）屬於特定承諾**，只有寫進承諾表的業別與模式才受拘束！",
+    expTrap: "選項 C 最容易騙到習慣 GATT 思維的人——切記在 GATS 裡「國民待遇（Art. XVII）不是自動全業別適用」！",
+    expEn: "Under GATS, MFN (Art. II) and Transparency (Art. III) are general obligations, whereas Market Access (Art. XVI), National Treatment (Art. XVII), and Additional Commitments (Art. XVIII) apply only where scheduled.",
+    tags: ["GATS正面表列", "一般義務vs特定承諾"]
+  },
+
+  // ==================== MODULE 18 (q098–q104, q115) ====================
+  {
+    id: "q098",
+    module: 18,
+    pages: "p. 314, 317–319",
+    isHighlighted: false,
+    question: "Which two major WIPO conventions were directly incorporated into the TRIPS Agreement, and what did developing countries ('the South') secure in the Uruguay Round trade-off?",
+    plainQuestion: "TRIPS 協定直接納入哪兩大既有 WIPO 公約的核心條文？開發中國家（南方）在南北交換條件中換到了什麼？",
+    keywords: [["Paris Convention", "巴黎公約（工業財產）"], ["Berne Convention", "伯恩公約（文學藝術）"], ["North-South trade-off", "南北談判交換"]],
+    options: [
+      "Havana Charter and Kyoto Convention; developing countries secured permanent exemption from pharmaceutical patents.",
+      "Vienna Convention and Chicago Convention; developing countries gained royalty-free compulsory licenses indefinitely.",
+      "Paris & Berne Conventions; developing Members gained DSU rules, minimum standards, and transition periods.",
+      "Paris Convention and Hague Convention; developing countries gained collective veto power over TRIPS Council rulings."
     ],
     answer: 2,
-    expPlain: "這正是 GATS 跟 GATT 超大的架構差別！在 GATT，國民待遇（Art. III）對所有貨品都自動適用；但在 GATS，只有「MFN（Art. II）、透明化（Art. III）、國內規章（Art. VI）」屬於總義務，而「市場進入（Art. XVI）與國民待遇（Art. XVII）」必須寫進特定承諾表才受拘束！",
-    expTrap: "超多人拿 GATT 的習慣以為 GATS 的國民待遇也是自動適用——錯！在 GATS 下，國民待遇（Art. XVII）是『特定承諾』！",
-    expEn: "Under GATS, MFN (Art. II) and Transparency (Art. III) are general obligations, whereas Market Access (Art. XVI), National Treatment (Art. XVII), and Additional Commitments (Art. XVIII) bind a Member only to the extent inscribed in its Schedule."
+    expPlain: "TRIPS 的歷史背景與「Plus Approach」：① 納入 **《巴黎公約》（1883，工業財產權：專利／商標）** 與 **《伯恩公約》（1886，文學藝術著作權）**（加上羅馬公約、華盛頓條約）；② 南方國家願意接受高標準智財保護，是為了換取北方國家放棄 301 單邊制裁（納入多邊 DSU）、開放農業／紡織品市場、僅訂最低標準，以及 5–11 年過渡期間！",
+    expTrap: "記住兩個公約名稱與分工：巴黎（工業財產：專利商標）、伯恩（文學藝術：著作權）！",
+    expEn: "TRIPS builds directly on the Paris Convention (industrial property) and Berne Convention (copyright); in the Uruguay Round bargain, developing countries obtained multilateral DSU discipline, minimum-standards flexibility, and transitional periods.",
+    tags: ["巴黎與伯恩公約", "南北交換"]
+  },
+  {
+    id: "q099",
+    module: 18,
+    pages: "p. 321–324",
+    isHighlighted: false,
+    question: "Under TRIPS Article 27.3(b), WTO Members may exclude certain biological inventions from patentability, but which subject matter MUST remain eligible for patent protection?",
+    plainQuestion: "依 TRIPS 第 27.3(b) 條，會員雖可將部分生物領域排除於可專利標的之外，但下列哪一項「必須」給予專利保護（不得排除）？",
+    keywords: [["Article 27.3(b)", "可專利標的排除例外"], ["micro-organisms", "微生物"], ["microbiological processes", "微生物學方法"]],
+    options: [
+      "Diagnostic, therapeutic, and surgical methods for the treatment of humans or animals.",
+      "Higher plants and animals other than micro-organisms.",
+      "Essentially biological processes for the production of plants or animals.",
+      "Micro-organisms, as well as non-biological and microbiological processes."
+    ],
+    answer: 3,
+    expPlain: "背熟 TRIPS 第 27.3 條的「可排除 vs 不可排除」紅線：\n• **得排除（may exclude）**：(a) 動植物診斷、治療與外科手術方法（A）；(b) 動植物本身（B）及生產動植物之主要生物學方法（C）\n• **必須給專利（不得排除）**：**微生物（micro-organisms）**，以及**非生物學與微生物學方法（non-biological and microbiological processes）**（D）！（植物品種則須以專利或有效之專屬制度 sui generis 保護）",
+    expTrap: "A、B、C 全都是 Art. 27.3 明文「允許排除」的項目，只有 D 是「必須給專利」的例外中的例外！",
+    expEn: "Under TRIPS Art. 27.3(b), Members may exclude plants, animals, and essentially biological processes, but MUST allow patenting of micro-organisms and non-biological/microbiological processes.",
+    tags: ["TRIPS Art.27.3", "微生物專利"]
+  },
+  {
+    id: "q100",
+    module: 18,
+    pages: "p. 326–327",
+    isHighlighted: false,
+    question: "Under TRIPS Articles 29 and 33, what is the minimum patent protection term, from what date is it counted, and is requiring disclosure of the 'best mode' mandatory?",
+    plainQuestion: "依 TRIPS 第 29 條與第 33 條，專利最低保護期多久？從哪一天起算？要求申請人揭露「最佳實施例（best mode）」是強制還是選擇性的？",
+    keywords: [["20 years", "20年"], ["filing date", "申請日"], ["best mode", "最佳實施例"]],
+    options: [
+      "At least 20 years from the granting date; indicating the best mode is strictly mandatory.",
+      "At least 20 years from the filing date; Members may (optionally) require indicating the best mode.",
+      "At least 15 years from the filing date; requiring best-mode disclosure is prohibited.",
+      "At least 20 years from commercial publication; indicating the best mode is mandatory only for pharmaceuticals."
+    ],
+    answer: 1,
+    expPlain: "兩個極細數字與動詞考點：① 依 Art. 33，專利保護期間「**自申請日起算至少 20 年（20 years counted from the filing date）**」（絕不是核准日 granting date！）；② 依 Art. 29.1，清楚充分揭露發明使熟習技藝者可實施是「強制（shall）」，但要求指出「**最佳實施例（best mode）**」則是「**得（may，選擇性）**」！",
+    expTrap: "選項 A 偷換了兩個地方：把 `filing date（申請日）` 換成 `granting date（核准日）`，又把 `may（得）` 換成 `mandatory（強制）`！",
+    expEn: "TRIPS Art. 33 mandates a minimum patent term of 20 years counted from the FILING date; Art. 29.1 states Members MAY (optionally) require indicating the best mode.",
+    tags: ["專利20年申請日", "最佳實施例"]
+  },
+  {
+    id: "q101",
+    module: 18,
+    pages: "p. 328–331",
+    isHighlighted: false,
+    question: "In Canada—Pharmaceutical Patents, what does the 'Bolar' (regulatory review / early-working) exception upheld under TRIPS Article 30 allow?",
+    plainQuestion: "在《加拿大藥品專利案》中，依 TRIPS 第 30 條獲認合法的「波拉例外（Bolar / early-working exception）」允許什麼行為？",
+    keywords: [["Bolar exception", "波拉例外"], ["TRIPS Article 30", "專利權有限例外"], ["generic drug", "學名藥"]],
+    options: [
+      "Allowing generic manufacturers to stockpile patented drugs commercially 6 months before patent expiry.",
+      "Allowing governments to revoke pharmaceutical patents unilaterally without judicial review.",
+      "Allowing generic manufacturers to conduct regulatory testing and seek market approval before patent expiry.",
+      "Extending the 20-year patent term automatically whenever regulatory drug approval is delayed."
+    ],
+    answer: 2,
+    expPlain: "超級經典《加拿大藥品專利案》一刀切兩半：\n• **波拉例外（Bolar / Regulatory review exception）→ 合法！** 允許學名藥廠在專利到期前，先做實驗並送衛福部申請上市許可，讓學名藥在專利到期隔天就能準時上市！\n• **庫存例外（Stockpiling exception，選項 A）→ 違法！** 允許專利到期前 6 個月就先大量生產囤貨，不當侵害專利權人之正常利用，違反 Art. 30 三步測試！",
+    expTrap: "選項 A 正是同一案《加拿大藥品專利案》中被小組判「違法」的 Stockpiling exception——把同一案的兩個例外並排最像法學院教授考題！",
+    expEn: "In Canada—Pharmaceutical Patents, the Panel upheld the Bolar regulatory-review exception under TRIPS Art. 30 (allowing pre-expiry approval testing) while striking down the commercial stockpiling exception.",
+    tags: ["波拉例外Bolar", "加拿大藥品案"]
+  },
+  {
+    id: "q102",
+    module: 18,
+    pages: "p. 332–338",
+    isHighlighted: false,
+    question: "Under TRIPS Article 31 (Compulsory Licensing), when may the requirement of PRIOR commercial negotiation with the patent holder be waived, and what remuneration standard applies?",
+    plainQuestion: "依 TRIPS 第 31 條核發強制授權時，何種情形可免除「事前向專利權人合理商業協商」？應給付何種標準之補償金？",
+    keywords: [["Article 31(b)", "免除事前協商情形"], ["adequate remuneration", "適當補償金"]],
+    options: [
+      "Waived in emergency, public non-commercial use, or anti-competitive cases; pay 'adequate' remuneration.",
+      "Prior negotiation may never be waived under any circumstances; remuneration must equal full monopoly profits.",
+      "Waived solely for semiconductor technology; remuneration is fully exempted during public health emergencies.",
+      "Waived whenever domestic generic firms seek to export pharmaceuticals; remuneration must be purely nominal."
+    ],
+    answer: 0,
+    expPlain: "背熟 TRIPS 第 31 條三種可跳過事前協商的情形：① 國家緊急危難或極度緊急情勢（Art. 31(b)）、② 非商業性公共使用（Art. 31(b)）、③ 經司法或行政程序認定為反競爭行為（Art. 31(k)）！而補償金的精準條文用語是「**適當補償（adequate remuneration，Art. 31(h)）**」！",
+    expTrap: "注意選項 C 的半導體技術其實恰恰相反——依 Art. 31(c)，半導體技術強制授權受到「最嚴格限制」（僅限非商業公共使用或矯正反競爭行為）！",
+    expEn: "Under TRIPS Art. 31(b) & (k), prior negotiation may be waived in national emergencies/extreme urgency, public non-commercial use, or anti-competitive practices; Art. 31(h) requires 'adequate remuneration'.",
+    tags: ["強制授權Art.31", "適當補償金"]
+  },
+  {
+    id: "q103",
+    module: 18,
+    pages: "p. 339–340",
+    isHighlighted: false,
+    question: "Under TRIPS Article 34, under what circumstances may a judicial authority reverse the burden of proof and order the DEFENDANT to prove its manufacturing process differs from a patented process?",
+    plainQuestion: "依 TRIPS 第 34 條，在什麼訴訟與條件下，法院可將「舉證責任倒置」要求被告自證未使用原告專利？",
+    keywords: [["Article 34", "舉證責任倒置"], ["process patent", "方法專利"], ["new product", "新產品"]],
+    options: [
+      "In any civil copyright or trademark infringement lawsuit involving commercial-scale counterfeiting operations.",
+      "In process patent suits when the product is 'new', or likely made by the process and unverifiable.",
+      "In all product patent infringement lawsuits whenever the plaintiff is a foreign WTO Member enterprise.",
+      "In process patent infringement suits only when the defendant refuses to submit its factory records voluntarily."
+    ],
+    answer: 1,
+    expPlain: "為什麼只有「**方法專利（process patent）**」需要舉證責任倒置？因為你只看對手賣出來的成品，很難鑽進對手工廠偷看他到底用什麼化學製程做出來的！所以 TRIPS 第 34 條規定在**方法專利民事訴訟**中，只要該方法產出的是「**新產品**」，或「高度可能係用該專利方法製造且專利權人盡合理努力仍無法查明實際製程」，即可令被告自證清白！",
+    expTrap: "鎖定兩個關鍵詞：**方法專利（process patent）**（不是物品專利，也不是著作權商標！）＋ **新產品（new）或高度可能**！",
+    expEn: "TRIPS Art. 34 allows reversal of the burden of proof in civil PROCESS patent litigation if the resulting product is new, or there is a substantial likelihood it was made by the process and the owner could not determine the actual process.",
+    tags: ["舉證責任倒置", "方法專利Art.34"]
+  },
+  {
+    id: "q104",
+    module: 18,
+    pages: "p. 341–343",
+    isHighlighted: false,
+    question: "Which statement regarding TRIPS transitional periods (Articles 65–66) and Exclusive Marketing Rights (EMRs, Article 70.9) is TRUE?",
+    plainQuestion: "關於 TRIPS 的過渡期間（第 65–66 條）與獨占行銷權（EMR，第 70.9 條），下列哪一項敘述正確？",
+    keywords: [["transitional periods", "過渡期間"], ["Exclusive Marketing Rights (EMRs)", "獨占行銷權"], ["NT and MFN", "不可延後適用"]],
+    options: [
+      "Transitional periods allowed developing countries to delay National Treatment and MFN obligations for 5 years.",
+      "Exclusive Marketing Rights granted broader protection than a patent, including barring manufacture for export.",
+      "Developing: 5 yrs (10 pharma), LDCs: 11 yrs; NT/MFN not delayed; EMRs up to 5 years.",
+      "Developing countries had to submit a formal waiver request to the TRIPS Council before using transitional periods."
+    ],
+    answer: 2,
+    expPlain: "背熟 TRIPS 過渡期四個硬重點：① 開發中國家一般 **5 年**（原本沒給藥品／農化品「產品專利」者，該領域享 **10 年**）；② LDC 原為 **11 年**（後來多次展延）；③ **NT 與 MFN（Arts. 3–5）一律自第 1 年生效，不可延後（Art. 65.2）**；④ 過渡期間的信箱申請若獲上市核准，享最長 **5 年之獨占行銷權（EMR）**（或至專利核准／駁回為止，以較短者為準）！",
+    expTrap: "選項 A 是超級必考陷阱——Art. 65.2 明文把 **Articles 3, 4 and 5（NT 與 MFN）** 排除在過渡期延後之外！",
+    expEn: "Under TRIPS Arts. 65–66 & 70.9, developing countries had 5 years (10 for new product patents like pharma) and LDCs 11 years initially, NT/MFN could NOT be delayed, and EMRs lasted up to 5 years (or until patent grant/rejection).",
+    tags: ["TRIPS過渡期", "獨占行銷權EMR"]
   },
   {
     id: "q115",
     module: 18,
     pages: "p. 338",
     isHighlighted: false,
-    tags: ["Dependent Patents", "TRIPS Art. 31(l)"],
-    question: "Under TRIPS Article 31(l), when a compulsory license is granted to allow exploitation of a SECOND (dependent) patent that would otherwise infringe an EARLIER (first) patent, which additional conditions must be met?",
-    plainQuestion: "這題在問：針對「從屬專利（第二專利會侵害第一專利）」發放強制授權時，TRIPS 第 31(l) 條額外要求哪三個條件？",
-    keywords: [["dependent patent", "從屬專利"], ["important technical advance", "重要技術進步"], ["cross-license", "交互授權"]],
+    question: "Under TRIPS Article 31(l), when a compulsory license is granted to permit exploitation of a SECOND (dependent) patent that cannot be worked without infringing an EARLIER (first) patent, which condition is NOT required?",
+    plainQuestion: "依 TRIPS 第 31(l) 條針對「從屬專利（第二專利會侵害第一專利）」核發強制授權時，下列哪一項「不是」條文要求的條件？",
+    keywords: [["Article 31(l)", "從屬專利強制授權"], ["important technical advance", "重要技術進步"], ["cross-license", "交叉授權"]],
     options: [
-      "The first patent is automatically revoked and no cross-license is permitted",
-      "The second patent owner does not need to pay any remuneration to the first patent owner",
-      "The second patent need only make a minor cosmetic change to the first patent",
-      "The second patent must involve an important technical advance of considerable economic significance; the first patent owner is entitled to a cross-license on reasonable terms; and the authorized use is non-assignable (except with the second patent)"
+      "The second patent must involve an important technical advance of considerable economic significance.",
+      "The owner of the first patent must be entitled to a cross-license on reasonable terms to use the second patent.",
+      "The authorized use of the first patent must be non-assignable except with the assignment of the second patent.",
+      "The first patent must be permanently revoked by the granting authority upon issuance of the compulsory license."
     ],
     answer: 3,
-    expPlain: "舉例：甲發明了觸控螢幕（第一專利），乙在上面研發出革命性的折疊觸控技術（第二專利），但乙要量產就會踩到甲的專利。TRIPS Art. 31(l) 規定要強制授權給乙必須滿足：① 乙的技術具有「相當經濟意義的重要技術進步」；② 甲有權拿到乙的「合理條件交互授權（cross-license）」；③ 授權不可單獨轉讓（除非連第二專利一起轉）。",
-    expTrap: "注意簡報 p. 338 的精確用語是 `important technical advance of considerable economic significance`，門檻非常高，不是小改良就行！",
-    expEn: "For dependent patents under TRIPS Art. 31(l): (1) the second patent must involve an important technical advance of considerable economic significance, (2) the first patentee is entitled to a cross-license on reasonable terms, and (3) the use is non-assignable except with assignment of the second patent."
+    expPlain: "背熟 TRIPS 第 31(l) 條從屬專利三要件：(i) 第二專利須具相當經濟意義的「**重要技術進步**」（A 對）；(ii) 第一專利權人有權依合理條件取得「**交叉授權（cross-license）**」來使用第二專利（B 對）；(iii) 該強制授權原則上「**不得單獨轉讓**」，除與第二專利一併移轉外（C 對）。第一專利當然不會被撤銷（D 錯）！",
+    expTrap: "注意題目問的是 **NOT** required！前三個選項正是 Art. 31(l)(i)、(ii)、(iii) 的完整三條要件。",
+    expEn: "TRIPS Art. 31(l) requires: (i) important technical advance of considerable economic significance, (ii) cross-license on reasonable terms for the first patent holder, and (iii) non-assignability except with the second patent — it never revokes the first patent.",
+    tags: ["從屬專利", "TRIPS Art.31(l)"]
+  },
+
+  // ==================== MODULE 19 (q105–q111) ====================
+  {
+    id: "q105",
+    module: 19,
+    pages: "p. 346–347",
+    isHighlighted: false,
+    question: "Which trio accurately identifies the THREE major institutional innovations introduced by the WTO Dispute Settlement Understanding (DSU) over GATT 1947?",
+    plainQuestion: "相較於舊 GATT 1947，WTO《爭端解決瞭解書（DSU）》引進了哪「三大核心制度創新」？",
+    keywords: [["reverse consensus", "反共識決"], ["strict timeframes", "嚴格時程限制"], ["appellate review", "上訴審查機制"]],
+    options: [
+      "Private investor standing, retroactive monetary damages, and remand authority to panels.",
+      "Positive consensus voting, advisory legal opinions, and mandatory diplomatic mediation.",
+      "Semi-automatic adoption via reverse consensus, strict procedural timeframes, and appellate review.",
+      "Elimination of consultations, permanent five-judge panels, and majority-vote report adoption."
+    ],
+    answer: 2,
+    expPlain: "舊 GATT 1947 最大的毛病就是「敗訴國可以一票否決報告採認（正面共識決）」且拖延無止盡！烏拉圭回合為了讓美國放棄 301 單邊制裁，打造了 DSU 三大創新：① **反共識決（準自動通過）**、② **各階段嚴格時程**、③ **常設上訴機構（Appellate Body）二審救濟**！",
+    expTrap: "記住 WTO 爭端解決「沒有」私人起訴權、沒有溯及既往金錢賠償、沒有諮詢意見，也沒有發回更審權（所以 A、B 必錯）！",
+    expEn: "The DSU's three hallmark institutional innovations over GATT 1947 are reverse consensus (semi-automatic adoption), strict procedural timeframes, and an Appellate Body for legal review.",
+    tags: ["DSU三大創新", "爭端解決"]
+  },
+  {
+    id: "q106",
+    module: 19,
+    pages: "p. 350",
+    isHighlighted: false,
+    question: "Under Appendix 1 of the DSU, which WTO instrument is NOT a 'covered agreement' subject to WTO dispute settlement?",
+    plainQuestion: "依 DSU 附錄 1，下列哪一個 WTO 機制「不屬於」可提起爭端解決訴訟的「涵蓋協定（covered agreements）」？",
+    keywords: [["covered agreements", "涵蓋協定"], ["TPRM", "貿易政策檢討機制"]],
+    options: [
+      "GATT 1994 and the Annex 1A multilateral agreements on trade in goods.",
+      "The General Agreement on Trade in Services (GATS) in Annex 1B.",
+      "The Agreement on Trade-Related Aspects of Intellectual Property Rights (TRIPS) in Annex 1C.",
+      "The Trade Policy Review Mechanism (TPRM) in Annex 3."
+    ],
+    answer: 3,
+    expPlain: "超級送分必背點：Annex 3《**貿易政策檢討機制（TPRM）**》明文規定其目的僅在於提升透明度與集體評鑑，**絕不得作為執行特定義務或提起爭端解決程序的依據**！所以 DSU 涵蓋 Annex 1（1A/1B/1C）、DSU 本身及部分 Annex 4 複邊協定，唯獨**不包含 Annex 3（TPRM）**！",
+    expTrap: "別誤以為 Annex 4（GPA）不能用 DSU——GPA 其實「有」列在 DSU 附錄 1 中（僅限 GPA 締約方間適用），真正被完全排除的是 **Annex 3（TPRM）**！",
+    expEn: "DSU Appendix 1 covers the WTO Agreement, Annex 1A/1B/1C agreements, DSU, and applicable Annex 4 PTAs, but expressly excludes the Annex 3 Trade Policy Review Mechanism (TPRM).",
+    tags: ["涵蓋協定", "排除TPRM"]
+  },
+  {
+    id: "q107",
+    module: 19,
+    pages: "p. 351–352",
+    isHighlighted: false,
+    question: "Which statement accurately describes standing and jurisdiction in the WTO dispute settlement system?",
+    plainQuestion: "關於 WTO 爭端解決制度的「當事人適格（standing）」與「管轄權性質（jurisdiction）」，下列何者正確？",
+    keywords: [["compulsory", "強制管轄"], ["exclusive", "專屬管轄"], ["contentious", "爭訟性管轄"]],
+    options: [
+      "Standing is limited to WTO Members; jurisdiction is compulsory, exclusive (DSU Art. 23), and contentious.",
+      "Multinational corporations and NGOs may initiate WTO panel proceedings directly against foreign governments.",
+      "A responding Member must sign an ad hoc consent agreement before a WTO Panel may exercise jurisdiction.",
+      "Members may request non-binding advisory legal opinions from the Appellate Body without an actual dispute."
+    ],
+    answer: 0,
+    expPlain: "背熟 DSU 管轄權四大關鍵詞：① **政府對政府（Government-to-government）**，只有 WTO 會員能提告（私人企業與 NGO 不可，最多遞交法庭之友意見 amicus curiae）；② **強制管轄（Compulsory）**，不須被告另簽同意書；③ **專屬管轄（Exclusive, Art. 23）**，禁止單邊認定違法與制裁（《美國 301 條款案》）；④ **爭訟性（Contentious）**，須有實際爭端，不給諮詢意見！",
+    expTrap: "C 是國際法院（ICJ）的特性（須雙方同意管轄），不是 WTO！WTO 入會就自動接受強制管轄！",
+    expEn: "Only WTO Members have standing (government-to-government), and DSU jurisdiction is compulsory (no separate consent), exclusive (Art. 23 bars unilateral determinations), and contentious (no advisory opinions).",
+    tags: ["DSU管轄權", "Art.23專屬管轄"]
+  },
+  {
+    id: "q108",
+    module: 19,
+    pages: "p. 353–355",
+    isHighlighted: false,
+    question: "Under the DSU, what is the maximum timeframe for appellate review (Art. 17.5), and how do FINAL remedies differ from TEMPORARY remedies (Art. 22)?",
+    plainQuestion: "依 DSU 第 17.5 條與第 22 條，上訴審查最長期限為何？最終救濟與暫時救濟（補償／報復）有何本質差異？",
+    keywords: [["60–90 days", "60至90天"], ["prospective", "面向未來（不溯及既往）"], ["withdrawal", "撤銷違法措施"]],
+    options: [
+      "Appellate review takes up to 180 days; final remedy is retroactive financial damages for past export losses.",
+      "Appellate review takes 60–90 days; final remedy is withdrawal; compensation is voluntary and prospective.",
+      "Appellate review takes 30 days; retaliation (suspension of concessions) is the preferred permanent remedy.",
+      "Appellate review takes 90 days; temporary compensation is mandatory and covers all past private business losses."
+    ],
+    answer: 1,
+    expPlain: "DSU 時程與救濟四大鐵律：① 上訴審查原則 **60 天、最長不得超過 90 天**（Art. 17.5）；② **首選最終救濟**永遠是「**撤銷或修正違法措施（withdrawal）**」（Art. 3.7）；③ 若敗訴國未於合理期間內履行，才啟動**暫時性救濟**：先談「**自願性補償（voluntary compensation）**」（雙方同意的降稅補償，非強制賠錢），談不成才授權報復（中止減讓）；④ 所有 WTO 救濟都是「**面向未來（prospective）**」，**絕不賠償過去已發生的損失**！",
+    expTrap: "A 和 D 都踩中了「溯及既往金錢賠償（retroactive damages）」陷阱——WTO 不判賠過去的錢！",
+    expEn: "DSU Art. 17.5 sets appellate review at 60–90 days; withdrawal of the WTO-inconsistent measure is the preferred final remedy, while compensation/retaliation are temporary, prospective-only remedies (compensation is voluntary).",
+    tags: ["上訴90天", "面向未來救濟"]
+  },
+  {
+    id: "q109",
+    module: 19,
+    pages: "p. 357, 360",
+    isHighlighted: false,
+    question: "For which THREE critical stages does the Dispute Settlement Body (DSB) decide by REVERSE CONSENSUS (meaning approval is automatic unless ALL Members oppose it)?",
+    plainQuestion: "爭端解決機構（DSB）在以下哪「三個關鍵節點」採取「反共識決（reverse consensus）」，亦即除非全體會員（包含勝訴國自己）一致反對，否則自動通過？",
+    keywords: [["reverse consensus", "反共識決"], ["DSB", "爭端解決機構"]],
+    options: [
+      "Appointing Appellate Body members, approving the WTO annual budget, and admitting new WTO Members.",
+      "Establishing a panel (2nd meeting), adopting Panel/AB reports, and authorizing retaliation.",
+      "Granting Article IX waivers, adopting authoritative treaty interpretations, and amending the DSU.",
+      "Initiating consultations, appointing the WTO Director-General, and adopting TPRM review reports."
+    ],
+    answer: 1,
+    expPlain: "超級必背 DSB「反共識決三連擊」：① **設立爭端解決小組**（於第二次 DSB 會議，第一次被告還能擋一次）；② **採認小組報告與上訴機構報告**；③ **授權報復（中止減讓）**！因為原告／勝訴國不可能反對自己，所以這三關實質上「準自動通過」！",
+    expTrap: "超級細節：選項 A 中的「**任命上訴機構成員（Appointing AB members）**」採的是「**正面共識決**」而不是反共識決——這正是近年美國能單獨杯葛上訴機構法官任命、導致上訴機構停擺的制度根源！",
+    expEn: "Reverse consensus applies strictly to three DSB decisions: (1) panel establishment (second meeting), (2) adoption of Panel/AB reports, and (3) authorization of retaliation. Appointing AB members requires positive consensus.",
+    tags: ["反共識決三關卡", "DSB"]
+  },
+  {
+    id: "q110",
+    module: 19,
+    pages: "p. 359, 361–362",
+    isHighlighted: false,
+    question: "How do WTO Dispute Settlement PANELS and the APPELLATE BODY differ in institutional permanence, composition, and nationality rules?",
+    plainQuestion: "WTO 的「爭端解決小組（Panel）」與「上訴機構（Appellate Body）」在常設性、組成人數與國籍迴避規定上有何差別？",
+    keywords: [["ad hoc vs standing", "逐案臨時 vs 常設"], ["nationality", "國籍迴避規則"], ["division of 3", "三人合議庭"]],
+    options: [
+      "Both Panels and the Appellate Body are standing bodies of 7 full-time judges barred from hearing cases involving their own country.",
+      "Panels are standing bodies of 5 trade diplomats; the Appellate Body is appointed ad hoc for each separate appeal.",
+      "Panels: ad hoc (3, excluding parties' nationals); AB: standing (7, divisions of 3 regardless of nationality).",
+      "Panels may include citizens of disputing parties freely; Appellate Body members must strictly recuse themselves from cases involving their nationality."
+    ],
+    answer: 2,
+    expPlain: "必背一審 vs 二審對照表：\n• **小組（Panel，一審）**：**逐案臨時設立（ad hoc）**、通常 **3 人**（當事國合意可 5 人）、**原則排除當事國與第三國國籍人士**！\n• **上訴機構（Appellate Body，二審）**：**常設機關（standing）**、共 **7 名兼任專家**（任期 4 年、得連任一次）、每案抽籤組成 **3 人合議庭**，且依工作程序「**不迴避國籍（regardless of nationality）**」！",
+    expTrap: "選項 D 剛好把「誰要迴避國籍」寫反了——是小組（一審）排除當事國籍，上訴機構（二審）反而**不迴避國籍**！",
+    expEn: "Panels are ad hoc (3 panelists, 5 by agreement; citizens of parties/third parties excluded by default), whereas the Appellate Body is standing (7 part-time members, 4-year term renewable once; sits in divisions of 3 regardless of nationality).",
+    tags: ["小組vs上訴機構", "國籍迴避"]
+  },
+  {
+    id: "q111",
+    module: 19,
+    pages: "p. 363–364",
+    isHighlighted: false,
+    question: "Under DSU Article 17, which statement accurately describes who may appeal, the scope of appellate review, and the Appellate Body's remedial powers?",
+    plainQuestion: "依 DSU 第 17 條，誰有權提起上訴？上訴審查的範圍為何？上訴機構可對小組報告做出哪些處置（含能否發回更審）？",
+    keywords: [["issues of law", "法律問題"], ["no remand authority", "無發回更審權"], ["DSU Article 17", "上訴審查"]],
+    options: [
+      "Both disputing parties and third parties may appeal; the AB reviews factual evidence de novo and may remand cases.",
+      "Only disputing parties may appeal issues of law; AB may uphold, modify, or reverse, with NO remand.",
+      "Any WTO Member may appeal a Panel report; the AB may only uphold or annul findings without modifying them.",
+      "Only the losing party may appeal; review covers both law and new facts; the AB routinely remands incomplete claims."
+    ],
+    answer: 1,
+    expPlain: "背熟 DSU 第 17 條上訴四大規則：① **僅爭端當事國（parties to the dispute）可上訴**（第三國不能自己提起上訴，只能在別人上訴後參加陳述意見，Art. 17.4）；② **僅審法律問題（issues of law）**（例外：依 DSU Art. 11 主張小組未盡「客觀評估事實」義務屬法律問題）；③ 可「**維持（uphold）、修改（modify）或推翻（reverse）**」（Art. 17.13）；④ **沒有發回小組更審權（NO remand authority）**（若小組漏審，上訴機構只能在事實足夠時自行「完成法律分析 complete the analysis」）！",
+    expTrap: "A 踩了三個坑（第三國不能上訴、不重審事實 de novo、沒有發回更審權 remand）；C 忘了上訴機構可以「修改（modify）」法律認定！",
+    expEn: "Under DSU Art. 17, only disputing parties (not third parties) may appeal, review is limited to issues of law (plus Art. 11 objective assessment), and the AB may uphold, modify, or reverse — it has NO remand authority.",
+    tags: ["DSU Art.17上訴", "無發回更審權"]
   }
 ];
