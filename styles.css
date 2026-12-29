@@ -1349,15 +1349,267 @@ button, a, label, input, select {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 7px;
   background: var(--surface);
   border: 1px solid var(--border);
   font-size: 12.5px;
+  font-family: inherit;
+  color: inherit;
+}
+
+.hint-chip.is-clickable {
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+
+.hint-chip.is-clickable:hover {
+  border-color: var(--navy);
+  background: var(--navy-soft);
+}
+
+.hint-chip.is-saved {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+}
+
+.hint-chip-star {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.hint-chip.is-saved .hint-chip-star {
+  color: var(--amber);
 }
 
 .hint-chip strong { color: var(--navy); }
 .hint-chip span { color: var(--text-muted); }
+
+/* Click-to-Mark Unfamiliar English Words */
+.word-pick-banner {
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  border-left: 4px solid var(--amber);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.word-pick-banner strong {
+  color: var(--amber);
+}
+
+.pick-word {
+  display: inline;
+  padding: 1px 3px;
+  margin: 0 -1px;
+  border-radius: 5px;
+  cursor: pointer;
+  border-bottom: 1.5px dashed var(--morandi-blue);
+  transition: background 0.12s, color 0.12s;
+}
+
+.pick-word:hover {
+  background: var(--amber-bg);
+  color: var(--navy);
+  border-bottom-color: var(--amber);
+}
+
+.pick-word.is-saved {
+  background: var(--amber-bg);
+  border-bottom: 2px solid var(--amber);
+  color: var(--navy);
+}
+
+.option-btn.is-pick-mode {
+  cursor: default;
+  border-style: dashed;
+}
+
+.option-btn.is-pick-mode:hover {
+  background: var(--surface);
+  border-color: var(--amber-border);
+}
+
+/* Vocabulary Modal */
+.vocab-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(470px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  z-index: 55;
+  padding: 20px 22px;
+}
+
+.vocab-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vocab-modal-head h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--navy);
+}
+
+.vocab-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vocab-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vocab-field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.vocab-source-note {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.vocab-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* My Vocabulary Bank (Memorize Tab) */
+.vocab-quick-add {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr auto;
+  gap: 9px;
+  align-items: center;
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 12px;
+}
+
+.vocab-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--navy);
+  border-radius: 12px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.vocab-card.is-mastered {
+  border-left-color: var(--sage);
+  background: var(--card);
+  opacity: 0.84;
+}
+
+.vocab-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vocab-word {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.vocab-meaning {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  cursor: pointer;
+}
+
+.vocab-meaning.is-masked {
+  color: var(--morandi-blue);
+  background: var(--morandi-blue-bg);
+  border-style: dashed;
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.vocab-card-meta {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.vocab-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.fc-save-btn {
+  margin-top: 6px;
+  align-self: flex-end;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.fc-save-btn.is-saved {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+  color: var(--amber);
+}
 
 .options-list {
   display: flex;
@@ -3072,16 +3324,41 @@ button, a, label, input, select {
   .nb-card, .diag-card {
     padding: 14px 13px;
   }
+  .vocab-quick-add {
+    grid-template-columns: 1fr;
+  }
+  .vocab-quick-add .btn {
+    width: 100%;
+    min-height: 42px;
+  }
+  .vocab-modal {
+    padding: 16px 15px;
+  }
+  .vocab-modal-actions .btn {
+    flex: 1;
+    min-height: 42px;
+  }
+  .notebook-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+  }
+  .notebook-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .nb-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
   .diag-card-actions {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
   }
   .diag-card-actions .btn-primary {
     grid-column: 1 / -1;
-  }
-  .nb-tab {
-    padding: 8px 10px;
-    font-size: 13px;
   }
   .glossary-head, .glossary-controls, .glossary-list {
     padding-left: 14px;

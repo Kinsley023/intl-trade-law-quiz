@@ -43,6 +43,8 @@
       mistakes: {},
       // array of qIds
       bookmarks: [],
+      // array of { id, en, zh, source, mastered, addedAt }
+      vocabBank: [],
       // array of manually checked module ids
       manualDoneModules: [],
       // array of past mock exam summaries
@@ -119,8 +121,298 @@
 
   // Notebook & Glossary state
   let notebookTab = "mistakes";
+  let vocabMaskChinese = false;
+  let vocabHideMastered = false;
+  let vocabRevealedIds = new Set();
+  let vocabEditingId = null;
+  let vocabPendingSource = "";
+  let wordPickMode = false;
   let glossaryFilter = "all";
   let toastTimer = null;
+
+  // Built-in offline dictionary for tough English exam words (supplements keywords + glossary + flashcards)
+  const COMMON_LEGAL_WORDS = {
+    derogate: "偏離／減損（暫時不受某項條約義務拘束）",
+    derogates: "偏離／減損（義務）",
+    exhaustive: "窮盡的／封閉列舉的（清單外不算）",
+    "non-exhaustive": "非窮盡的／開放例示的",
+    conjecture: "臆測／推測（無事實根據的猜測）",
+    allegation: "單方面指控／主張（尚未證實）",
+    predecessor: "前身／前任組織",
+    remuneration: "補償金／報酬（TRIPS Art. 31 強制授權補償）",
+    contingent: "以……為條件的／附條件的",
+    prevalent: "普遍的／盛行的",
+    prohibitive: "禁止性的（高到讓人買不起的稅率）",
+    arbitrary: "恣意的／武斷的",
+    unjustifiable: "不當的／無正當理由的",
+    disguised: "偽裝的／變相的",
+    substantive: "實體的（相對於程序的）",
+    permissible: "被允許的／合法的",
+    proprietary: "專屬的／專有的（智慧財產）",
+    undisclosed: "未公開的／保密的",
+    undertaking: "企業／營業主體；或「承諾／具結」",
+    undertakings: "企業／營業主體；或「價格具結」",
+    predatory: "掠奪性的（故意壓價趕走對手）",
+    concession: "減讓／讓步（關稅承諾）",
+    concessions: "關稅減讓承諾",
+    ceiling: "天花板／上限",
+    reciprocity: "互惠原則",
+    unilateral: "單邊的／單方面的",
+    multilateral: "多邊的（全體會員參與）",
+    plurilateral: "複邊的（僅部分自願會員參與）",
+    accession: "入會／加入條約",
+    waiver: "義務豁免（特准暫免遵守）",
+    consensus: "共識決（無人正式反對即通過）",
+    retaliation: "報復措施（中止減讓）",
+    remand: "發回更審（上訴機構無此權限）",
+    standing: "當事人適格／訴訟資格",
+    jurisdiction: "管轄權",
+    provisional: "暫時性的／臨時的",
+    definitive: "確定性的／終局的",
+    affirmative: "肯定的（初判／終判認定成立）",
+    attribution: "歸責／歸因",
+    "non-attribution": "不歸責原則（不能把其他原因算在進口頭上）",
+    specificity: "特定性（補貼僅針對特定企業／產業／地區）",
+    adverse: "不利的／負面的",
+    prejudice: "損害／嚴重損害（serious prejudice）",
+    unforeseen: "無法預見的",
+    prudential: "審慎監理的（確保金融體系穩定）",
+    counterfeiting: "仿冒（商標仿冒）",
+    piracy: "盜版（著作權盜版）",
+    infringement: "侵權行為",
+    willful: "故意的",
+    wilful: "故意的",
+    compulsory: "強制的（如 compulsory license 強制授權）",
+    exhaustion: "權利耗盡（平行輸入議題）",
+    parallel: "平行的（parallel imports 平行輸入／水貨）",
+    diagnostic: "診斷的",
+    therapeutic: "治療的",
+    surgical: "外科手術的",
+    nullification: "剝奪／無效化（條約利益）",
+    impairment: "減損（條約利益）",
+    chapeau: "前言／本文（Art. XX 開頭防濫用條款）",
+    autarky: "自給自足／閉關自守（無貿易狀態）",
+    oligopolistic: "寡占的",
+    endowments: "稟賦（天然擁有的土地／勞力／資本）",
+    tariffication: "關稅化（把配額改為關稅）",
+    escalation: "升級（tariff escalation 關稅升級）",
+    harmonization: "調和化／標準一致化",
+    conformity: "符合性／合格評定",
+    precautionary: "預防性的（科學證據不足時）",
+    sanitary: "衛生檢疫的（人與動物健康）",
+    phytosanitary: "植物檢疫的（植物健康）",
+    contaminants: "污染物",
+    toxins: "毒素",
+    additives: "添加物",
+    quarantine: "檢疫／隔離",
+    epidemic: "流行病／疫病",
+    nutritious: "有營養的",
+    sovereignty: "國家主權",
+    encroaches: "侵蝕／侵犯",
+    exploitation: "剝削／利用",
+    inequality: "不平等／貧富差距",
+    diversification: "多角化／多樣化",
+    provisions: "條文／規定",
+    prevails: "優先適用／凌駕",
+    annexed: "附屬於……的",
+    integral: "不可分割的／構成整體一部的",
+    stipulates: "明文規定",
+    accorded: "給予／賦予（待遇）",
+    favourable: "有利的／優惠的",
+    favorable: "有利的／優惠的",
+    substitutable: "可替代的",
+    legitimate: "正當的／合法的",
+    rationale: "根本理由／法理依據",
+    comprise: "包含／由……組成",
+    pertaining: "屬於／與……有關的",
+    condemn: "譴責",
+    contemplates: "設想／規定",
+    constructed: "推算的（constructed value 推算價格）",
+    exempted: "豁免的／免除的",
+    threshold: "門檻／標準",
+    criteria: "標準／要件（複數）",
+    eligible: "有資格的／符合條件的",
+    perceptible: "可感知的",
+    overhauled: "徹底翻修／全面重建",
+    avail: "利用／享有（過渡期等權利）",
+    transitional: "過渡時期的",
+    generic: "學名藥／非專利藥",
+    patent: "專利",
+    trademark: "商標",
+    copyright: "著作權",
+    geographical: "地理的（geographical indications 地理標示）",
+    indications: "標示",
+    sole: "唯一的（sole cause 唯一原因）",
+    margin: "差額／幅度（margin of dumping 傾銷差額）",
+    surge: "激增／暴增",
+    subsidies: "補貼",
+    subsidy: "補貼",
+    countervailing: "平衡的（countervailing duties 平衡稅）",
+    safeguard: "防衛措施（針對公平貿易進口激增）",
+    safeguards: "防衛措施",
+    dumping: "傾銷（低於正常價格出口）",
+    quota: "配額（數量限制）",
+    quotas: "配額",
+    tariff: "關稅",
+    tariffs: "關稅",
+    bound: "約束的（bound tariff 關稅上限）",
+    unbound: "未約束的／不作承諾的",
+    applied: "實際執行的（applied tariff）",
+    schedule: "減讓表／承諾表",
+    schedules: "減讓表／承諾表",
+    licensing: "許可制（自動／非自動輸入許可）",
+    discrimination: "歧視／差別待遇",
+    protectionism: "保護主義",
+    domestic: "國內的／本國的",
+    bilateral: "雙邊的（兩國之間）",
+    regional: "區域的",
+    customs: "海關／關稅",
+    valuation: "估價（海關估價）",
+    origin: "原產地",
+    mandatory: "強制性的",
+    voluntary: "自願性的",
+    enforcement: "執法／強制執行",
+    maintenance: "維持（權利維持）",
+    acquisition: "取得（權利取得）",
+    availability: "可取得性",
+    mandates: "授權／任務（談判授權）",
+    disciplines: "紀律／規範",
+    integrity: "穩健性／完整性",
+    monetary: "貨幣的",
+    incentives: "誘因／獎勵",
+    statutory: "法定的",
+    retroactively: "溯及既往地",
+    prospective: "面向未來的（不溯及既往）",
+    remedies: "救濟措施",
+    remedy: "救濟措施"
+  };
+
+  // Build unified offline lookup map (Glossary + Module terms + Flashcards + Question keywords + Common Legal Words)
+  const OFFLINE_WORD_DICT = new Map();
+  Object.entries(COMMON_LEGAL_WORDS).forEach(([k, v]) => OFFLINE_WORD_DICT.set(k.toLowerCase(), v));
+  ALL_BANK_QUESTIONS.forEach(q => {
+    (q.keywords || []).forEach(([en, zh]) => {
+      const key = String(en).trim().toLowerCase();
+      if (key && zh) OFFLINE_WORD_DICT.set(key, zh);
+    });
+  });
+  MODULES.forEach(m => {
+    (m.terms || []).forEach(([en, zh]) => {
+      const key = String(en).trim().toLowerCase();
+      if (key && zh) OFFLINE_WORD_DICT.set(key, zh);
+    });
+  });
+  Object.values(CONCEPT_CARDS).forEach(cc => {
+    (cc.flashcards || []).forEach(fc => {
+      const key = String(fc.term).trim().toLowerCase();
+      if (key && fc.zh) OFFLINE_WORD_DICT.set(key, fc.zh);
+    });
+  });
+  GLOSSARY.forEach(g => {
+    const key = String(g.title).trim().toLowerCase();
+    if (key && g.desc) OFFLINE_WORD_DICT.set(key, g.desc);
+  });
+
+  function lookupWordZh(word) {
+    const raw = String(word || "").trim().toLowerCase();
+    if (!raw) return "";
+    if (OFFLINE_WORD_DICT.has(raw)) return OFFLINE_WORD_DICT.get(raw);
+    // Try basic singular/stem match (s, es, ed, ing)
+    const variants = [
+      raw.replace(/ies$/, "y"),
+      raw.replace(/es$/, ""),
+      raw.replace(/s$/, ""),
+      raw.replace(/ed$/, ""),
+      raw.replace(/ed$/, "e"),
+      raw.replace(/ing$/, ""),
+      raw.replace(/ing$/, "e")
+    ];
+    for (const v of variants) {
+      if (v.length >= 3 && OFFLINE_WORD_DICT.has(v)) return OFFLINE_WORD_DICT.get(v);
+    }
+    // Partial phrase match from question keywords / glossary
+    for (const [k, v] of OFFLINE_WORD_DICT.entries()) {
+      if (raw.length >= 4 && (k.startsWith(raw + " ") || k.includes(" " + raw + " ") || k.endsWith(" " + raw) || k.includes("(" + raw + ")"))) {
+        return v;
+      }
+    }
+    return "";
+  }
+
+  function isWordInVocab(en) {
+    const key = String(en || "").trim().toLowerCase();
+    return (progress.vocabBank || []).some(item => item.en.trim().toLowerCase() === key);
+  }
+
+  function addOrToggleVocabQuick(en, zh, source) {
+    if (!Array.isArray(progress.vocabBank)) progress.vocabBank = [];
+    const cleanEn = String(en || "").trim();
+    if (!cleanEn) return false;
+    const key = cleanEn.toLowerCase();
+    const idx = progress.vocabBank.findIndex(v => v.en.trim().toLowerCase() === key);
+    if (idx >= 0) {
+      progress.vocabBank.splice(idx, 1);
+      saveProgress();
+      updateGlobalCounters();
+      showToast(`已從「我要背的單字」移除：${cleanEn}`);
+      return false;
+    }
+    progress.vocabBank.unshift({
+      id: "v_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+      en: cleanEn,
+      zh: String(zh || lookupWordZh(cleanEn) || "").trim(),
+      source: source || "",
+      mastered: false,
+      addedAt: new Date().toLocaleDateString("zh-TW", { month: "2-digit", day: "2-digit" })
+    });
+    saveProgress();
+    updateGlobalCounters();
+    showToast(`★ 已收進「我要背的單字」：${cleanEn}`);
+    return true;
+  }
+
+  function openVocabModal(word, presetZh, source, editingId) {
+    vocabEditingId = editingId || null;
+    vocabPendingSource = source || "";
+    const cleanWord = String(word || "").trim();
+    const existing = editingId
+      ? (progress.vocabBank || []).find(v => v.id === editingId)
+      : (progress.vocabBank || []).find(v => v.en.trim().toLowerCase() === cleanWord.toLowerCase());
+
+    $("vocabModalTitle").textContent = existing ? "編輯必背單字與筆記" : "標記看不懂的英文單字";
+    $("vocabInputEn").value = existing ? existing.en : cleanWord;
+    const autoZh = presetZh || lookupWordZh(cleanWord);
+    $("vocabInputZh").value = existing ? existing.zh : autoZh;
+    $("vocabSourcePreview").textContent = existing && existing.source
+      ? `出處：${existing.source}`
+      : (vocabPendingSource ? `出處：${vocabPendingSource}` : "提示：之後可在「錯題本與書籤 → 🔤 我要背的單字」集中背誦與遮罩自測");
+    $("btnSaveVocabModal").textContent = existing ? "✓ 更新單字筆記" : "★ 收進「我要背的單字」";
+
+    $("vocabModalBackdrop").classList.remove("hidden");
+    $("vocabModal").classList.remove("hidden");
+    setTimeout(() => {
+      if ($("vocabInputEn").value && !$("vocabInputZh").value) $("vocabInputZh").focus();
+      else $("vocabInputEn").focus();
+    }, 40);
+  }
+
+  function closeVocabModal() {
+    $("vocabModalBackdrop").classList.add("hidden");
+    $("vocabModal").classList.add("hidden");
+    vocabEditingId = null;
+  }
+
+  function renderPickableText(str) {
+    // Tokenize English words safely while preserving punctuation & HTML escaping
+    const tokens = String(str || "").split(/([A-Za-z][A-Za-z0-9'-]*)/g);
+    return tokens.map(tok => {
+      if (/^[A-Za-z][A-Za-z0-9'-]*$/.test(tok) && tok.length >= 2) {
+        const saved = isWordInVocab(tok);
+        return `<span class="pick-word ${saved ? "is-saved" : ""}" data-pick-word="${escHtml(tok)}" role="button" tabindex="0">${escHtml(tok)}</span>`;
+      }
+      return escHtml(tok);
+    }).join("");
+  }
 
   // ---------------- Helpers ----------------
   const $ = id => document.getElementById(id);
@@ -313,7 +605,8 @@
 
   function updateGlobalCounters() {
     const mistakeCount = Object.keys(progress.mistakes).length;
-    $("navMistakeCount").textContent = mistakeCount;
+    const unmasteredVocab = (progress.vocabBank || []).filter(v => !v.mastered).length;
+    $("navMistakeCount").textContent = mistakeCount + unmasteredVocab;
   }
 
   // ---------------- VIEW 1: DASHBOARD ----------------
@@ -724,12 +1017,27 @@
             <div class="flip-back-term">${escHtml(fc.term)}</div>
             <p class="flip-back-zh">${escHtml(fc.zh)}</p>
             <div class="flip-back-cue"><strong>🎯 考點線索：</strong>${escHtml(fc.cue)}</div>
+            <button type="button" class="fc-save-btn ${isWordInVocab(fc.term) ? "is-saved" : ""}" data-fc-save="${idx}">
+              ${isWordInVocab(fc.term) ? "★ 已收進必背單字" : "☆ 收進我要背的單字"}
+            </button>
           </div>
         </div>
       </button>
     `).join("");
 
     updateFlipCounter(data.flashcards.length);
+
+    fcGrid.querySelectorAll("[data-fc-save]").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const idx = Number(btn.getAttribute("data-fc-save"));
+        const fc = data.flashcards[idx];
+        if (!fc) return;
+        const added = addOrToggleVocabQuick(fc.term, `${fc.zh}（考點：${fc.cue}）`, `知識圖卡 ${m.code}`);
+        btn.classList.toggle("is-saved", added);
+        btn.textContent = added ? "★ 已收進必背單字" : "☆ 收進我要背的單字";
+      });
+    });
 
     fcGrid.querySelectorAll(".flip-card").forEach(card => {
       card.addEventListener("click", () => {
@@ -880,6 +1188,7 @@
     $("practiceDrawer").classList.add("hidden");
     $("practiceSummaryCard").classList.add("hidden");
     $("practiceQuestionCard").classList.remove("hidden");
+    wordPickMode = false;
     $("btnPracticeBack").textContent = getReturnLabel(practice.returnView);
     switchView("practice");
     renderPracticeQuestion();
@@ -1043,8 +1352,20 @@
     $("practicePlainText").textContent = qZhText;
     $("practicePlainPanel").classList.toggle("hidden", !(showQZh && qZhText));
 
-    // Stem
-    $("practiceQuestion").textContent = q.question;
+    // Word Pick Mode button & banner
+    const pickBtn = $("btnWordPickMode");
+    pickBtn.classList.toggle("active", wordPickMode);
+    pickBtn.textContent = wordPickMode ? "🖍️ 標記生字：開" : "🖍️ 標記生字";
+    $("wordPickBanner").classList.toggle("hidden", !wordPickMode);
+
+    // Stem (normal text OR clickable English words in Word Pick Mode)
+    const stemEl = $("practiceQuestion");
+    const qSourceLabel = q.isPastQuiz ? `小考(${q.quiz}) Q${q.num}` : `${mod ? mod.code : ""} ${q.id.toUpperCase()}`;
+    if (wordPickMode) {
+      stemEl.innerHTML = renderPickableText(q.question);
+    } else {
+      stemEl.textContent = q.question;
+    }
 
     // Keywords hint
     renderPracticeHints();
@@ -1054,7 +1375,7 @@
     optZhBtn.classList.toggle("active-blue", progress.showOptionZh);
     optZhBtn.textContent = progress.showOptionZh ? "🈶 選項翻譯：開" : "🈶 選項翻譯：關";
 
-    // Options (supports single-choice 3–5 options AND multi-select, with toggleable ZH translation!)
+    // Options (supports single-choice 3–5 options AND multi-select, with toggleable ZH translation & word pick!)
     const multi = isMultiQuestion(q);
     const showOptZh = Boolean(progress.showOptionZh);
     const optList = $("practiceOptions");
@@ -1062,6 +1383,7 @@
 
     optList.innerHTML = q.options.map((opt, idx) => {
       let cls = "option-btn";
+      if (wordPickMode) cls += " is-pick-mode";
       if (multi) {
         if (hasAnswered) {
           const picked = Array.isArray(chosen) && chosen.includes(idx);
@@ -1080,18 +1402,28 @@
         ? (practice.pendingMulti.includes(idx) ? "✓" : LETTERS[idx])
         : LETTERS[idx];
       const zhText = showOptZh ? getOptionZh(q, idx) : "";
+      const enHtml = wordPickMode ? renderPickableText(opt) : escHtml(opt);
       return `
-        <button class="${cls}" data-opt-idx="${idx}" ${hasAnswered ? "disabled" : ""}>
+        <button class="${cls}" data-opt-idx="${idx}" ${hasAnswered && !wordPickMode ? "disabled" : ""}>
           <span class="option-letter">${badgeLabel}</span>
           <span class="option-content">
-            <span class="option-en">${escHtml(opt)}</span>
+            <span class="option-en">${enHtml}</span>
             ${zhText ? `<span class="option-zh">${escHtml(zhText)}</span>` : ""}
           </span>
         </button>
       `;
     }).join("");
 
-    if (!hasAnswered) {
+    if (wordPickMode) {
+      $("practiceQuestionCard").querySelectorAll("[data-pick-word]").forEach(span => {
+        span.addEventListener("click", e => {
+          e.stopPropagation();
+          e.preventDefault();
+          const w = span.getAttribute("data-pick-word");
+          openVocabModal(w, "", qSourceLabel);
+        });
+      });
+    } else if (!hasAnswered) {
       optList.querySelectorAll(".option-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const idx = Number(btn.getAttribute("data-opt-idx"));
@@ -1166,9 +1498,27 @@
       return;
     }
     panel.classList.remove("hidden");
-    $("practiceHintChips").innerHTML = q.keywords
-      .map(([en, zh]) => `<span class="hint-chip"><strong>${escHtml(en)}</strong><span>${escHtml(zh)}</span></span>`)
+    const mod = MODULE_MAP.get(q.module);
+    const srcLabel = q.isPastQuiz ? `小考(${q.quiz}) Q${q.num}` : `${mod ? mod.code : ""} ${q.id.toUpperCase()}`;
+    const chipsEl = $("practiceHintChips");
+    chipsEl.innerHTML = q.keywords
+      .map(([en, zh], idx) => {
+        const saved = isWordInVocab(en);
+        return `<button type="button" class="hint-chip is-clickable ${saved ? "is-saved" : ""}" data-kw-save="${idx}" title="點擊收藏／取消「我要背的單字」">
+          <span class="hint-chip-star">${saved ? "★" : "☆"}</span>
+          <strong>${escHtml(en)}</strong>
+          <span>${escHtml(zh)}</span>
+        </button>`;
+      })
       .join("");
+    chipsEl.querySelectorAll("[data-kw-save]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const pair = q.keywords[Number(btn.getAttribute("data-kw-save"))];
+        if (!pair) return;
+        addOrToggleVocabQuick(pair[0], pair[1], srcLabel);
+        renderPracticeHints();
+      });
+    });
   }
 
   function selectPracticeOption(optIdx) {
@@ -1856,10 +2206,12 @@
   function renderNotebook() {
     const mistakeIds = Object.keys(progress.mistakes).filter(id => QUESTION_MAP.has(id));
     const bookmarkIds = progress.bookmarks.filter(id => QUESTION_MAP.has(id));
+    const vocabList = Array.isArray(progress.vocabBank) ? progress.vocabBank : [];
     const diag = buildMistakeDiagnosisData(mistakeIds);
 
     $("nbMistakeCount").textContent = mistakeIds.length;
     $("nbDiagCount").textContent = diag.groups.length;
+    $("nbVocabCount").textContent = vocabList.filter(v => !v.mastered).length;
     $("nbBookmarkCount").textContent = bookmarkIds.length;
 
     document.querySelectorAll(".nb-tab").forEach(tab => {
@@ -1868,6 +2220,179 @@
 
     const actionBar = $("nbActionBar");
     const listEl = $("nbList");
+
+    // Tab: My Vocabulary Bank (Words I need to memorize!)
+    if (notebookTab === "vocab") {
+      const unmasteredCount = vocabList.filter(v => !v.mastered).length;
+      const filteredVocab = vocabHideMastered ? vocabList.filter(v => !v.mastered) : vocabList;
+
+      actionBar.innerHTML = `
+        <div style="font-size:13.5px;color:var(--text-muted);">
+          共收藏 <strong>${vocabList.length}</strong> 個單字（待背熟 <strong>${unmasteredCount}</strong> 個）
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" id="btnVocabMaskToggle">
+            ${vocabMaskChinese ? "👁️ 顯示全部中文" : "👁️ 隱藏中文自測"}
+          </button>
+          <button class="btn btn-ghost btn-sm" id="btnVocabFilterMastered">
+            ${vocabHideMastered ? "顯示全部單字" : "只看待背熟"}
+          </button>
+          ${vocabList.length ? `<button class="btn btn-ghost btn-sm" id="btnCopyVocabList">📋 複製單字表</button>` : ""}
+          ${vocabList.length ? `<button class="btn btn-ghost btn-sm danger-text" id="btnClearVocab">清空單字本</button>` : ""}
+        </div>
+      `;
+
+      $("btnVocabMaskToggle").addEventListener("click", () => {
+        vocabMaskChinese = !vocabMaskChinese;
+        vocabRevealedIds.clear();
+        renderNotebook();
+      });
+      $("btnVocabFilterMastered").addEventListener("click", () => {
+        vocabHideMastered = !vocabHideMastered;
+        renderNotebook();
+      });
+      if ($("btnCopyVocabList")) {
+        $("btnCopyVocabList").addEventListener("click", () => {
+          const lines = ["【Intl Trade Law 我要背的英文單字表】", ""];
+          vocabList.forEach((v, i) => {
+            lines.push(`${i + 1}. ${v.en}${v.mastered ? " [已背熟]" : ""} — ${v.zh || "（待補中文）"}${v.source ? `（${v.source}）` : ""}`);
+          });
+          copyTextToClipboard(lines.join("\n")).then(ok => {
+            showToast(ok ? "已複製必背單字表！可直接貼進備忘錄 📋" : "複製失敗，請手動選取複製");
+          });
+        });
+      }
+      if ($("btnClearVocab")) {
+        $("btnClearVocab").addEventListener("click", () => {
+          if (!window.confirm("確定要清空所有「我要背的單字」嗎？")) return;
+          progress.vocabBank = [];
+          saveProgress();
+          updateGlobalCounters();
+          renderNotebook();
+          showToast("已清空單字本");
+        });
+      }
+
+      const quickAddHtml = `
+        <form class="vocab-quick-add" id="vocabQuickAddForm">
+          <input type="text" id="quickVocabEn" class="search-input" placeholder="手動輸入英文單字／片語（如 derogate）..." />
+          <input type="text" id="quickVocabZh" class="search-input" placeholder="中文意思（留空則自動查內建字典）..." />
+          <button type="submit" class="btn btn-primary btn-sm">＋ 加入必背</button>
+        </form>
+      `;
+
+      if (!filteredVocab.length) {
+        listEl.innerHTML = quickAddHtml + (vocabList.length
+          ? `<div class="empty-state"><h3>🎉 太強了！全部單字都已經標記「已背熟」！</h3><p>點上方「顯示全部單字」可再次總複習。</p></div>`
+          : `<div class="empty-state">
+              <h3>還沒有標記任何必背單字</h3>
+              <p>刷題時點右上角 <strong>「🖍️ 標記生字」</strong> 即可點擊題目或選項裡任何看不懂的英文單字收進來；也可以直接點關鍵詞膠囊、知識圖卡或上方快速新增！</p>
+            </div>`);
+      } else {
+        listEl.innerHTML = quickAddHtml + `<div class="vocab-grid">` + filteredVocab.map(v => {
+          const masked = vocabMaskChinese && !vocabRevealedIds.has(v.id);
+          const meaningText = v.zh || "（尚未填寫中文解釋，點下方「編輯筆記」可補上）";
+          return `
+            <article class="vocab-card ${v.mastered ? "is-mastered" : ""}">
+              <div class="vocab-card-head">
+                <div class="vocab-word">${escHtml(v.en)}</div>
+                <span class="badge ${v.mastered ? "badge-done" : "badge-hl"}">${v.mastered ? "✓ 已背熟" : "待背熟"}</span>
+              </div>
+              <div class="vocab-meaning ${masked ? "is-masked" : ""}" data-vocab-reveal="${escHtml(v.id)}" title="${masked ? "點擊顯示中文解釋" : ""}">
+                ${masked ? "🙈 點擊偷看中文解釋" : escHtml(meaningText)}
+              </div>
+              <div class="vocab-card-meta">
+                ${v.source ? `出處：${escHtml(v.source)}` : "手動加入"}${v.addedAt ? ` · ${escHtml(v.addedAt)}` : ""}
+              </div>
+              <div class="vocab-card-actions">
+                <button type="button" class="btn btn-sm ${v.mastered ? "btn-ghost" : "btn-secondary"}" data-vocab-master="${escHtml(v.id)}">
+                  ${v.mastered ? "↺ 移回待背" : "✓ 我背起來了"}
+                </button>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-ghost btn-sm" data-vocab-edit="${escHtml(v.id)}">編輯</button>
+                  <button type="button" class="btn btn-ghost btn-sm danger-text" data-vocab-del="${escHtml(v.id)}">移除</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      const quickForm = $("vocabQuickAddForm");
+      if (quickForm) {
+        quickForm.addEventListener("submit", e => {
+          e.preventDefault();
+          const enVal = ($("quickVocabEn").value || "").trim();
+          const zhVal = ($("quickVocabZh").value || "").trim();
+          if (!enVal) {
+            showToast("請先輸入英文單字或片語！");
+            return;
+          }
+          const key = enVal.toLowerCase();
+          const existing = (progress.vocabBank || []).find(v => v.en.trim().toLowerCase() === key);
+          if (existing) {
+            if (zhVal) existing.zh = zhVal;
+            existing.mastered = false;
+            showToast(`已更新單字：${enVal}`);
+          } else {
+            progress.vocabBank.unshift({
+              id: "v_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+              en: enVal,
+              zh: zhVal || lookupWordZh(enVal),
+              source: "手動新增",
+              mastered: false,
+              addedAt: new Date().toLocaleDateString("zh-TW", { month: "2-digit", day: "2-digit" })
+            });
+            showToast(`★ 已收進「我要背的單字」：${enVal}`);
+          }
+          saveProgress();
+          updateGlobalCounters();
+          renderNotebook();
+        });
+      }
+
+      listEl.querySelectorAll("[data-vocab-reveal]").forEach(el => {
+        el.addEventListener("click", () => {
+          if (!vocabMaskChinese) return;
+          const id = el.getAttribute("data-vocab-reveal");
+          if (vocabRevealedIds.has(id)) vocabRevealedIds.delete(id);
+          else vocabRevealedIds.add(id);
+          renderNotebook();
+        });
+      });
+
+      listEl.querySelectorAll("[data-vocab-master]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-vocab-master");
+          const item = (progress.vocabBank || []).find(v => v.id === id);
+          if (!item) return;
+          item.mastered = !item.mastered;
+          saveProgress();
+          updateGlobalCounters();
+          renderNotebook();
+          showToast(item.mastered ? `太棒了！已背熟：${item.en} ✓` : `已移回待背清單：${item.en}`);
+        });
+      });
+
+      listEl.querySelectorAll("[data-vocab-edit]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-vocab-edit");
+          openVocabModal("", "", "", id);
+        });
+      });
+
+      listEl.querySelectorAll("[data-vocab-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-vocab-del");
+          progress.vocabBank = (progress.vocabBank || []).filter(v => v.id !== id);
+          saveProgress();
+          updateGlobalCounters();
+          renderNotebook();
+          showToast("已移除該單字");
+        });
+      });
+      return;
+    }
 
     // Tab: Real-Time Mistake Knowledge-Point Diagnosis
     if (notebookTab === "diagnosis") {
@@ -1913,11 +2438,18 @@
       const vocabHtml = diag.vocabList.length ? `
         <div class="diag-vocab-panel">
           <div class="diag-vocab-head">
-            <h3>🔤 錯題必背英文關鍵字總表（共 ${diag.vocabList.length} 個，去重複彙整）</h3>
+            <h3>🔤 錯題必背英文關鍵字總表（共 ${diag.vocabList.length} 個，點任一詞收進「我要背的單字」★）</h3>
             <span class="badge badge-morandi">專背會卡住你的法條詞</span>
           </div>
           <div class="hint-chips">
-            ${diag.vocabList.map(([en, zh]) => `<span class="hint-chip"><strong>${escHtml(en)}</strong><span>${escHtml(zh)}</span></span>`).join("")}
+            ${diag.vocabList.map(([en, zh], idx) => {
+              const saved = isWordInVocab(en);
+              return `<button type="button" class="hint-chip is-clickable ${saved ? "is-saved" : ""}" data-diag-kw="${idx}">
+                <span class="hint-chip-star">${saved ? "★" : "☆"}</span>
+                <strong>${escHtml(en)}</strong>
+                <span>${escHtml(zh)}</span>
+              </button>`;
+            }).join("")}
           </div>
         </div>
       ` : "";
@@ -1973,6 +2505,15 @@
       }).join("");
 
       listEl.innerHTML = vocabHtml + cardsHtml;
+
+      listEl.querySelectorAll("[data-diag-kw]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const pair = diag.vocabList[Number(btn.getAttribute("data-diag-kw"))];
+          if (!pair) return;
+          addOrToggleVocabQuick(pair[0], pair[1], "錯題弱點關鍵字");
+          renderNotebook();
+        });
+      });
 
       listEl.querySelectorAll("[data-diag-guide]").forEach(btn => {
         btn.addEventListener("click", () => openModuleGuide(Number(btn.getAttribute("data-diag-guide")), "notebook"));
@@ -2121,15 +2662,32 @@
       return;
     }
 
-    el.innerHTML = items.map(item => `
-      <div class="gl-item">
-        <div class="gl-item-head">
-          <strong>${escHtml(item.title)}</strong>
-          <span class="badge ${item.type === "case" ? "badge-hl" : "badge-morandi"}">${escHtml(item.tag)}</span>
+    el.innerHTML = items.map((item, idx) => {
+      const saved = isWordInVocab(item.title);
+      return `
+        <div class="gl-item">
+          <div class="gl-item-head">
+            <strong>${escHtml(item.title)}</strong>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="badge ${item.type === "case" ? "badge-hl" : "badge-morandi"}">${escHtml(item.tag)}</span>
+              <button type="button" class="fc-save-btn ${saved ? "is-saved" : ""}" style="margin-top:0;" data-gl-save="${idx}">
+                ${saved ? "★ 已收必背" : "☆ 必背"}
+              </button>
+            </div>
+          </div>
+          <p>${escHtml(item.desc)}</p>
         </div>
-        <p>${escHtml(item.desc)}</p>
-      </div>
-    `).join("");
+      `;
+    }).join("");
+
+    el.querySelectorAll("[data-gl-save]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = items[Number(btn.getAttribute("data-gl-save"))];
+        if (!item) return;
+        addOrToggleVocabQuick(item.title, item.desc, "辭典／判例速查");
+        renderGlossaryList();
+      });
+    });
   }
 
   // ---------------- Wire Up Event Listeners ----------------
@@ -2326,6 +2884,55 @@
       $("practiceDrawer").classList.toggle("hidden");
     });
 
+    // Word Pick Mode & Vocab Modal controls
+    $("btnWordPickMode").addEventListener("click", () => {
+      wordPickMode = !wordPickMode;
+      renderPracticeQuestion();
+      if (wordPickMode) showToast("已開啟標記生字模式：直接點看不懂的英文單字！");
+    });
+    $("btnExitWordPick").addEventListener("click", () => {
+      wordPickMode = false;
+      renderPracticeQuestion();
+    });
+    $("btnCloseVocabModal").addEventListener("click", closeVocabModal);
+    $("btnCancelVocabModal").addEventListener("click", closeVocabModal);
+    $("vocabModalBackdrop").addEventListener("click", closeVocabModal);
+    $("btnSaveVocabModal").addEventListener("click", () => {
+      const enVal = ($("vocabInputEn").value || "").trim();
+      const zhVal = ($("vocabInputZh").value || "").trim();
+      if (!enVal) {
+        showToast("請輸入英文單字或片語！");
+        return;
+      }
+      if (!Array.isArray(progress.vocabBank)) progress.vocabBank = [];
+      const key = enVal.toLowerCase();
+      let target = vocabEditingId
+        ? progress.vocabBank.find(v => v.id === vocabEditingId)
+        : progress.vocabBank.find(v => v.en.trim().toLowerCase() === key);
+
+      if (target) {
+        target.en = enVal;
+        target.zh = zhVal;
+        target.mastered = false;
+        showToast(`✓ 已更新單字筆記：${enVal}`);
+      } else {
+        progress.vocabBank.unshift({
+          id: "v_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          en: enVal,
+          zh: zhVal,
+          source: vocabPendingSource || "",
+          mastered: false,
+          addedAt: new Date().toLocaleDateString("zh-TW", { month: "2-digit", day: "2-digit" })
+        });
+        showToast(`★ 已收進「我要背的單字」：${enVal}`);
+      }
+      saveProgress();
+      updateGlobalCounters();
+      closeVocabModal();
+      if (currentView === "practice") renderPracticeQuestion();
+      if (currentView === "notebook") renderNotebook();
+    });
+
     const toggleQuestionZh = () => {
       progress.showQuestionZh = !progress.showQuestionZh;
       saveProgress();
@@ -2503,7 +3110,7 @@
     });
 
     $("btnResetProgress").addEventListener("click", () => {
-      if (!window.confirm("確定要清除所有作答紀錄、模組完成狀態、錯題本、書籤與模擬考紀錄嗎？此動作無法復原。")) return;
+      if (!window.confirm("確定要清除所有作答紀錄、模組完成狀態、錯題本、書籤、必背單字本與模擬考紀錄嗎？此動作無法復原。")) return;
       const keepTheme = progress.theme;
       const keepHints = progress.showHints;
       const keepQZh = progress.showQuestionZh;
@@ -2535,6 +3142,18 @@
 
     // Keyboard shortcuts
     document.addEventListener("keydown", e => {
+      const vocabModalOpen = !$("vocabModal").classList.contains("hidden");
+      if (e.key === "Escape" && vocabModalOpen) {
+        closeVocabModal();
+        return;
+      }
+      if (vocabModalOpen) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          $("btnSaveVocabModal").click();
+        }
+        return;
+      }
       const glossaryOpen = !$("glossaryDrawer").classList.contains("hidden");
       if (e.key === "Escape" && glossaryOpen) {
         closeGlossary();
@@ -2548,6 +3167,17 @@
       if (currentView === "practice" && !practice.showingSummary) {
         const map = { "1": 0, "2": 1, "3": 2, "4": 3, "5": 4, a: 0, b: 1, c: 2, d: 3, e: 4 };
         const curQ = practice.questions[practice.index];
+        if (key === "v") {
+          $("btnWordPickMode").click();
+          return;
+        }
+        if (wordPickMode) {
+          if (e.key === "Escape") {
+            wordPickMode = false;
+            renderPracticeQuestion();
+          }
+          return;
+        }
         if (key === "h") {
           progress.showHints = !progress.showHints;
           saveProgress();
