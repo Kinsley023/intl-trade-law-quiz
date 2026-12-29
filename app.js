@@ -330,10 +330,10 @@
     for (const v of variants) {
       if (v.length >= 3 && OFFLINE_WORD_DICT.has(v)) return OFFLINE_WORD_DICT.get(v);
     }
-    // Partial phrase match from question keywords / glossary
+    // Partial phrase match from question keywords / glossary (clearly labeled so single words aren't misread)
     for (const [k, v] of OFFLINE_WORD_DICT.entries()) {
-      if (raw.length >= 4 && (k.startsWith(raw + " ") || k.includes(" " + raw + " ") || k.endsWith(" " + raw) || k.includes("(" + raw + ")"))) {
-        return v;
+      if (raw.length >= 5 && (k.startsWith(raw + " ") || k.includes(" " + raw + " ") || k.endsWith(" " + raw) || k.includes("(" + raw + ")"))) {
+        return `相關片語「${k}」：${v}`;
       }
     }
     return "";
@@ -1403,14 +1403,18 @@
         : LETTERS[idx];
       const zhText = showOptZh ? getOptionZh(q, idx) : "";
       const enHtml = wordPickMode ? renderPickableText(opt) : escHtml(opt);
+      const tag = wordPickMode ? "div" : "button";
+      const extraAttr = wordPickMode
+        ? ""
+        : `type="button" ${hasAnswered ? "disabled" : ""}`;
       return `
-        <button class="${cls}" data-opt-idx="${idx}" ${hasAnswered && !wordPickMode ? "disabled" : ""}>
+        <${tag} class="${cls}" data-opt-idx="${idx}" ${extraAttr}>
           <span class="option-letter">${badgeLabel}</span>
           <span class="option-content">
             <span class="option-en">${enHtml}</span>
             ${zhText ? `<span class="option-zh">${escHtml(zhText)}</span>` : ""}
           </span>
-        </button>
+        </${tag}>
       `;
     }).join("");
 
