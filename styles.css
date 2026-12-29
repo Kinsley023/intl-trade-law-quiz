@@ -1469,6 +1469,30 @@ button, a, label, input, select {
   color: var(--navy);
 }
 
+.vocab-instant-box {
+  background: var(--navy-soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--navy);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.vocab-instant-word {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.vocab-instant-zh {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.5;
+}
+
 .vocab-modal-body {
   display: flex;
   flex-direction: column;

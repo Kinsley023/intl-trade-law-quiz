@@ -287,50 +287,75 @@
     remedy: "救濟措施"
   };
 
-  // Build unified offline lookup map (Glossary + Module terms + Flashcards + Question keywords + Common Legal Words)
+  // Build unified offline lookup map (Full 1,865-word exam dictionary + Glossary + Module terms + Flashcards + Question keywords)
   const OFFLINE_WORD_DICT = new Map();
-  Object.entries(COMMON_LEGAL_WORDS).forEach(([k, v]) => OFFLINE_WORD_DICT.set(k.toLowerCase(), v));
+  Object.entries(window.WORD_DICTIONARY || {}).forEach(([k, v]) => OFFLINE_WORD_DICT.set(k.toLowerCase(), v));
+  Object.entries(COMMON_LEGAL_WORDS).forEach(([k, v]) => {
+    const key = k.toLowerCase();
+    if (!OFFLINE_WORD_DICT.has(key)) OFFLINE_WORD_DICT.set(key, v);
+  });
   ALL_BANK_QUESTIONS.forEach(q => {
     (q.keywords || []).forEach(([en, zh]) => {
       const key = String(en).trim().toLowerCase();
-      if (key && zh) OFFLINE_WORD_DICT.set(key, zh);
+      if (key && zh && !OFFLINE_WORD_DICT.has(key)) OFFLINE_WORD_DICT.set(key, zh);
     });
   });
   MODULES.forEach(m => {
     (m.terms || []).forEach(([en, zh]) => {
       const key = String(en).trim().toLowerCase();
-      if (key && zh) OFFLINE_WORD_DICT.set(key, zh);
+      if (key && zh && !OFFLINE_WORD_DICT.has(key)) OFFLINE_WORD_DICT.set(key, zh);
     });
   });
   Object.values(CONCEPT_CARDS).forEach(cc => {
     (cc.flashcards || []).forEach(fc => {
       const key = String(fc.term).trim().toLowerCase();
-      if (key && fc.zh) OFFLINE_WORD_DICT.set(key, fc.zh);
+      if (key && fc.zh && !OFFLINE_WORD_DICT.has(key)) OFFLINE_WORD_DICT.set(key, fc.zh);
     });
   });
   GLOSSARY.forEach(g => {
     const key = String(g.title).trim().toLowerCase();
-    if (key && g.desc) OFFLINE_WORD_DICT.set(key, g.desc);
+    if (key && g.desc && !OFFLINE_WORD_DICT.has(key)) OFFLINE_WORD_DICT.set(key, g.desc);
   });
 
-  function lookupWordZh(word) {
-    const raw = String(word || "").trim().toLowerCase();
+  function lookupSingleToken(raw) {
     if (!raw) return "";
     if (OFFLINE_WORD_DICT.has(raw)) return OFFLINE_WORD_DICT.get(raw);
-    // Try basic singular/stem match (s, es, ed, ing)
+    const cleaned = raw.replace(/^'+|'+$/g, "").replace(/'s$/, "");
+    if (cleaned && OFFLINE_WORD_DICT.has(cleaned)) return OFFLINE_WORD_DICT.get(cleaned);
+    const base = cleaned || raw;
     const variants = [
-      raw.replace(/ies$/, "y"),
-      raw.replace(/es$/, ""),
-      raw.replace(/s$/, ""),
-      raw.replace(/ed$/, ""),
-      raw.replace(/ed$/, "e"),
-      raw.replace(/ing$/, ""),
-      raw.replace(/ing$/, "e")
+      base.replace(/ies$/, "y"),
+      base.replace(/ied$/, "y"),
+      base.replace(/ves$/, "f"),
+      base.replace(/es$/, ""),
+      base.replace(/s$/, ""),
+      base.replace(/ed$/, ""),
+      base.replace(/ed$/, "e"),
+      base.replace(/([a-z])\1ed$/, "$1"),
+      base.replace(/ing$/, ""),
+      base.replace(/ing$/, "e"),
+      base.replace(/([a-z])\1ing$/, "$1")
     ];
     for (const v of variants) {
-      if (v.length >= 3 && OFFLINE_WORD_DICT.has(v)) return OFFLINE_WORD_DICT.get(v);
+      if (v.length >= 2 && OFFLINE_WORD_DICT.has(v)) return OFFLINE_WORD_DICT.get(v);
     }
-    // Partial phrase match from question keywords / glossary (clearly labeled so single words aren't misread)
+    return "";
+  }
+
+  function lookupWordZh(word) {
+    const raw = String(word || "").trim().toLowerCase().replace(/^['-]+|['-]+$/g, "");
+    if (!raw) return "";
+    const direct = lookupSingleToken(raw);
+    if (direct) return direct;
+    // Handle hyphenated compound words (e.g. non-discriminatory, free-trade, case-by-case)
+    if (raw.includes("-")) {
+      const parts = raw.split("-").filter(Boolean);
+      const translated = parts.map(p => lookupSingleToken(p)).filter(Boolean);
+      if (translated.length) {
+        return translated.map(t => t.split("（")[0]).join(" ＋ ");
+      }
+    }
+    // Partial phrase fallback (clearly labeled)
     for (const [k, v] of OFFLINE_WORD_DICT.entries()) {
       if (raw.length >= 5 && (k.startsWith(raw + " ") || k.includes(" " + raw + " ") || k.endsWith(" " + raw) || k.includes("(" + raw + ")"))) {
         return `相關片語「${k}」：${v}`;
@@ -379,21 +404,29 @@
       ? (progress.vocabBank || []).find(v => v.id === editingId)
       : (progress.vocabBank || []).find(v => v.en.trim().toLowerCase() === cleanWord.toLowerCase());
 
-    $("vocabModalTitle").textContent = existing ? "編輯必背單字與筆記" : "標記看不懂的英文單字";
-    $("vocabInputEn").value = existing ? existing.en : cleanWord;
-    const autoZh = presetZh || lookupWordZh(cleanWord);
-    $("vocabInputZh").value = existing ? existing.zh : autoZh;
+    const displayEn = existing ? existing.en : cleanWord;
+    const autoZh = presetZh || lookupWordZh(displayEn);
+    const displayZh = existing ? (existing.zh || autoZh) : autoZh;
+
+    $("vocabModalTitle").textContent = existing ? "即時翻譯（已收進必背單字）" : "即時中文翻譯";
+    const instantBox = $("vocabInstantBox");
+    if (displayEn) {
+      instantBox.classList.remove("hidden");
+      $("vocabInstantWord").textContent = displayEn;
+      $("vocabInstantZh").textContent = displayZh || "（查無內建詞條，可在下方自行補充中文筆記）";
+    } else {
+      instantBox.classList.add("hidden");
+    }
+
+    $("vocabInputEn").value = displayEn;
+    $("vocabInputZh").value = displayZh;
     $("vocabSourcePreview").textContent = existing && existing.source
       ? `出處：${existing.source}`
-      : (vocabPendingSource ? `出處：${vocabPendingSource}` : "提示：之後可在「錯題本與書籤 → 🔤 我要背的單字」集中背誦與遮罩自測");
+      : (vocabPendingSource ? `出處：${vocabPendingSource}` : "提示：按下右側按鈕即可收進「錯題本與書籤 → 🔤 我要背的單字」集中背誦");
     $("btnSaveVocabModal").textContent = existing ? "✓ 更新單字筆記" : "★ 收進「我要背的單字」";
 
     $("vocabModalBackdrop").classList.remove("hidden");
     $("vocabModal").classList.remove("hidden");
-    setTimeout(() => {
-      if ($("vocabInputEn").value && !$("vocabInputZh").value) $("vocabInputZh").focus();
-      else $("vocabInputEn").focus();
-    }, 40);
   }
 
   function closeVocabModal() {

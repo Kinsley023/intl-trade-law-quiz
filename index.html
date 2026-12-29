@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Intl Trade Law 期末衝刺站 · 6 天 × 19 模組 × 55 題模考</title>
-  <link rel="stylesheet" href="styles.css?v=20261229" />
+  <link rel="stylesheet" href="styles.css?v=20261229b" />
 </head>
 <body>
   <div class="app-shell">
@@ -422,7 +422,7 @@
           </div>
 
           <div class="word-pick-banner hidden" id="wordPickBanner">
-            <span>🖍️ <strong>標記生字模式已開啟：</strong>點擊下方題目或選項中任何看不懂的英文單字，即可收進「我要背的單字」！</span>
+            <span>🖍️ <strong>點字查翻譯／標記生字模式：</strong>點擊題目或選項中任何英文單字，立刻先看中文翻譯，再一鍵收進「我要背的單字」！</span>
             <button type="button" class="btn btn-sm btn-secondary" id="btnExitWordPick">完成標記（恢復作答）</button>
           </div>
 
@@ -756,29 +756,33 @@
     <div class="glossary-list" id="glossaryList"></div>
   </aside>
 
-  <!-- Add/Edit Unfamiliar English Word Modal -->
+  <!-- Add/Edit Unfamiliar English Word Modal (Instant Translation First!) -->
   <div class="drawer-backdrop hidden" id="vocabModalBackdrop"></div>
   <div class="vocab-modal hidden" id="vocabModal" role="dialog" aria-modal="true" aria-labelledby="vocabModalTitle">
     <div class="vocab-modal-head">
       <div>
-        <div class="eyebrow">MY VOCABULARY · 我要背的單字</div>
-        <h3 id="vocabModalTitle">標記看不懂的英文單字</h3>
+        <div class="eyebrow">INSTANT TRANSLATION · 即時查字與標記生字</div>
+        <h3 id="vocabModalTitle">英文單字即時翻譯</h3>
       </div>
       <button type="button" class="icon-btn" id="btnCloseVocabModal" aria-label="關閉視窗">✕</button>
     </div>
+    <div class="vocab-instant-box hidden" id="vocabInstantBox">
+      <div class="vocab-instant-word" id="vocabInstantWord"></div>
+      <div class="vocab-instant-zh" id="vocabInstantZh"></div>
+    </div>
     <div class="vocab-modal-body">
       <div class="vocab-field">
-        <label for="vocabInputEn">英文單字／法律片語</label>
+        <label for="vocabInputEn">英文單字／法律片語（可微調成片語再收藏）</label>
         <input type="text" id="vocabInputEn" class="search-input" placeholder="例如：derogate、exhaustive、tariff-rate quota" />
       </div>
       <div class="vocab-field">
-        <label for="vocabInputZh">中文意思／我的白話記憶筆記（選填，系統會盡量自動帶入）</label>
-        <input type="text" id="vocabInputZh" class="search-input" placeholder="例如：偏離／減損（常出現在 Art. XX 例外條文）" />
+        <label for="vocabInputZh">中文翻譯／我的白話記憶筆記（可自由補充）</label>
+        <input type="text" id="vocabInputZh" class="search-input" placeholder="已自動帶入中文翻譯，也可補充你的記憶口訣..." />
       </div>
       <div class="vocab-source-note" id="vocabSourcePreview"></div>
     </div>
     <div class="vocab-modal-actions">
-      <button type="button" class="btn btn-ghost" id="btnCancelVocabModal">取消</button>
+      <button type="button" class="btn btn-ghost" id="btnCancelVocabModal">只看翻譯（關閉）</button>
       <button type="button" class="btn btn-primary" id="btnSaveVocabModal">★ 收進「我要背的單字」</button>
     </div>
   </div>
@@ -787,12 +791,13 @@
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Standard non-module scripts for 100% offline file:// support -->
-  <script src="data/modules.js?v=20261229"></script>
-  <script src="data/concept-cards.js?v=20261229"></script>
-  <script src="data/questions-part1.js?v=20261229"></script>
-  <script src="data/questions-part2.js?v=20261229"></script>
-  <script src="data/past-quizzes.js?v=20261229"></script>
-  <script src="data/option-translations.js?v=20261229"></script>
-  <script src="app.js?v=20261229"></script>
+  <script src="data/modules.js?v=20261229b"></script>
+  <script src="data/concept-cards.js?v=20261229b"></script>
+  <script src="data/questions-part1.js?v=20261229b"></script>
+  <script src="data/questions-part2.js?v=20261229b"></script>
+  <script src="data/past-quizzes.js?v=20261229b"></script>
+  <script src="data/option-translations.js?v=20261229b"></script>
+  <script src="data/word-dictionary.js?v=20261229b"></script>
+  <script src="app.js?v=20261229b"></script>
 </body>
 </html>
